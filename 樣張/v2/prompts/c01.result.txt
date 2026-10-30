@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [c01.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/c01.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。未改動其他檔案。
+
+生成提示：暖米白霧面俯拍桌面、右上日光與右側窗櫺葉影、左側 55% 留白，無文字、道具及指定禁用元素。

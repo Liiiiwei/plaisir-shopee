@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [s06.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/s06.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。未改動其他檔案。
+
+生成提示依照你的完整描述，保留左側米白皮革留白、右側水平黑色出風口、柔和晨光，排除文字、標誌與商品。

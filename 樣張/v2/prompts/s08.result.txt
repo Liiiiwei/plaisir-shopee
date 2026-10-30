@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並複製至 [s08.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/s08.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。未改動其他檔案。
+
+生成提示：俯拍白色厚紙、四道平行長斜影、右上直射日光、由左至右漸暗、低彩度，無文字與物品。

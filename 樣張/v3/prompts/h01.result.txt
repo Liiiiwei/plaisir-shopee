@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [h01.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/h01.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。無文字、Logo 或產品，未改動其他檔案。
+
+提示詞重點：暖米白牆面、柔和窗光、左上白花枝、左下空洞石平台、右側乾淨留白。

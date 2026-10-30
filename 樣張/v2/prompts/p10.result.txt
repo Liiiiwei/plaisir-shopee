@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [p10.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/p10.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。
+
+生成提示重點：橘色單色細線版畫、霧面網點、溫布頓公園午後，上方淺色天空與下方中央草地留白，無文字及產品。未改動其他檔案。

@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並存至 [s08.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/s08.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。未改動其他專案檔案。
+提示詞依照你提供的場景、光線與排除條件生成。

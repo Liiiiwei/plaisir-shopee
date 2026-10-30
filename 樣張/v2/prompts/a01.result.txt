@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並儲存至 [a01.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/a01.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。
+提示內容依照你指定的灰白霧面、右上方葉影與左側留白；未改動其他檔案。

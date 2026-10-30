@@ -1,0 +1,59 @@
+checked_at: 2026-10-16 Asia/Taipei
+note: 本批為不綁檔期的品牌通用素材；只能用下列事實，折扣、贈品、截止日一律不出現
+
+brand:
+  name_origin: 品牌名稱取自倫敦溫布頓地區的郵遞區號「SW19」
+  wimbledon: 溫布頓位於倫敦西南方，周圍環繞綠色森林與公園
+  park_scenes: 清晨在草地上踢足球的人、溫暖陽光下玩耍的孩子、夜晚戀人低聲細語時閃爍的星光
+  concept: 香氣描繪溫布頓隨時間變化的氣味，轉化為七款獨特香氛；以時間書寫香氣
+  origin_country: 韓國香氛品牌
+  taiwan_agent: PLAISIR 為台灣唯一官方代理（頁面標題「SW19｜台灣唯一官方代理｜以時間書寫香氣故事」）
+  bottle_slogan: JOURNEY TO THE MOMENTS THROUGH THE SCENTS THAT BRING YOU BACK TO YOUR CHERISHED TIMES.
+  source: https://www.plaisirin.com/pages/sw19（meta description 與頁面標題原文）
+
+member_offer:
+  text: 註冊會員送 $200 購物金
+  source: https://www.plaisirin.com/ 頂部橫幅（2026-10-16 實抓，註冊頁同文）
+  unknown: 使用門檻、有效期限、能否與其他優惠併用（官網未寫）→ 文案只寫「註冊會員送 NT$200 購物金」，不寫怎麼折、何時用
+  excluded: 同一橫幅的「全店滿 $2000 免運」依使用者指示不寫
+
+products:
+  - name: SW19 8am 淡香精 50ml
+    story: 以倫敦清晨為靈感，雪滴花與沉香交織的清新木質香氣
+    notes: {top: 綠葉、純淨水、鈴蘭, heart: 雪花蓮、紙莎草、茉莉、乾草, base: 沉香、雪松、麝香}
+    source: https://www.plaisirin.com/products/sw19-8am-eau-de-parfum-50-ml；香調沿用 T008 事實快照（同頁 2026-09-16 實抓）
+  - name: SW19 3pm 淡香精 50ml
+    story: 下午 3 點的溫布頓，公園裡盛開的花，一杯紅茶上漂浮的檸檬；成熟果實甜香與陽光下的青草
+    notes: {top: 佛手柑、大黃、橘子, heart: 雪松、茉莉、梔子, base: 白麝香、香根草、鳶尾草}
+    source: https://www.plaisirin.com/products/sw-19-eau-de-parfum-3pm-50-ml
+  - name: SW19 Midnight 淡香精 50ml
+    story: 在無聲的夜色深處，兩個戀人的香氣合而為一；夜深人靜，柔和的月光環繞著溫布頓森林（官網原句）
+    notes: {top: 鈴蘭、白蓮花, heart: 白麝香、粉香, base: 麝香、檀香、黏脂安息香}
+    source: https://www.plaisirin.com/products/sw-19-eau-de-parfum-midnight-50-ml
+
+landing_page: https://www.plaisirin.com/categories/sw19
+
+forbidden:
+  - 任何檔期、折數、贈品、截止日、免運
+  - 療效、助眠、提神、消臭；留香時數
+  - 未在官網核實的韓星代言與同款說法
+  - 七款香氣的完整名單（官網只寫七款，本批只點名 8am、3pm、Midnight）
+
+# 2026-10-16 第三輪補充（官網首頁商品列表與十月檔期文案已核對的一般售價與品項，非優惠價）
+more_products:
+  - {name: SW19 Midnight 淡香精 12ml, price: NT$1,280, source: 官網首頁 JEONGHAN for SW19 區塊}
+  - {name: SW19 3pm 淡香精 12ml, price: NT$1,280, source: 十月檔期文案 A02（活動頁實抓）}
+  - {name: SW19 Midnight 隨身香氛護手禮盒組, price: NT$1,580, source: 官網首頁}
+  - {name: SW19 Midnight 香氛潔淨＆潤膚禮盒 275ml x 2, price: NT$2,500, source: 官網首頁}
+  - {name: SW19 Midnight 護手霜 50ml, price: NT$980, source: 官網首頁}
+  - {name: SW19 Midnight 枕香＆空間噴霧 50ml, price: NT$1,200, use: 房間和床鋪都能噴, source: 官網首頁、十月檔期文案 A06}
+  - name: SW19 室內擴香 200ml
+    price: NT$1,980
+    scents: {晨曦白露 White Dawn: 白桃、茉莉、白麝香, 午後花園 Midday Garden: 小蒼蘭、玫瑰、丁香, 暮色檀香 Santal Dusk: 檀香、琥珀、香草}
+    use: 打開瓶蓋，把蘆葦桿接起來插進瓶子
+    source: 十月檔期文案 A03（活動頁實抓）
+  - {name: 旅行／試香體驗組分類, source: 官網導覽「旅行/試香體驗組：香氛體驗」}
+unverified:
+  - 護手禮盒組的內容物明細（名稱看得出是隨身香氛＋護手霜，未逐項核對）
+  - JEONGHAN for SW19 的合作性質
+  - 任何「不刺鼻」「不撞香」「平替某大牌」說法

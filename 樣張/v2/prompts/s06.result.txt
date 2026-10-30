@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [s06.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/s06.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。未改動其他專案檔案。
+
+最終提示詞：俯拍米白細紋皮革、上緣單條極細縫線、右上直射日光與窗框斜影；明亮低彩度，排除所有指定禁用元素。

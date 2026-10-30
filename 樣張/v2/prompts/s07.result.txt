@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [s07.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/s07.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。未改動其他檔案。
+
+提示詞重點：淺色細緻灰泥、右上直射日光、上半植物葉影、下半乾淨留白，排除所有指定禁用元素。
