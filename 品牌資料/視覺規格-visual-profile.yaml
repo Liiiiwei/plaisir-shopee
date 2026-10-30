@@ -1,0 +1,61 @@
+schema_version: 1.0.0
+client_id: plaisir
+product_id: sw19-brand-evergreen
+status: 暫定（只收官網與官方商品照的觀察，未經 Plaisir 確認為品牌規範）
+updated_at: 2026-10-16
+
+source_priority:
+  user_provided_brand_identity: 未提供品牌手冊
+  confirmed_client_settings: 未提供
+  sales_page_observation: 已執行
+  exploration_candidates: 可使用
+
+sales_page_observation:
+  status: 已執行
+  source_url: https://www.plaisirin.com/pages/sw19
+  checked_at: 2026-10-16
+  evidence:
+    - T013 工作檔/官方參考圖/品牌視覺/官網-香氣故事.png（官網品牌頁主圖，1080×1500）
+    - T013 工作檔/官方參考圖/品牌視覺/插畫-8am／3pm／5pm／midnight.png（同圖裁出的四張時刻插畫）
+    - T013 工作檔/官方參考圖/8am／3pm／midnight-淡香精50ml.png（官方商品照）
+
+visual_identity:
+  palette:
+    # 每支香一個主色，取自官網時刻插畫（觀察，不是用色規定）
+    8am: {main: "#C4DAE5", light: "#E2EDF2", text_on_light: "#5F8499"}   # 冰藍；淺色當底，字用深一階藍
+    3pm: {main: "#FD914B", light: "#FBF1E9", text_on_light: "#B8551C"}   # 橘
+    5pm: {main: "#F9B0C4", light: "#FDEEF3", text_on_light: "#B4607A"}   # 粉（本批未點名 5pm，色票留著備用）
+    midnight: {main: "#4E4A49", light: "#F1F0F4", text_on_light: "#4E4A49"}  # 炭灰
+    brand_neutral: {ground: "#F4F3F1", text: "#2B2A29"}   # 多支香同框或非香水品項時用
+  typography:
+    headline: 官網用思源黑體（Noto Sans TC）粗體標題、一般字重內文；字型名以官網觀察為準，瓶身字型未知
+    bottle_label: 瓶身 SW19 為窄體無襯線粗體，英文標語沿拱門弧線排
+  image_style: 真實產品攝影＋硬直射陽光與長斜影（官方商品照的光），淺灰白底；或單色細線版畫風的溫布頓公園插畫（官網時刻插畫）
+  composition_preferences:
+    - 大量留白，資訊少而疏
+    - 拱門形狀是品牌記號（瓶身標籤是拱門，英文標語沿拱門弧線排）
+    - 官網版面是粗標題＋細直線分隔＋右側說明，可借來做文字區
+  forbidden_elements:
+    - 自己編造瓶身沒有的英文標語
+
+style_references:
+  reference_assets:
+    - 官網時刻插畫四張（品牌自有素材，可當風格參考）
+    - 官方 50ml 商品照三張
+  borrow:
+    - 時刻插畫的單色、細線、霧面網點質感
+    - 商品照的硬光長影
+    - 拱門外框
+  do_not_copy:
+    - 不把官網插畫原圖直接貼進素材當背景（要重新生成同風格）
+
+# 字體、配色用法、按鈕、構圖等風格決定不寫在這裡：每批先做方向提案，定稿後寫進該批任務的 工作檔/定稿方向.yaml，只限當批
+
+variation_policy:
+  allow_new_styles: true
+  minimum_visual_treatments_per_batch: 3
+  use_global_default_palette: false
+
+unknown_fields:
+  - 品牌字型名稱
+  - Plaisir 對 SW19 素材有沒有自己的版型規範

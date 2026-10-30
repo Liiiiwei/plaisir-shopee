@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [c1b.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/c1b.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+生成提示：淺灰白霧面俯拍底圖、右上直射日光、上緣窗櫺斜影，其餘留白，排除所有指定禁用元素。

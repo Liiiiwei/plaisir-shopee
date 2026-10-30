@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [h00a.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/h00a.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。其他專案檔案未改動。
+
+最終提示重點：暖米白窗邊攝影、左側留白與柔和斜影、右側無臉男性、空白低矮洞石平台，無文字或 Logo。

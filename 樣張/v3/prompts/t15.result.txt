@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存至 [t15.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/t15.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。提示詞依照你提供的構圖與限制生成，未改動其他檔案。

@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [c1a.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v2/bg/c1a.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。其他檔案未改動。
+
+生成提示：俯拍 #F4F3F1 淺灰白霧面平面，右上角細長植物葉影，其餘留白；無文字、標誌、產品及指定禁用元素。
