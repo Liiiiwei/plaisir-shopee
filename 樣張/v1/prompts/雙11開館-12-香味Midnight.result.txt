@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並儲存：[雙11開館-12-香味Midnight.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v1/raw/雙11開館-12-香味Midnight.png)
+
+實際尺寸：**1254 × 1254 px（1:1）**。其他檔案未改動。
+
+生成提示重點：深夜森林、柔和月光、米白石材，依官方產品照保留瓶型與配色，上方呈現指定三行文案。

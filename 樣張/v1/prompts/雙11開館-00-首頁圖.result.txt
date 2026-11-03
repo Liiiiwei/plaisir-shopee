@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並儲存：[雙11開館-00-首頁圖.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v1/raw/雙11開館-00-首頁圖.png)。
+
+實際尺寸：**2000 × 1000 px**。未改動其他檔案。
+
+生成提示重點：暖米白精品香氛攝影、斜向窗影、Midnight 原瓶外觀、米白針織男性不露臉，以及指定六組文案。

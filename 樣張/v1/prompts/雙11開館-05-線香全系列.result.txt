@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並存至[雙11開館-05-線香全系列.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v1/raw/雙11開館-05-線香全系列.png)。
+
+實際尺寸：**2000 × 1000 px**。未改動其他檔案。
+
+生成提示重點：暖米白閱讀角落、三款原色線香盒、柔和窗影、微煙及指定五組文字。
