@@ -1,0 +1,15 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "file": "cut/gifts/8am-迷你淡香精0.8ml-去背.png",
+      "source": "品牌資料/官方產品照/8am-迷你淡香精0.8ml.png",
+      "prompt": "把這張官方商品照片去背，只保留中央 SW19 8am 0.8ml 試香管本體（黑色瓶蓋與完整玻璃瓶），刪除左側灰色投影與所有背景。輸出透明背景 PNG。產品本體視為不透明的實體，不用模擬透明玻璃，不要加發光、光暈、漸層、霧或陰影。輪廓外全部完全透明，產品文字、比例和顏色保持原照。緊貼產品裁成直式構圖，四周只留少量透明空間。"
+    },
+    {
+      "file": "cut/gifts/midnight-護手霜10ml-去背.png",
+      "source": "品牌資料/官方產品照/midnight-護手霜10ml.png",
+      "prompt": "Use case: background-extraction. Edit target: attached official product photo. Extract ONLY the single SW19 Midnight 10ml white hand cream tube with black cap onto a genuinely transparent background. Remove ALL white/gray paper background and ALL cast shadows outside the product silhouette. Keep the entire product including cap intact, same front facing orientation, proportions, realistic photographed details, all original label typography and brand text verbatim. Do not redraw, redesign, change text, beautify, add props, add a drop shadow, or add an opaque rectangle. Preserve natural product highlights and realistic transparent glass if applicable. Center the isolated product with small transparent padding. Output transparent PNG, a clean catalog cutout for compositing into an existing banner."
+    }
+  ]
+}

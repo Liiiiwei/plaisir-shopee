@@ -112,12 +112,12 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:{PAPER};color:{in
 
 def promo(b):
     # 贈品：官方 0.8ml 照片與 NT$100；護手霜使用者指定 10ml 照片示意、5ml 文案及 NT$150。
-    sample = ('<div style="position:relative;flex:0 0 70px;height:174px;overflow:hidden;border-radius:6px;background:#eee">'
-              '<img alt="SW19 0.8ml 迷你淡香精官方商品照" style="position:absolute;width:300px;max-width:none;left:-120px;top:-68px" '
-              'src="../../品牌資料/官方產品照/8am-迷你淡香精0.8ml.png"></div>')
-    cream = ('<div class="mul" style="position:relative;flex:0 0 70px;height:174px;overflow:hidden">'
-             '<img alt="SW19 Midnight 護手霜 10ml 官方照片（贈品示意）" style="position:absolute;width:194px;max-width:none;left:-65px;top:-28px" '
-             'src="../../品牌資料/官方產品照/midnight-護手霜10ml.png"></div>')
+    sample = ('<div style="position:relative;flex:0 0 70px;height:174px;overflow:hidden">'
+              '<img alt="SW19 0.8ml 迷你淡香精去背圖" style="position:absolute;height:178px;max-width:none;left:-6px;top:-2px" '
+              'src="cut/gifts/8am-迷你淡香精0.8ml-去背.png"></div>')
+    cream = ('<div style="position:relative;flex:0 0 70px;height:174px;overflow:hidden">'
+             '<img alt="SW19 Midnight 護手霜 10ml 去背圖（贈品示意）" style="position:absolute;height:214px;max-width:none;left:-50px;top:-17px" '
+             'src="cut/gifts/midnight-護手霜10ml-去背.png"></div>')
     tickets = "".join(f'<div class="ticket"><div class="sub" style="font-size:50px">滿 NT${a}</div><div style="font-size:60px;white-space:nowrap">領券再折 NT${c}</div></div>' for a, c in (("2,000", "200"), ("4,000", "400")))
     return page(b, f"""<div class="copy" style="left:770px;top:48px;width:1190px;align-items:center;text-align:center">
 <div style="display:flex;align-items:center;gap:44px">{logo(92)}<div style="font-size:84px;letter-spacing:.08em">雙11開館慶</div></div>
