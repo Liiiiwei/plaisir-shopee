@@ -111,10 +111,13 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:{PAPER};color:{in
 </style><img class="bg" style="{b.get('bg_style','')}" src="{b.get('bgdir','bg')}/{b['bg']}.png">{b.get('veil','')}{products}{body}"""
 
 def promo(b):
-    # Plaisir 官方 0.8ml 試香管照片；5ml 護手霜照片與市價待補。
+    # 贈品：官方 0.8ml 照片與 NT$100；護手霜使用者指定 10ml 照片示意、5ml 文案及 NT$150。
     sample = ('<div style="position:relative;flex:0 0 70px;height:174px;overflow:hidden;border-radius:6px;background:#eee">'
               '<img alt="SW19 0.8ml 迷你淡香精官方商品照" style="position:absolute;width:300px;max-width:none;left:-120px;top:-68px" '
               'src="../../品牌資料/官方產品照/8am-迷你淡香精0.8ml.png"></div>')
+    cream = ('<div class="mul" style="position:relative;flex:0 0 70px;height:174px;overflow:hidden">'
+             '<img alt="SW19 Midnight 護手霜 10ml 官方照片（贈品示意）" style="position:absolute;width:194px;max-width:none;left:-65px;top:-28px" '
+             'src="../../品牌資料/官方產品照/midnight-護手霜10ml.png"></div>')
     tickets = "".join(f'<div class="ticket"><div class="sub" style="font-size:50px">滿 NT${a}</div><div style="font-size:60px;white-space:nowrap">領券再折 NT${c}</div></div>' for a, c in (("2,000", "200"), ("4,000", "400")))
     return page(b, f"""<div class="copy" style="left:770px;top:48px;width:1190px;align-items:center;text-align:center">
 <div style="display:flex;align-items:center;gap:44px">{logo(92)}<div style="font-size:84px;letter-spacing:.08em">雙11開館慶</div></div>
@@ -126,7 +129,10 @@ def promo(b):
 <div style="display:flex;align-items:center;gap:20px">{sample}<div>
 <div style="font-size:54px;line-height:1.3;white-space:nowrap">迷你淡香精單入體驗</div>
 <div style="font-size:46px;line-height:1.3;white-space:nowrap">0.8ml｜市價 NT$100</div></div></div></div>
-<div class="card" style="flex:1;min-width:0"><span class="pill">滿 NT$3,000 贈</span><span style="font-size:54px;line-height:1.3;white-space:nowrap">護手霜 5ml</span></div></div>
+<div class="card" style="flex:1;min-width:0"><span class="pill">滿 NT$3,000 贈</span>
+<div style="display:flex;align-items:center;gap:20px">{cream}<div>
+<div style="font-size:54px;line-height:1.3;white-space:nowrap">護手霜 5ml</div>
+<div style="font-size:46px;line-height:1.3;white-space:nowrap">市價 NT$150</div></div></div></div></div>
 <div style="display:flex;gap:20px;width:100%;margin-top:20px">{tickets}</div></div>""")
 
 def home(b):

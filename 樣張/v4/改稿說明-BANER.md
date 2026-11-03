@@ -6,7 +6,7 @@
 
 | 編號 | 修改 |
 |---|---|
-| 01 | 加入官方 0.8ml 試香管照片及「市價 NT$100」，重排贈品區與優惠區 |
+| 01 | 加入官方 0.8ml 試香管照片及「市價 NT$100」；護手霜使用 10ml 官方照片示意，標示「市價 NT$150」；重排贈品區與優惠區 |
 | 03 | 「首爾系列」改為「首爾」，保留 SEOUL 副標 |
 | 05 | 「線香全系列」改為「線香」 |
 | 06 | 「車香全系列」改為「車香」 |
@@ -17,15 +17,17 @@
 05–08 橫幅同層級字級統一為主標 112px、英文副標 58px、香味名稱 60px。
 06、07 的淺底文字區加寬，讓中英文香味名稱保留足夠右側留白。
 
-護手霜贈品依使用者確認維持 **5ml**，照片及市價待補。
-開館慶左側原有的正貨展示照沿用 V3；並非新增的 5ml 贈品照片。
+護手霜贈品文案依使用者確認維持 **5ml**；後續指示使用 **10ml 官方照片**作示意，價格標示 **NT$150**。
+NT$150 為使用者指定的 Banner 標價，並非官網 10ml 售價。
+開館慶左側原有的正貨展示照沿用 V3。
 0.8ml 圖片使用 8am 官方照片作商品示意，未新增贈品指定香味條件。
 
 來源：
 
 - 0.8ml 四款均 NT$100：https://www.plaisirin.com/categories/collectionsperfume-sample
 - 試香管照片：https://www.plaisirin.com/products/sw19-8am-mini-edp-single-tester
-- 護手霜可查到的是 10ml／NT$250，未套用到 5ml：https://www.plaisirin.com/categories/collectionsbody-trial-set
+- 護手霜 10ml 照片：https://www.plaisirin.com/products/sw19-midnight-hand-cream-10ml
+- 官網 10ml 售價為 NT$250；Banner 依使用者指示標示 NT$150，並保留 5ml 文案。
 
 製作：`樣張/compose_v4.py`。背景、切圖與既有提示詞複製自 V3，非重新生圖。
 
