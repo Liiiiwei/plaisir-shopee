@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [t16.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/prague/樣張/v3/bg/t16.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他專案檔案。
+
+提示詞依照你提供的場景與限制整理：淺橡木几面、亞麻窗簾、柔和窗光、右上淡葉影、中央留白，無文字及商品。

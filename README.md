@@ -10,6 +10,7 @@
 | V1 | 17 張 | [V1 總覽](樣張/v1/總覽.html) | 第一版方向稿 |
 | V2 | 19 張 | [V2 總覽](樣張/v2/總覽.html) | 含手機字級、陰影修正及 BANER.xlsx 改稿；開館慶保留 A／B／C |
 | V3 | 18 張 | [V3 總覽](樣張/v3/總覽.html) | 保留原有情境背景版本；此次未修改 |
+| V4 | 18 張 | [V4 總覽](樣張/v4/總覽.html) | 以 V3 為底，套用 BANER.xlsx 七張改稿；其餘 11 張沿用 V3 |
 
 ## 目前待補
 
@@ -26,4 +27,4 @@
 - `.context/baner-review/before/`：本次改稿前的 V2 本機備份。
 
 V1 的 raw、淘汰圖及 `.context/` 不納入 Git；已從 tyler 複製到此主儲存庫保留。
-V2 使用 `樣張/compose.py`，V3 使用 `樣張/compose_v3.py`。
+V2 使用 `樣張/compose.py`，V3 使用 `樣張/compose_v3.py`，V4 使用 `樣張/compose_v4.py`。
