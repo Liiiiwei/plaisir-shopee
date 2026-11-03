@@ -1,5 +1,5 @@
 # 用法：/tmp/shopee-scripts/vc/bin/python 樣張/compose_v4.py [檔名關鍵字...]
-# 以 V3 為底套用 BANER.xlsx 改稿。四層合成：v4/bg 情境底圖 → 柔和投影 → 官方照去背（玻璃以 multiply 透出場景）→ HTML 疊官方 Logo 與文字
+# 以 V3 為底製作 V4。一般素材分層合成；05、06 用包含產品的新場景統一透視，HTML 另疊 Logo 與文字。
 import re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -145,15 +145,34 @@ def lead(b):
 <div style="font-size:124px;line-height:1.14">JEONGHAN<br>for SW19</div><div style="font-size:64px;margin-top:40px;white-space:nowrap;color:#3C3B3A">Midnight 淡香精 50ml</div></div>""")
 
 def series(b):
-    panel_width = b.get("panel_width", 796)
-    size = b.get("list_size", 54)
-    lines = "".join(f'<div style="font-size:{size}px;line-height:1.5;white-space:nowrap">{t}</div>' for t in b.get("list", []))
-    note = f'<div class="sub" style="font-size:50px;line-height:1.42;margin-top:22px;white-space:nowrap">{b["note"]}</div>' if b.get("note") else ""
-    return page(b, f"""<div class="abs" style="left:48px;top:40px;width:{panel_width}px;height:960px;background:rgba(251,248,243,.96);border-radius:9999px 9999px 0 0"></div>
-<div class="copy" style="left:122px;top:{b.get('top', 270)}px;width:{panel_width - 96}px">{logo(80)}
-<div style="font-size:{b.get('title_size', 112)}px;margin-top:30px;line-height:1.2;white-space:nowrap">{b['title']}</div>
-<div class="sub" style="font-size:{b.get('en_size', 48)}px;letter-spacing:.1em;margin-top:8px">{b['en']}</div>
-<div style="margin-top:28px">{lines}</div>{note}</div>""")
+    panel_width = 830
+    rows = []
+    for text in b.get("list", []):
+        pair = re.match(r"([\u4e00-\u9fff]+)\s+(.+)", text)
+        if pair:
+            cn, en = pair.groups()
+            rows.append(f'<div class="series-row" style="margin-bottom:12px"><div style="font-size:60px;line-height:1.15">{cn}</div><div class="sub" style="font-size:46px;line-height:1.15;margin-top:4px">{en}</div></div>')
+        else:
+            rows.append(f'<div class="series-row" style="font-size:58px;line-height:1.4;margin-bottom:14px;white-space:nowrap">{text}</div>')
+    note = f'<div class="sub" style="font-size:50px;line-height:1.45;margin-top:24px">{b["note"]}</div>' if b.get("note") else ""
+    return page(b, f"""<div class="abs" style="left:48px;top:40px;width:{panel_width}px;height:960px;background:rgba(251,248,243,.97);border-radius:9999px 9999px 0 0"></div>
+<div class="copy" style="left:96px;top:170px;width:{panel_width - 96}px;align-items:center;text-align:center">{logo(76)}
+<div style="font-size:112px;margin-top:24px;line-height:1.2;white-space:nowrap">{b['title']}</div>
+<div class="sub" style="font-size:54px;letter-spacing:.05em;margin-top:8px;line-height:1.15;white-space:nowrap">{b['en']}</div>
+<div style="width:92px;height:2px;background:{BROWN};opacity:.45;margin:22px 0"></div>
+<div style="width:100%">{''.join(rows)}</div>{note}</div>""")
+
+def story(b):
+    return page(dict(b, bg_style="display:none"), f"""
+<div class="abs" style="left:1050px;top:80px;width:880px;height:840px;border-radius:440px 440px 20px 20px;overflow:hidden;background:#D8D6CF">
+<img alt="溫布頓公園品牌意象" style="width:100%;height:100%;object-fit:cover;object-position:68% center;filter:contrast(1.16)" src="../v2/bg/s04-mono.png"></div>
+<div class="copy" style="left:70px;top:100px;width:880px;align-items:center;text-align:center">{logo(90)}
+<div class="sub" style="font-size:48px;line-height:1.3;letter-spacing:.08em;margin-top:18px">BRAND STORY</div>
+<div style="font-size:104px;line-height:1.22;margin-top:28px">以時間<br>書寫香氣</div>
+<div style="font-size:60px;line-height:1.2;margin-top:22px">Scent of Time</div>
+<div style="width:92px;height:2px;background:{BROWN};opacity:.45;margin:24px 0"></div>
+<div class="sub" style="font-size:52px;line-height:1.5">品牌名稱取自<br>倫敦溫布頓的郵遞區號</div></div>""")
+
 
 def scent(b):
     c = b["colors"]
@@ -185,11 +204,11 @@ BANNERS = [
     dict(file="雙11開館-02-淨漢拿商品圖", size=W2, bg="h02", bgdir=V2BG, tpl=lead),
     dict(file="雙11開館-03-首爾系列", size=W2, bg="s03", bgdir=V2BG, tpl=series, veil='<div class="abs" style="inset:0;background:rgba(244,243,241,.5)"></div>', title="首爾", en="SEOUL", top=240, list_size=50, list=["6am ／ Midnight", "香精 EXTRAIT DE PARFUM"], note="在靜謐與能量之間，<br>描繪首爾的氣味",
          products=[P("seoul-6am-香精30ml", 720, 1130, 880, wall=(-30, 26, 16, .24)), P("seoul-midnight-香精30ml", 720, 1630, 880, wall=(-30, 26, 16, .24))]),
-    dict(file="雙11開館-04-品牌故事", size=W2, bg="s04-mono", bgdir=V2BG, tpl=series, title="以時間書寫香氣", title_size=96, en="BRAND STORY", list=["Scent of Time"], note="品牌名稱取自倫敦溫布頓的<br>郵遞區號", top=276),
-    dict(file="雙11開館-05-線香全系列", size=W2, bg="s05", tpl=series, title_size=112, en_size=58, list_size=60, title="線香", en="INCENSE", list=["晨曦白露 White Dawn", "暮色檀香 Santal Dusk", "月色玫瑰 Lunar Rose"],
-         products=[P("white-dawn-線香", 380, 1150, 490, wall=INCENSE_SHADOW), P("santal-dusk-線香", 380, 1690, 670, wall=INCENSE_SHADOW), P("lunar-rose-線香", 380, 1150, 900, wall=INCENSE_SHADOW)]),
-    dict(file="雙11開館-06-車香全系列", size=W2, bg="s06", tpl=series, title_size=112, en_size=58, list_size=60, panel_width=860, title="車香", en="CAR FRAGRANCE", list=["晨曦白露 White Dawn", "午後花園 Midday Garden", "檀香暮色 Santal Dusk"],
-         products=[P("white-dawn-車香", 340, 1420, 670, wall=(10, 14, 12, .3))]),
+    dict(file="雙11開館-04-品牌故事", size=W2, bg="s04-mono", bgdir=V2BG, tpl=story, title="以時間書寫香氣", title_size=96, en="BRAND STORY", list=["Scent of Time"], note="品牌名稱取自倫敦溫布頓的<br>郵遞區號", top=276),
+    dict(file="雙11開館-05-線香全系列", size=W2, bg="s05-balanced-scene", tpl=series, title_size=112, en_size=58, list_size=60, title="線香", en="INCENSE", list=["晨曦白露 White Dawn", "暮色檀香 Santal Dusk", "月色玫瑰 Lunar Rose"],
+         products=[]),
+    dict(file="雙11開館-06-車香全系列", size=W2, bg="s06-oblique-scene", tpl=series, title_size=112, en_size=58, list_size=60, panel_width=860, title="車香", en="CAR FRAGRANCE", list=["晨曦白露 White Dawn", "午後花園 Midday Garden", "檀香暮色 Santal Dusk"],
+         products=[]),
     dict(file="雙11開館-07-擴香全系列", size=W2, bg="s07", tpl=series, title_size=112, en_size=58, list_size=60, panel_width=860, title="擴香", en="REED DIFFUSER", list=SCENT3,
          products=[P("擴香", 780, 1080, 846, **{**BEHIND_L, **CERAMIC}), P("擴香", 780, 1350, 846, **{**BEHIND_L, **CERAMIC}), P("擴香", 780, 1620, 846, **{**BEHIND_L, **CERAMIC})]),
     dict(file="雙11開館-08-香水全系列", size=W2, bg="s08", tpl=series, title_size=112, en_size=58, list_size=60, title="淡香精", en="EAU DE PARFUM", top=300, list=["8am ／ 3pm", "5pm ／ Midnight"],
