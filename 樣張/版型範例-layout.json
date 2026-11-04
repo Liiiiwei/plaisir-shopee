@@ -39,7 +39,7 @@
  },
  "banners": [
   {
-   "file": "範例-時刻選香-A色塊時刻",
+   "file": "範例-時刻選香-A霧金標題絲光時刻",
    "size": [
     2000,
     1000
@@ -89,11 +89,14 @@
      ]
     }
    ],
-   "time_style": "block",
-   "en_style": "kicker"
+   "title_style": "foil",
+   "time_style": "satin",
+   "en_style": "kicker",
+   "foil": true,
+   "material": "paper"
   },
   {
-   "file": "範例-時刻選香-B螢光筆標題",
+   "file": "範例-時刻選香-B洞石標題剪紙時刻",
    "size": [
     2000,
     1000
@@ -143,10 +146,13 @@
      ]
     }
    ],
-   "title_style": "marker"
+   "title_style": "stonefill",
+   "time_style": "papercut",
+   "en_style": "kicker",
+   "material": "frosted"
   },
   {
-   "file": "範例-香調介紹-A色塊香名",
+   "file": "範例-香調介紹-A絲光香名霧金線",
    "size": [
     2000,
     1000
@@ -183,11 +189,13 @@
      ]
     }
    ],
-   "title_style": "block",
-   "label_style": "block"
+   "title_style": "satin",
+   "label_style": "block",
+   "foil": true,
+   "material": "paper"
   },
   {
-   "file": "範例-香調介紹-B浮水印色條",
+   "file": "範例-香調介紹-B壓印香名空心底紋",
    "size": [
     2000,
     1000
@@ -224,11 +232,16 @@
      ]
     }
    ],
-   "title_style": "bar",
-   "watermark": "8am"
+   "title_style": "letterpress",
+   "watermark": "8am",
+   "watermark_style": "outline",
+   "material": "plaster",
+   "wm_left": 24,
+   "wm_top": -24,
+   "wm_size": 300
   },
   {
-   "file": "範例-商品推薦格-A色塊價格圓標",
+   "file": "範例-商品推薦格-A霧金標題霧金價格",
    "size": [
     2000,
     1000
@@ -271,10 +284,13 @@
      "badge": "香水"
     }
    ],
-   "price_style": "block"
+   "title_style": "foil",
+   "price_style": "foilblock",
+   "foil": true,
+   "material": "plaster"
   },
   {
-   "file": "範例-商品推薦格-B拱門標題",
+   "file": "範例-商品推薦格-B洞石標題剪紙價格",
    "size": [
     2000,
     1000
@@ -294,7 +310,8 @@
      "use": [
       "CARD",
       "CERAMIC"
-     ]
+     ],
+     "badge": "居家"
     },
     {
      "cut": "midnight-護手霜",
@@ -303,7 +320,8 @@
      "price": "NT$980",
      "use": [
       "CARD"
-     ]
+     ],
+     "badge": "護手"
     },
     {
      "cut": "midnight-淡香精50ml",
@@ -311,13 +329,16 @@
      "name": "Midnight<br>淡香精 50ml",
      "use": [
       "CARD"
-     ]
+     ],
+     "badge": "香水"
     }
    ],
-   "title_style": "arch"
+   "title_style": "stonefill",
+   "price_style": "papercut",
+   "material": "frosted"
   },
   {
-   "file": "範例-主打單品-A斜角色帶編號",
+   "file": "範例-主打單品-A霧金標題剪紙標籤",
    "size": [
     2000,
     1000
@@ -356,12 +377,15 @@
      ]
     }
    ],
-   "tag_style": "ribbon",
+   "title_style": "foil",
+   "tag_style": "papercut",
+   "price_style": "foilblock",
    "numbered": true,
-   "price_style": "block"
+   "foil": true,
+   "material": "paper"
   },
   {
-   "file": "範例-主打單品-B螢光筆標題",
+   "file": "範例-主打單品-B壓印標題洞石價格",
    "size": [
     2000,
     1000
@@ -400,7 +424,10 @@
      ]
     }
    ],
-   "title_style": "marker"
+   "title_style": "letterpress",
+   "tag_style": "foilblock",
+   "price_style": "stonefill",
+   "material": "frosted"
   }
  ]
 }
