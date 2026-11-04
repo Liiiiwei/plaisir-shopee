@@ -1,122 +1,13 @@
-# 用法：/tmp/shopee-scripts/vc/bin/python 樣張/compose.py [檔名關鍵字...]
+# 用法：python3 樣張/compose.py [檔名關鍵字...]
+# v2 專用的舊版合成（純色＋硬影風格）；v3 起改用 build.py 與 <版本>-layout.json
 # 三層合成：v2/bg 無字底圖 → v2/cut 官方照去背與投影 → HTML 疊官方 Logo 與文字 → 輸出 PNG
-import subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+import sys
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image
+from common import ROOT, run_all, screenshot
+from cutout import BOTTLES, SHADOW_PAD, cut_size, prepare_cuts
 
-ROOT = Path(__file__).resolve().parent.parent
 V2 = ROOT / "樣張" / "v2"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-SHADOW_PAD = 420
-
-# 官方照實測座標（body 左上右下、cap 左上右下）；Vision 會把瓶影當主體，50ml 瓶改用幾何遮罩
-BOTTLES = {
-    "8am-淡香精50ml": ((686, 664, 1386, 1571), (834, 251, 1222, 680)),
-    "3pm-淡香精50ml": ((692, 660, 1368, 1560), (838, 267, 1216, 680)),
-    "5pm-淡香精50ml": ((674, 686, 1359, 1596), (832, 278, 1214, 700)),
-    "midnight-淡香精50ml": ((692, 666, 1375, 1571), (847, 252, 1222, 680)),
-}
-CAP_ARC = 22
-DIFFUSER_NECK_Y = 1172
-# 線香座：Vision 會連座下的影子一起切，用底座輪廓裁掉
-BURNER = dict(cx=1145, cy=1390, rx=125, ry=72, side=32, box=(990, 1350, 1290, 1520))
-
-# 首爾系列玻璃底部透光，Vision 會切掉瓶底，瓶身補幾何遮罩
-SEOUL_BODY = (770, 952, 1246, 1623)
-
-def bottle_alpha(size, body, cap):
-    scale = 4
-    m = Image.new("L", (size[0] * scale, size[1] * scale), 0)
-    d = ImageDraw.Draw(m)
-    d.rounded_rectangle([v * scale for v in body], radius=26 * scale, fill=255)
-    x0, y0, x1, y1 = (v * scale for v in cap)
-    arc = CAP_ARC * scale
-    d.rectangle([x0, y0 + arc, x1, y1], fill=255)
-    d.ellipse([x0, y0, x1, y0 + arc * 2], fill=255)
-    return m.resize(size, Image.LANCZOS)
-
-def tighten(alpha):
-    """Vision 邊緣帶淺底色，內縮一圈去白邊"""
-    return alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
-
-def trim_burner(alpha):
-    b = BURNER
-    hull = Image.new("L", alpha.size, 0)
-    d = ImageDraw.Draw(hull)
-    for dy in range(0, b["side"] + 1, 2):
-        cy = b["cy"] + dy
-        d.ellipse([b["cx"] - b["rx"], cy - b["ry"], b["cx"] + b["rx"], cy + b["ry"]], fill=255)
-    clipped = ImageChops.darker(alpha, hull)
-    alpha.paste(clipped.crop(b["box"]), b["box"][:2])
-    return alpha
-
-def clean_diffuser(im):
-    """蘆葦桿是暖色、底是中性灰，依冷暖差挖掉桿間底色；瓶身邊緣內縮並補銳利度"""
-    rgb = np.asarray(im.convert("RGB"), dtype=np.float32)
-    alpha = np.asarray(im.getchannel("A").filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(1.2)), dtype=np.float32)
-    reeds = np.asarray(im.getchannel("A"), dtype=np.float32) * np.clip((rgb[..., 0] - rgb[..., 2] - 12) / 16, 0, 1)
-    reeds = np.asarray(Image.fromarray(reeds.astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7)), dtype=np.float32)
-    top = DIFFUSER_NECK_Y
-    alpha[:top] = reeds[:top]
-    im = im.filter(ImageFilter.UnsharpMask(radius=3, percent=70, threshold=2))
-    im.putalpha(Image.fromarray(alpha.astype(np.uint8)))
-    return im
-
-def glass_alpha(src, body):
-    """透明玻璃區依與底色的差距給透明度，讓背景透得過去"""
-    rgb = np.asarray(src.convert("RGB"), dtype=np.float32)
-    paper = np.median(rgb[:60, :60].reshape(-1, 3), axis=0)
-    dist = np.abs(rgb - paper).max(axis=2)
-    a = np.clip(dist / 16, 0.5, 1) * 255
-    return ImageChops.darker(Image.fromarray(a.astype(np.uint8)), body)
-
-def extrude_shadow(alpha):
-    """沿光線方向（往左下）拉長輪廓，越遠越淡，平拍俯視的硬影"""
-    a = np.asarray(alpha, dtype=np.float32) / 255
-    h, w = a.shape
-    out = np.zeros((h + SHADOW_PAD, w + SHADOW_PAD), dtype=np.float32)
-    length = int(h * 0.34)
-    for i in range(0, length, 3):
-        t = i / length
-        dx, dy = int(SHADOW_PAD - i * 0.78), int(i * 0.62)
-        if dx < 0 or dy + h > out.shape[0]:
-            break
-        region = out[dy:dy + h, dx:dx + w]
-        np.maximum(region, a * (1 - t) ** 1.4, out=region)
-    img = Image.fromarray((out * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))
-    black = Image.new("RGBA", img.size, (30, 28, 28, 0))
-    black.putalpha(img)
-    return black
-
-def prepare_cuts():
-    trim, shadow = V2 / "cut" / "trim", V2 / "cut" / "shadow"
-    trim.mkdir(exist_ok=True); shadow.mkdir(exist_ok=True)
-    for f in sorted((V2 / "cut").glob("*.png")):
-        if (trim / f.name).exists():
-            continue
-        im = Image.open(f).convert("RGBA")
-        if f.stem in BOTTLES:
-            src = Image.open(ROOT / "品牌資料" / "官方產品照" / f"{f.stem}.jpg").convert("RGBA")
-            src.putalpha(bottle_alpha(src.size, *BOTTLES[f.stem]))
-            im = src
-        if f.stem.startswith("seoul-") and "香精30ml" in f.stem:
-            src = Image.open(ROOT / "品牌資料" / "官方產品照" / f"{f.stem}.jpg").convert("RGBA")
-            body = Image.new("L", src.size, 0)
-            ImageDraw.Draw(body).rounded_rectangle(SEOUL_BODY, radius=24, fill=255)
-            src.putalpha(ImageChops.lighter(tighten(im.getchannel("A")), glass_alpha(src, body)))
-            im = src
-        elif "擴香" in f.stem:
-            im = clean_diffuser(im)
-        elif f.stem not in BOTTLES:
-            a = tighten(im.getchannel("A"))
-            im.putalpha(trim_burner(a) if "線香" in f.stem else a)
-        im = im.crop(im.getchannel("A").getbbox())
-        if im.height > 900:
-            im = im.resize((round(im.width * 900 / im.height), 900), Image.LANCZOS)
-        im.save(trim / f.name)
-        extrude_shadow(im.getchannel("A")).save(shadow / f.name)
 
 def prepare_mono():
     target = V2 / "bg" / "s04-mono.png"
@@ -128,8 +19,7 @@ def prepare_mono():
     Image.fromarray((ink + (paper - ink) * g).astype(np.uint8)).save(target)
 
 def product(p):
-    t = V2 / "cut" / "trim" / f"{p['cut']}.png"
-    w, h = Image.open(t).size
+    w, h = cut_size(V2 / "cut" / "trim" / f"{p['cut']}.png")
     H = p["h"]; s = H / h; W = w * s
     left = p["cx"] - W / 2; top = p["bottom"] - H
     op = p.get("shadow", 0.34)
@@ -249,20 +139,18 @@ BANNERS = [
 def render(b):
     html = V2 / "html" / f"{b['file']}.html"
     html.write_text(b["tpl"](b), encoding="utf-8")
-    w, h = b["size"]
-    out = V2 / f"{b['file']}.png"
-    subprocess.run([CHROME, "--headless", f"--screenshot={out}", f"--window-size={w},{h}", "--force-device-scale-factor=1",
-                    "--hide-scrollbars", "--virtual-time-budget=5000", f"file://{html}"], capture_output=True, timeout=120)
-    return out
+    return screenshot(html, V2 / f"{b['file']}.png", b["size"])
 
 def main():
     (V2 / "html").mkdir(exist_ok=True)
     prepare_cuts(); prepare_mono()
     keys = sys.argv[1:]
     items = [b for b in BANNERS if (not keys or any(k in b["file"] for k in keys)) and (V2 / "bg" / f"{b['bg']}.png").exists()]
-    with ThreadPoolExecutor(4) as ex:
-        for out in ex.map(render, items):
-            print(out.name, Image.open(out).size)
+    failed = 0
+    for out in run_all(render, items):
+        failed += isinstance(out, Exception)
+        print(out if isinstance(out, Exception) else f"{out.name} {Image.open(out).size}", flush=True)
+    sys.exit(1 if failed else 0)
 
 if __name__ == "__main__":
     main()
