@@ -87,16 +87,24 @@ pip install -r 樣張/requirements.txt
 | `series` | 系列介紹（拱門） | `title`、`en`、`list`、`note`、`top`、`title_size`、`list_size` |
 | `scent` | 單香方圖 | `title`、`line`、`sub`、`colors: [字色, 副字色]` |
 | `tile` | 分類入口方圖 | `title`、`en` |
-| `guide` | 時刻選香（多款並排＋下方色帶） | `title`、`en`、`items: [{time, line, color, cut, use}]`、`shelf`、`product_h` |
-| `notes` | 香調介紹（產品＋前中後調） | `title`、`color`、`name`、`story`、`tiers: [[標籤, 香調]]` |
-| `grid` | 商品推薦格（拱門卡片） | `title`、`en`、`note`、`items: [{cut, name, price, cta, use, h}]`、`product_h` |
-| `feature` | 主打單品（產品＋賣點） | `tag`、`title`、`price`、`en`、`points: [[項目, 說明]]` |
+| `guide` | 時刻選香（多款並排＋下方色帶） | `title`、`en`、`items: [{time, line, color, cut, use}]`、`shelf`、`product_h`；樣式 `title_style`、`time_style`、`en_style: kicker` |
+| `notes` | 香調介紹（產品＋前中後調） | `title`、`color`、`name`、`story`、`tiers: [[標籤, 香調]]`；樣式 `title_style`、`label_style: block`、`watermark` |
+| `grid` | 商品推薦格（拱門卡片） | `title`、`en`、`note`、`items: [{cut, name, price, cta, badge, use, h}]`、`product_h`；樣式 `title_style`、`price_style` |
+| `feature` | 主打單品（產品＋賣點） | `tag`、`title`、`price`、`en`、`points: [[項目, 說明]]`；樣式 `tag_style`、`title_style`、`price_style`、`numbered` |
 
 `guide`、`grid` 的產品由版型依 `items` 自動等分擺位，不用填 `cx`／`bottom`；其他版型的產品照常寫在 `products`。文字可以用 `<br>` 指定斷行，中文詞界無法自動判斷，品名、長句建議自己斷。`grid` 沒填 `price` 會顯示 `cta`（預設「查看商品 →」）。
 
-四款新版型的範例在 `樣張/版型範例-layout.json`，執行 `python3 樣張/build.py 版型範例` 就會產出到 `樣張/版型範例/`（不進版控）。範例文字、香調、價格都取自 `品牌資料/產品事實-T013-品牌通用.yaml`，價格上線前要再對官網。
+**文字樣式**（`*_style` 欄位）：`plain` 純字、`block` 色塊白字、`marker` 螢光筆底線、`bar` 左側色條、`arch` 拱門框、`ribbon` 斜角色帶。品牌指南不用描邊和陰影，所以只用色塊、底線和框線。另有 `kicker` 兩側引線小標、`badge` 圓形標籤、`watermark` 淡色大字底紋、`numbered` 編號。
 
-字級低於 46px 會直接報錯，手機上看不清楚。要新版型就在 `build.py` 加一個函式並登記到 `TEMPLATES`。
+**手機可讀性**：蝦皮 App 上 2000px 寬的圖約縮成 390pt（0.195 倍），46px 的字只剩約 9pt。新版型的設計基準：
+- 內文 60px 以上、標題 100px 以上，標題用 Bold 700、內文 SemiBold 600
+- 副字用 `sub_strong`（預設 `#4A413A`，對米色底約 8:1），香名色要對淺底 6:1 以上
+- 文字不直接壓在有光影的照片上：放在淺色面板、色帶上，或用 `veil` 加漸層
+- `theme.min_font` 設定這份 JSON 允許的最小字級，低於就報錯；新版建議 56
+
+四款新版型、各兩種樣式組合的範例在 `樣張/版型範例-layout.json`，執行 `python3 樣張/build.py 版型範例` 就會產出到 `樣張/版型範例/`（不進版控）。範例文字、香調、價格都取自 `品牌資料/產品事實-T013-品牌通用.yaml`，價格上線前要再對官網。
+
+字級低於 `theme.min_font`（沒設就是 46px，v3 沿用）會直接報錯。要新版型就在 `build.py` 加一個函式並登記到 `TEMPLATES`。
 
 `compose.py` 是 v2 的舊版合成，`generate.py` 是早期「整張含文字直接生成」的做法，都只留著參考。
 

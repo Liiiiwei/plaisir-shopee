@@ -37,6 +37,9 @@ class Builder:
         self.spec = spec
         t = spec["theme"]
         self.ink, self.sub, self.paper, self.accent = t["ink"], t["sub"], t["paper"], t["accent"]
+        # 小字與標籤用的深一階副字色；min_font 是這份設定檔允許的最小字級
+        self.sub_strong = t.get("sub_strong", "#4A413A")
+        self.min_font = t.get("min_font", MIN_FONT)
 
     def rel(self, path):
         return os.path.relpath(path, self.dir).replace(os.sep, "/")
@@ -149,69 +152,132 @@ def placed(item, cx, bottom, h):
     """把 items 裡的產品轉成擺好位置的產品；h 可在 item 裡覆寫"""
     return dict(cut=item["cut"], h=item.get("h", h), cx=cx, bottom=item.get("bottom", bottom), **{k: item[k] for k in SHADOW_KEYS if k in item})
 
+LINE = "border-top:3px solid rgba(47,42,38,.22)"
+
+def tint(color, alpha):
+    """#RRGGBB 轉成帶透明度的 rgba"""
+    r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+# 文字樣式（品牌指南不用描邊與陰影，改用色塊、底線、框線）
+#   plain 純字｜block 色塊白字｜marker 螢光筆底線｜bar 左側色條｜arch 拱門框｜ribbon 斜角色帶
+STYLES = ("plain", "block", "marker", "bar", "arch", "ribbon")
+
+def styled(text, style, color, size, weight=700, ink=None):
+    base = f"display:inline-block;font-size:{size}px;font-weight:{weight};line-height:1.12;white-space:nowrap"
+    if style == "block":
+        return f'<span style="{base};background:{color};color:#fff;padding:.02em .32em .1em;border-radius:14px">{text}</span>'
+    if style == "marker":
+        band = tint(color, .3)
+        return f'<span style="{base};color:{ink or color};background:linear-gradient(transparent 58%,{band} 58%,{band} 94%,transparent 94%);padding:0 .1em">{text}</span>'
+    if style == "bar":
+        return f'<span style="{base};color:{ink or color};border-left:.13em solid {color};padding-left:.3em">{text}</span>'
+    if style == "arch":
+        return f'<span style="{base};color:{ink or color};border:6px solid {color};border-bottom:0;border-radius:999px 999px 0 0;padding:.42em .55em .06em">{text}</span>'
+    if style == "ribbon":
+        return f'<span style="{base};background:{color};color:#fff;padding:.04em 1em .1em .4em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 50%,100% 100%,0 100%)">{text}</span>'
+    if style != "plain":
+        raise ValueError(f"不認得的文字樣式 {style}，可用：{'、'.join(STYLES)}")
+    return f'<span style="{base};color:{ink or color}">{text}</span>'
+
+def kicker(text, color, size=56, center=True):
+    """兩側（或左側）引線的小標"""
+    rule = f'<span style="width:84px;height:4px;background:{color};flex:none"></span>'
+    return (f'<div style="display:flex;align-items:center;gap:24px;font-size:{size}px;font-weight:600;letter-spacing:.14em;color:{color}">'
+            f'{rule}{text}{rule if center else ""}</div>')
+
+def badge(text, color, d, left, top, size=50):
+    """圓形標籤，略微傾斜"""
+    return (f'<div class="abs" style="left:{left:.0f}px;top:{top:.0f}px;width:{d}px;height:{d}px;border-radius:50%;background:{color};color:#fff;'
+            f'display:flex;align-items:center;justify-content:center;text-align:center;font-size:{size}px;font-weight:700;line-height:1.1;transform:rotate(-10deg)">{text}</div>')
+
 def guide(x, b):
     """時刻選香：上方標題，產品自動等分排在檯面上，下方色帶放各款時刻與一句描述
-    title、en、items: [{time, line, color, cut, use}]、shelf 產品底邊 y、product_h 產品高"""
+    title、en、items: [{time, line, color, cut, use}]、shelf 產品底邊 y、product_h 產品高、band_h 色帶高
+    樣式：title_style、time_style（見 STYLES）、en_style（plain／kicker）
+    line 一欄最多約 7 個中文字，超過就用 <br> 自己斷行"""
     w, _ = b["size"]
     n = len(b["items"])
-    margin, gap = 60, 40
+    margin, gap = 50, 30
     col = (w - 2 * margin - gap * (n - 1)) / n
     centers = [margin + col / 2 + i * (col + gap) for i in range(n)]
-    extra = [placed(it, cx, b.get("shelf", 712), b.get("product_h", 400)) for it, cx in zip(b["items"], centers)]
-    cols = "".join(f'<div style="width:{col:.0f}px;text-align:center"><div style="font-size:72px;line-height:1.1;letter-spacing:0;color:{it["color"]}">{it["time"]}</div>'
-                   f'<div style="font-size:46px;line-height:1.36;margin-top:6px;text-wrap:balance;color:{it["color"]}">{it["line"]}</div></div>' for it in b["items"])
-    return x.page(b, f"""<div class="copy" style="left:0;right:0;top:{b.get('top', 46)}px;align-items:center;text-align:center">
-<div style="display:flex;align-items:center;gap:36px">{logo(76)}<div style="font-size:84px;letter-spacing:.08em">{b['title']}</div></div>
-<div class="sub" style="font-size:46px;letter-spacing:.16em;margin-top:6px">{b['en']}</div></div>
-<div class="abs" style="left:0;right:0;bottom:0;height:{b.get('band_h', 262)}px;background:rgba(251,248,243,.94);display:flex;gap:{gap}px;padding:22px {margin}px 0">{cols}</div>""", extra=extra)
+    extra = [placed(it, cx, b.get("shelf", 650), b.get("product_h", 340)) for it, cx in zip(b["items"], centers)]
+    ts = b.get("time_style", "plain")
+    cols = "".join(f'<div style="width:{col:.0f}px;text-align:center;color:{it["color"]};border-top:12px solid {it["color"]};padding-top:20px">{styled(it["time"], ts, it["color"], 92)}'
+                   f'<div style="font-size:60px;font-weight:600;line-height:1.25;margin-top:12px;white-space:nowrap">{it["line"]}</div></div>' for it in b["items"])
+    en = kicker(b["en"], x.sub_strong) if b.get("en_style") == "kicker" else f'<div style="font-size:56px;font-weight:600;letter-spacing:.14em;color:{x.sub_strong}">{b["en"]}</div>'
+    return x.page(b, f"""<div class="copy" style="left:0;right:0;top:{b.get('top', 36)}px;align-items:center;text-align:center">
+<div style="display:flex;align-items:center;gap:40px">{logo(88)}{styled(b['title'], b.get('title_style', 'plain'), x.accent, 104, ink=x.ink)}</div>
+<div style="margin-top:12px">{en}</div></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:{b.get('band_h', 350)}px;background:rgba(251,248,243,.97);display:flex;gap:{gap}px;padding:0 {margin}px">{cols}</div>""", extra=extra)
 
 def notes(x, b):
-    """香調介紹：產品放左側（products），右側文字：title 香名、name 品名、story 一段描述、tiers: [[標籤, 香調]]、color 香名色"""
-    rows = "".join(f'<div style="display:flex;align-items:baseline;padding:20px 0;border-top:2px solid rgba(47,42,38,.16)"><span class="sub" style="width:300px;flex:none;font-size:46px">{a}</span><span style="font-size:54px;white-space:nowrap">{t}</span></div>' for a, t in b["tiers"])
-    return x.page(b, f"""<div class="copy" style="left:{b.get('left', 820)}px;top:{b.get('top', 70)}px;width:{b.get('width', 1080)}px">
-<div style="display:flex;align-items:baseline;gap:32px"><span style="font-size:150px;line-height:1.04;letter-spacing:0;color:{b.get('color', x.ink)}">{b['title']}</span><span class="sub" style="font-size:50px;white-space:nowrap">{b['name']}</span></div>
-<div style="font-size:48px;line-height:1.5;margin:22px 0 34px;text-wrap:balance">{b['story']}</div>
-<div style="width:100%;border-bottom:2px solid rgba(47,42,38,.16)">{rows}</div></div>""")
+    """香調介紹：產品放左側（products），右側淺色面板放 title 香名、name 品名、story 描述、tiers: [[標籤, 香調]]、color 香名色
+    樣式：title_style、label_style（plain／block）、watermark（面板右下角的淡色大字底紋）"""
+    c = b.get("color", x.ink)
+    lab = b.get("label_style", "plain")
+    def label(a):
+        if lab == "block":
+            return f'<span style="width:190px;flex:none"><span style="display:inline-block;font-size:56px;font-weight:700;color:#fff;background:{c};border-radius:999px;padding:2px 26px 6px">{a}</span></span>'
+        return f'<span style="width:170px;flex:none;font-size:58px;font-weight:700;color:{x.sub_strong}">{a}</span>'
+    rows = "".join(f'<div style="display:flex;align-items:center;padding:16px 0;{LINE}">{label(a)}<span style="font-size:66px;font-weight:600;white-space:nowrap">{t}</span></div>' for a, t in b["tiers"])
+    wm = f'<div class="abs" style="right:-30px;bottom:-90px;font-size:400px;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:{tint(c, .09)}">{b["watermark"]}</div>' if b.get("watermark") else ""
+    return x.page(b, f"""<div class="abs" style="left:{b.get('left', 780)}px;top:{b.get('top', 56)}px;width:{b.get('width', 1160)}px;background:rgba(251,248,243,.92);border-radius:28px;padding:40px 52px 44px;overflow:hidden">{wm}<div style="position:relative">
+<div style="display:flex;align-items:center;gap:36px">{styled(b['title'], b.get('title_style', 'plain'), c, 160)}<span style="font-size:58px;font-weight:600;white-space:nowrap;color:{x.sub_strong}">{b['name']}</span></div>
+<div style="font-size:60px;font-weight:500;line-height:1.4;margin:24px 0 28px">{b['story']}</div>
+<div style="border-bottom:3px solid rgba(47,42,38,.22)">{rows}</div></div></div>""")
 
 def grid(x, b):
     """商品推薦格：左側標題，右側拱門卡片自動等分，每張卡片放一件產品、品名與價格
-    title、en、note、items: [{cut, name, price, use, h}]；name 最多兩行，用 <br> 指定斷行；price 省略時顯示 cta（預設「查看商品 →」）"""
+    title、en、note、items: [{cut, name, price, cta, badge, use, h}]；name 最多兩行，用 <br> 指定斷行；price 省略時顯示 cta（預設「查看商品 →」）
+    樣式：title_style、price_style（plain／block）；item 的 badge 是卡片右上的圓標"""
     w, h = b["size"]
     n = len(b["items"])
-    x0, x1, gap, top = b.get("cards_left", 640), w - 60, 30, 70
+    x0, x1, gap, top = b.get("cards_left", 620), w - 40, 26, 60
     cw = (x1 - x0 - gap * (n - 1)) / n
     lefts = [x0 + i * (cw + gap) for i in range(n)]
-    card_h = h - top - 60
-    shelf = top + card_h * 0.6
-    extra = [placed(it, l + cw / 2, shelf, b.get("product_h", 440)) for it, l in zip(b["items"], lefts)]
-    cards = "".join(f'<div class="abs" style="left:{l:.0f}px;top:{top}px;width:{cw:.0f}px;height:{card_h}px;background:rgba(251,248,243,.94);border-radius:{cw / 2:.0f}px {cw / 2:.0f}px 18px 18px"></div>' for l in lefts)
+    card_h = h - top - 50
+    shelf = top + card_h - 300
+    extra = [placed(it, l + cw / 2, shelf, b.get("product_h", 380)) for it, l in zip(b["items"], lefts)]
+    cards = "".join(f'<div class="abs" style="left:{l:.0f}px;top:{top}px;width:{cw:.0f}px;height:{card_h}px;background:rgba(251,248,243,.96);border-radius:{cw / 2:.0f}px {cw / 2:.0f}px 20px 20px"></div>' for l in lefts)
+    ps = b.get("price_style", "plain")
     def price(it):
         if it.get("price"):
-            return f'<div style="font-size:64px;letter-spacing:0;margin-top:10px;color:{x.accent}">{it["price"]}</div>'
-        return f'<div class="sub" style="font-size:46px;margin-top:18px">{it.get("cta", "查看商品 →")}</div>'
-    texts = "".join(f'<div class="abs" style="left:{l:.0f}px;top:{shelf + 20:.0f}px;width:{cw:.0f}px;text-align:center"><div style="height:125px;display:flex;align-items:flex-end;justify-content:center;font-size:48px;line-height:1.3">{it["name"]}</div>{price(it)}</div>' for it, l in zip(b["items"], lefts))
-    note = f'<div class="sub" style="font-size:46px;line-height:1.5;margin-top:30px">{b["note"]}</div>' if b.get("note") else ""
-    return x.page(b, f"""<div class="copy" style="left:90px;top:{b.get('top', 250)}px;width:{x0 - 140}px">{logo(80)}
-<div style="font-size:104px;line-height:1.2;margin-top:30px;white-space:nowrap">{b['title']}</div>
-<div class="sub" style="font-size:46px;letter-spacing:.12em;margin-top:8px">{b['en']}</div>{note}</div>{texts}""", under=cards, extra=extra)
+            return f'<div style="margin-top:10px">{styled(it["price"], ps, x.accent, 72 if ps == "block" else 80)}</div>'
+        return f'<div style="font-size:60px;font-weight:600;line-height:1.1;margin-top:20px;color:{x.sub_strong}">{it.get("cta", "查看商品 →")}</div>'
+    texts = "".join(f'<div class="abs" style="left:{l:.0f}px;top:{shelf + 22:.0f}px;width:{cw:.0f}px;text-align:center"><div style="height:150px;display:flex;align-items:flex-end;justify-content:center;font-size:60px;font-weight:600;line-height:1.25">{it["name"]}</div>{price(it)}</div>' for it, l in zip(b["items"], lefts))
+    badges = "".join(badge(it["badge"], x.accent, 170, l + cw - 150, top + 10, 56) for it, l in zip(b["items"], lefts) if it.get("badge"))
+    note = f'<div style="font-size:60px;font-weight:600;line-height:1.4;margin-top:30px;color:{x.sub_strong}">{b["note"]}</div>' if b.get("note") else ""
+    return x.page(b, f"""<div class="copy" style="left:90px;top:{b.get('top', 250)}px;width:{x0 - 130}px">{logo(96)}
+<div style="margin-top:34px">{styled(b['title'], b.get('title_style', 'plain'), x.accent, 112, ink=x.ink)}</div>
+<div style="font-size:56px;font-weight:600;letter-spacing:.12em;margin-top:14px;color:{x.sub_strong}">{b['en']}</div>{note}</div>{texts}{badges}""", under=cards, extra=extra)
 
 def feature(x, b):
-    """主打單品：產品放右側（products），左側 tag 標籤、title（價格 price 接在右邊）、en、points: [[項目, 說明]]（兩行一組）"""
-    pts = "".join(f'<div style="padding:14px 0 16px;border-top:2px solid rgba(47,42,38,.16)"><div style="font-size:52px;line-height:1.3;white-space:nowrap">{a}</div><div class="sub" style="font-size:46px;line-height:1.3;white-space:nowrap">{t}</div></div>' for a, t in b["points"])
-    price = f'<span style="font-size:72px;letter-spacing:0;color:{x.accent}">{b["price"]}</span>' if b.get("price") else ""
-    return x.page(b, f"""<div class="copy" style="left:110px;top:{b.get('top', 64)}px;width:{b.get('width', 1000)}px">
-<span class="pill">{b['tag']}</span>
-<div style="display:flex;align-items:baseline;gap:44px;margin-top:20px"><span style="font-size:112px;line-height:1.16;white-space:nowrap">{b['title']}</span>{price}</div>
-<div class="sub" style="font-size:48px;letter-spacing:.1em;margin:4px 0 24px">{b['en']}</div>
-<div style="width:100%;border-bottom:2px solid rgba(47,42,38,.16)">{pts}</div></div>""")
+    """主打單品：產品放右側（products），左側 tag 標籤、title（價格 price 接在右邊）、en、points: [[項目, 說明]]（兩行一組）
+    樣式：tag_style（block 膠囊／ribbon 斜角色帶）、title_style、price_style、numbered（賣點加 01 02 03）
+    文字壓在照片上時，用 veil 加一層左深右淡的漸層，手機上才看得清楚"""
+    a = x.accent
+    def point(i, name, desc):
+        num = f'<span style="flex:none;width:118px;font-size:64px;font-weight:700;letter-spacing:0;color:{a}">{i:02d}</span>' if b.get("numbered") else ""
+        return (f'<div style="display:flex;align-items:baseline;padding:12px 0 14px;{LINE}">{num}<div><div style="font-size:64px;font-weight:600;line-height:1.25;white-space:nowrap">{name}</div>'
+                f'<div style="font-size:58px;font-weight:500;line-height:1.25;white-space:nowrap;color:{x.sub_strong}">{desc}</div></div></div>')
+    pts = "".join(point(i, n, d) for i, (n, d) in enumerate(b["points"], 1))
+    price = styled(b["price"], b.get("price_style", "plain"), a, 88) if b.get("price") else ""
+    tag = styled(b["tag"], b.get("tag_style", "block"), a, 56, 600)
+    return x.page(b, f"""<div class="copy" style="left:110px;top:{b.get('top', 46)}px;width:{b.get('width', 1060)}px">
+{tag}
+<div style="display:flex;align-items:center;gap:44px;margin-top:18px">{styled(b['title'], b.get('title_style', 'plain'), a, 128, ink=x.ink)}{price}</div>
+<div style="font-size:56px;font-weight:600;letter-spacing:.1em;margin:8px 0 18px;color:{x.sub_strong}">{b['en']}</div>
+<div style="width:100%;border-bottom:3px solid rgba(47,42,38,.22)">{pts}</div></div>""")
 
 TEMPLATES = dict(promo=promo, home=home, lead=lead, series=series, scent=scent, tile=tile, guide=guide, notes=notes, grid=grid, feature=feature)
 
 def html_of(x, b):
     doc = b["tpl"](x, b)
-    small = [int(v) for v in re.findall(r"font-size:(\d+)px", doc) if int(v) < MIN_FONT]
+    # 只檢查實際內容；<style> 裡的預設字級若被用到，會在內容裡另外寫 font-size 覆寫
+    small = [int(v) for v in re.findall(r"font-size:(\d+)px", doc.split("</style>", 1)[-1]) if int(v) < x.min_font]
     if small:
-        raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{small}")
+        raise ValueError(f"{b['file']} 字級低於 {x.min_font}px：{small}")
     return doc
 
 def overview(x, version):
