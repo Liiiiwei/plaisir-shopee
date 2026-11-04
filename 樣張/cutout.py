@@ -1,22 +1,50 @@
 # 用法：python3 樣張/cutout.py [--force] [產品名...]
 # 去背兩段：① 原始遮罩 v2/cut/<產品>.png：macOS 用 Vision（cutout.swift），其他系統用 BiRefNet
 #           ② 依產品修正 → v2/cut/trim/（去背成品，高 900）與 v2/cut/shadow/（硬影）
+#           ③ 情境版用的衍生檔 → v3/cut/glass、solid（50ml 瓶玻璃與瓶身分層）、v3/cut/trim/擴香.png
+#             v3 之後的每一版都共用 v2/cut 與 v3/cut，不必每版重做
 # 產品名＝來源照檔名（不含副檔名）：先找 品牌資料/官方產品照/<名>.jpg，再找 樣張/參考圖/<名>.png
 # 新產品：把來源照放進上述資料夾後執行 python3 樣張/cutout.py <名>
-# 只在來源照或原始遮罩比成品新時重做；改了本檔的座標或參數，加 --force 重做第②段（原始遮罩只跟來源照有關，不會重跑）
+# 只在輸入內容變了才重做（比對 v2/cut/inputs.json 記下的雜湊，不看檔案時間，剛 clone 也判斷得準）；
+# 改了本檔的座標或參數，加 --force 重做第②③段（原始遮罩只跟來源照有關，不會重跑）
 # 指定遮罩引擎：環境變數 CUTOUT_BACKEND=vision 或 birefnet
 # BiRefNet 不會把瓶影、桌面影當成主體，透明玻璃也較完整，適合沒有實測座標的新產品；
 #   CPU 每張約 25 秒、需約 8 GB 記憶體；需 pip install onnxruntime，模型（約 970 MB）放在 .context/models/birefnet.onnx 或以 BIREFNET_MODEL 指定：
 #   https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx
-import hashlib, os, platform, shutil, subprocess, sys
+import hashlib, json, os, platform, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
-from common import HERE, ROOT, stale
+from common import HERE, ROOT
 
-V2 = HERE / "v2"
+V2, V3 = HERE / "v2", HERE / "v3"
 CUT = V2 / "cut"
 TRIM_H = 900
+
+class Ledger:
+    """記錄每個產物當時輸入檔的內容雜湊，內容沒變就不重做。記錄檔進版控"""
+    path = CUT / "inputs.json"
+
+    def __init__(self):
+        self.data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+
+    @staticmethod
+    def fingerprint(inputs):
+        return "+".join(hashlib.sha1(Path(f).read_bytes()).hexdigest()[:16] for f in inputs)
+
+    def fresh(self, key, targets, inputs):
+        if not all(Path(t).exists() for t in targets):
+            return False
+        fp = self.fingerprint(inputs)
+        if key not in self.data:  # 記錄檔出現前就有的產物：直接登記為最新
+            self.data[key] = fp
+        return self.data[key] == fp
+
+    def record(self, key, inputs):
+        self.data[key] = self.fingerprint(inputs)
+
+    def save(self):
+        self.path.write_text(json.dumps(dict(sorted(self.data.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 def source_of(stem):
     for p in (ROOT / "品牌資料" / "官方產品照" / f"{stem}.jpg", HERE / "參考圖" / f"{stem}.png"):
@@ -132,9 +160,9 @@ def needs_raw(stem):
     """50ml 瓶整個改用幾何遮罩，不需要 Vision 結果"""
     return stem not in BOTTLES
 
-def make_raw(stems):
+def make_raw(stems, led):
     """缺少或過期的原始遮罩交給 Vision；內容相同的來源照只算一次（三款擴香官方照是同一張）"""
-    todo = [s for s in stems if needs_raw(s) and stale(CUT / f"{s}.png", source_of(s))]
+    todo = [s for s in stems if needs_raw(s) and not led.fresh(f"raw:{s}", [CUT / f"{s}.png"], [source_of(s)])]
     if not todo:
         return
     groups = {}
@@ -159,6 +187,8 @@ def make_raw(stems):
         if (CUT / f"{g[0]}.png").exists():
             for s in g[1:]:
                 shutil.copy(CUT / f"{g[0]}.png", CUT / f"{s}.png")
+            for s in g:
+                led.record(f"raw:{s}", [source_of(s)])
     if failed:
         raise SystemExit("原始遮罩有失敗項目，見上方訊息")
 
@@ -187,6 +217,77 @@ def refine(stem):
     im.save(CUT / "trim" / f"{stem}.png")
     extrude_shadow(im.getchannel("A")).save(CUT / "shadow" / f"{stem}.png")
 
+# 瓶身標籤在去背圖（高 900）的實測範圍：左、上、右、下
+LABELS = {
+    "8am-淡香精50ml": (53, 330, 406, 832),
+    "3pm-淡香精50ml": (59, 330, 413, 832),
+    "5pm-淡香精50ml": (56, 330, 413, 832),
+    "midnight-淡香精50ml": (52, 330, 412, 830),
+}
+def split_bottles(led, force=False):
+    """玻璃除以官方照底色後以 multiply 疊上場景，瓶蓋與標籤維持不透明"""
+    for sub in ("glass", "solid"):
+        (V3 / "cut" / sub).mkdir(parents=True, exist_ok=True)
+    for stem, (body, cap) in BOTTLES.items():
+        src = V2 / "cut" / "trim" / f"{stem}.png"
+        if not force and led.fresh(f"glass:{stem}", [V3 / "cut" / sub / f"{stem}.png" for sub in ("glass", "solid")], [src]):
+            continue
+        im = Image.open(src).convert("RGBA")
+        w, h = im.size
+        cap_bottom = round((cap[3] - cap[1]) / (body[3] - cap[1]) * h)
+        l, t, r, b = LABELS[stem]
+        s = 4
+        mask = Image.new("L", (w * s, h * s), 0)
+        d = ImageDraw.Draw(mask)
+        d.rectangle([0, 0, w * s, cap_bottom * s], fill=255)
+        d.ellipse([l * s, t * s, r * s, (t + r - l) * s], fill=255)
+        d.rounded_rectangle([l * s, (t + (r - l) // 2) * s, r * s, b * s], radius=18 * s, fill=255)
+        mask = mask.resize((w, h), Image.LANCZOS)
+        rgba = np.asarray(im, dtype=np.float32)
+        paper = 236.0
+        glass = rgba.copy()
+        glass[..., :3] = np.clip(rgba[..., :3] / paper * 255, 0, 255)
+        Image.fromarray(glass.astype(np.uint8)).save(V3 / "cut" / "glass" / f"{stem}.png")
+        solid = im.copy()
+        solid.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(mask))))
+        solid.save(V3 / "cut" / "solid" / f"{stem}.png")
+        led.record(f"glass:{stem}", [src])
+
+def build_diffuser(led, force=False):
+    """V2 擴香瓶身帶官方照的硬影與頸部缺口：改用高解析瓶身，瓶蓋以上換成原圖的蘆葦桿"""
+    target = V3 / "cut" / "trim" / "擴香.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    sources = (V3 / "cut" / "diffuser" / "body-raw.png", V2 / "cut" / "trim" / "white-dawn-擴香.png")
+    if not force and led.fresh("diffuser", [target], sources):
+        return
+    raw = Image.open(sources[0]).convert("RGBA")
+    raw = raw.crop(raw.getchannel("A").getbbox())
+    px = np.asarray(raw, dtype=np.float32)
+    center = px[:, raw.width // 2 - 40:raw.width // 2 + 40]
+    warm = (center[..., 0] - center[..., 2]).mean(axis=1) > 10
+    rim = int(np.argmax(warm & (center[..., 3].mean(axis=1) > 200)))
+    body = raw.crop((0, rim, raw.width, raw.height))
+    body = body.resize((540, round(body.height * 540 / body.width)), Image.LANCZOS)
+    old = Image.open(V2 / "cut" / "trim" / "white-dawn-擴香.png").convert("RGBA")
+    widths = (np.asarray(old.getchannel("A")) > 128).sum(axis=1)
+    old_rim = int(np.argmax(widths > 70))
+    reeds = old.crop((0, 0, old.width, old_rim + 3))
+    scale = 540 / old.width
+    reeds = reeds.resize((540, round(reeds.height * scale)), Image.LANCZOS)
+    canvas = Image.new("RGBA", (540, reeds.height + body.height - 8), (0, 0, 0, 0))
+    canvas.alpha_composite(reeds, (0, 0))
+    canvas.alpha_composite(body, (0, reeds.height - 8))
+    canvas.save(target)
+    led.record("diffuser", sources)
+
+_sizes = {}
+def cut_size(path):
+    """同一張去背圖會在多張橫幅重複出現，尺寸只讀一次"""
+    if path not in _sizes:
+        with Image.open(path) as im:
+            _sizes[path] = im.size
+    return _sizes[path]
+
 def all_stems():
     """已有原始遮罩或去背成品的產品，加上 50ml 瓶"""
     return sorted({f.stem for f in CUT.glob("*.png")} | {f.stem for f in (CUT / "trim").glob("*.png")} | set(BOTTLES))
@@ -195,13 +296,20 @@ def prepare_cuts(stems=None, force=False):
     stems = stems or all_stems()
     (CUT / "trim").mkdir(parents=True, exist_ok=True)
     (CUT / "shadow").mkdir(exist_ok=True)
-    make_raw(stems)
+    led = Ledger()
     done = []
-    for s in stems:
-        inputs = [source_of(s)] + ([CUT / f"{s}.png"] if needs_raw(s) else [])
-        if force or any(stale(CUT / d / f"{s}.png", *inputs) for d in ("trim", "shadow")):
-            refine(s)
-            done.append(s)
+    try:
+        make_raw(stems, led)
+        for s in stems:
+            inputs = [source_of(s)] + ([CUT / f"{s}.png"] if needs_raw(s) else [])
+            if force or not led.fresh(f"cut:{s}", [CUT / d / f"{s}.png" for d in ("trim", "shadow")], inputs):
+                refine(s)
+                led.record(f"cut:{s}", inputs)
+                done.append(s)
+        split_bottles(led, force)
+        build_diffuser(led, force)
+    finally:
+        led.save()
     return done
 
 if __name__ == "__main__":

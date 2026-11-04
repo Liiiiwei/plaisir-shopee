@@ -1,0 +1,152 @@
+{
+  "title": "SW19 雙11開館",
+  "theme": { "ink": "#2F2A26", "sub": "#6B6158", "paper": "#F3EDE4", "accent": "#6E5A49" },
+  "presets": {
+    "BEHIND_R": { "contact": 0.42, "cast": [-72, 0.1, 26, 0.2], "grade": "sepia(.07)" },
+    "BEHIND_L": { "contact": 0.42, "cast": [72, 0.1, 26, 0.2], "grade": "sepia(.07)" },
+    "FRONT_L": { "contact": 0.42, "cast": [-70, -0.12, 26, 0.18], "grade": "sepia(.07)" },
+    "GROUND": { "contact": 0.42, "cast": [-70, -0.1, 22, 0.2] },
+    "INCENSE": { "wall": [-10, 12, 7, 0.3] },
+    "CERAMIC": { "grade": "sepia(.16) brightness(.94)" }
+  },
+  "banners": [
+    {
+      "file": "雙11開館-00-首頁圖-A人物情境", "size": [2000, 1000], "bg": "h00a", "tpl": "home",
+      "title": "官方旗艦館", "en": "OFFICIAL FLAGSHIP STORE", "line": "JEONGHAN for SW19", "note": "以時間書寫香氣 Scent of Time",
+      "products": [
+        { "cut": "midnight-淡香精50ml", "h": 360, "cx": 1256, "bottom": 832, "use": ["BEHIND_R"] }
+      ]
+    },
+    {
+      "file": "雙11開館-00-首頁圖-B窗邊靜物", "size": [2000, 1000], "bg": "h00b", "tpl": "home",
+      "title": "官方旗艦館", "en": "OFFICIAL FLAGSHIP STORE", "line": "JEONGHAN for SW19", "note": "以時間書寫香氣 Scent of Time",
+      "products": [
+        { "cut": "midnight-淡香精50ml", "h": 640, "cx": 1590, "bottom": 758, "use": ["BEHIND_R"] }
+      ]
+    },
+    {
+      "file": "雙11開館-01-開館慶全館88折", "size": [2000, 1000], "bg": "h01", "tpl": "promo",
+      "event": "雙11開館慶", "discount": "88",
+      "gifts": [
+        { "label": "下單即贈", "text": "迷你淡香精單入體驗 0.8ml", "flex": 1.7 },
+        { "label": "滿 NT$3,000 贈", "text": "護手霜 5ml", "flex": 1 }
+      ],
+      "coupons": [["2,000", "200"], ["4,000", "400"]],
+      "products": [
+        { "cut": "midnight-淡香精50ml", "h": 640, "cx": 300, "bottom": 734, "use": ["BEHIND_R"] },
+        { "cut": "midnight-護手霜", "h": 320, "cx": 600, "bottom": 744, "use": ["BEHIND_R"] }
+      ]
+    },
+    {
+      "file": "雙11開館-02-淨漢拿商品圖", "size": [2000, 1000], "bg": "h02", "bgdir": "../v2/bg", "tpl": "lead",
+      "title": "JEONGHAN<br>for SW19", "line": "Midnight 淡香精 50ml"
+    },
+    {
+      "file": "雙11開館-03-首爾系列", "size": [2000, 1000], "bg": "s03", "bgdir": "../v2/bg", "tpl": "series",
+      "veil": "<div class=\"abs\" style=\"inset:0;background:rgba(244,243,241,.5)\"></div>",
+      "title": "首爾系列", "en": "SEOUL", "top": 240, "list_size": 50,
+      "list": ["6am ／ Midnight", "香精 EXTRAIT DE PARFUM"], "note": "在靜謐與能量之間，<br>描繪首爾的氣味",
+      "products": [
+        { "cut": "seoul-6am-香精30ml", "h": 720, "cx": 1130, "bottom": 880, "wall": [-30, 26, 16, 0.24] },
+        { "cut": "seoul-midnight-香精30ml", "h": 720, "cx": 1630, "bottom": 880, "wall": [-30, 26, 16, 0.24] }
+      ]
+    },
+    {
+      "file": "雙11開館-04-品牌故事", "size": [2000, 1000], "bg": "s04-mono", "bgdir": "../v2/bg", "tpl": "series",
+      "title": "以時間書寫香氣", "title_size": 96, "en": "BRAND STORY", "top": 276,
+      "list": ["Scent of Time"], "note": "品牌名稱取自倫敦溫布頓的<br>郵遞區號"
+    },
+    {
+      "file": "雙11開館-05-線香全系列", "size": [2000, 1000], "bg": "s05", "tpl": "series",
+      "title": "線香全系列", "en": "INCENSE", "list": ["晨曦白露 White Dawn", "暮色檀香 Santal Dusk", "月色玫瑰 Lunar Rose"],
+      "products": [
+        { "cut": "white-dawn-線香", "h": 380, "cx": 1150, "bottom": 490, "use": ["INCENSE"] },
+        { "cut": "santal-dusk-線香", "h": 380, "cx": 1690, "bottom": 670, "use": ["INCENSE"] },
+        { "cut": "lunar-rose-線香", "h": 380, "cx": 1150, "bottom": 900, "use": ["INCENSE"] }
+      ]
+    },
+    {
+      "file": "雙11開館-06-車香全系列", "size": [2000, 1000], "bg": "s06", "tpl": "series",
+      "title": "車香全系列", "en": "CAR FRAGRANCE", "list": ["晨曦白露 White Dawn", "午後花園 Midday Garden", "檀香暮色 Santal Dusk"],
+      "products": [
+        { "cut": "white-dawn-車香", "h": 340, "cx": 1420, "bottom": 670, "wall": [10, 14, 12, 0.3] }
+      ]
+    },
+    {
+      "file": "雙11開館-07-擴香全系列", "size": [2000, 1000], "bg": "s07", "tpl": "series",
+      "title": "擴香全系列", "en": "REED DIFFUSER", "list": ["晨曦白露 White Dawn", "午後花園 Midday Garden", "暮色檀香 Santal Dusk"],
+      "products": [
+        { "cut": "擴香", "h": 780, "cx": 1080, "bottom": 846, "use": ["BEHIND_L", "CERAMIC"] },
+        { "cut": "擴香", "h": 780, "cx": 1350, "bottom": 846, "use": ["BEHIND_L", "CERAMIC"] },
+        { "cut": "擴香", "h": 780, "cx": 1620, "bottom": 846, "use": ["BEHIND_L", "CERAMIC"] }
+      ]
+    },
+    {
+      "file": "雙11開館-08-香水全系列", "size": [2000, 1000], "bg": "s08", "tpl": "series",
+      "title": "香水全系列", "en": "EAU DE PARFUM", "top": 300, "list": ["8am ／ 3pm", "5pm ／ Midnight"],
+      "products": [
+        { "cut": "8am-淡香精50ml", "h": 500, "cx": 1005, "bottom": 800, "use": ["FRONT_L"] },
+        { "cut": "3pm-淡香精50ml", "h": 500, "cx": 1277, "bottom": 800, "use": ["FRONT_L"] },
+        { "cut": "5pm-淡香精50ml", "h": 500, "cx": 1549, "bottom": 800, "use": ["FRONT_L"] },
+        { "cut": "midnight-淡香精50ml", "h": 500, "cx": 1821, "bottom": 800, "use": ["FRONT_L"] }
+      ]
+    },
+    {
+      "file": "雙11開館-09-香味8am", "size": [1000, 1000], "bg": "p09", "bgdir": "../v2/bg", "tpl": "scent",
+      "title": "8am", "line": "清晨的雪花蓮與沉香", "sub": "SW19 淡香精 50ml", "colors": ["#4C7186", "#4C7186"],
+      "products": [
+        { "cut": "8am-淡香精50ml", "h": 560, "cx": 500, "bottom": 942, "use": ["GROUND"] }
+      ]
+    },
+    {
+      "file": "雙11開館-10-香味3pm", "size": [1000, 1000], "bg": "p10", "bgdir": "../v2/bg", "tpl": "scent",
+      "title": "3pm", "line": "午後陽光下的果香與青草", "sub": "SW19 淡香精 50ml", "colors": ["#B8551C", "#B8551C"],
+      "products": [
+        { "cut": "3pm-淡香精50ml", "h": 560, "cx": 500, "bottom": 942, "use": ["GROUND"] }
+      ]
+    },
+    {
+      "file": "雙11開館-11-香味5pm", "size": [1000, 1000], "bg": "p11", "bgdir": "../v2/bg", "tpl": "scent",
+      "title": "5pm", "line": "黃昏微風中的玫瑰", "sub": "SW19 淡香精 50ml", "colors": ["#A84F6B", "#A84F6B"],
+      "products": [
+        { "cut": "5pm-淡香精50ml", "h": 560, "cx": 500, "bottom": 942, "use": ["GROUND"] }
+      ]
+    },
+    {
+      "file": "雙11開館-12-香味Midnight", "size": [1000, 1000], "bg": "p12-nomoon", "bgdir": "../v2/bg", "tpl": "scent",
+      "title": "Midnight", "line": "月光下的靜謐森林", "sub": "SW19 淡香精 50ml", "colors": ["#FFFFFF", "#ECE9E7"],
+      "products": [
+        { "cut": "midnight-淡香精50ml", "h": 560, "cx": 500, "bottom": 942, "contact": 0.7, "cast": [-70, -0.1, 22, 0.3] }
+      ]
+    },
+    {
+      "file": "雙11開館-13-系列香水", "size": [1000, 1000], "bg": "t13", "tpl": "tile",
+      "title": "香水系列", "en": "EAU DE PARFUM",
+      "products": [
+        { "cut": "midnight-淡香精50ml", "h": 590, "cx": 500, "bottom": 716, "use": ["FRONT_L"] }
+      ]
+    },
+    {
+      "file": "雙11開館-14-系列護手霜", "size": [1000, 1000], "bg": "t14", "tpl": "tile",
+      "title": "護手霜", "en": "HAND CREAM",
+      "products": [
+        { "cut": "midnight-護手霜", "h": 560, "cx": 500, "bottom": 712, "use": ["FRONT_L"] }
+      ]
+    },
+    {
+      "file": "雙11開館-15-系列身體香氛", "size": [1000, 1000], "bg": "t15", "tpl": "tile",
+      "title": "身體香氛", "en": "BODY CARE",
+      "products": [
+        { "cut": "midnight-髮香", "h": 560, "cx": 480, "bottom": 642, "use": ["FRONT_L"] }
+      ]
+    },
+    {
+      "file": "雙11開館-16-系列空間香氛", "size": [1000, 1000], "bg": "t16", "tpl": "tile",
+      "title": "擴香‧線香", "en": "HOME FRAGRANCE",
+      "products": [
+        { "cut": "擴香", "h": 670, "cx": 270, "bottom": 726, "use": ["FRONT_L", "CERAMIC"] },
+        { "cut": "white-dawn-線香", "h": 290, "cx": 680, "bottom": 744, "use": ["INCENSE"] }
+      ]
+    }
+  ]
+}

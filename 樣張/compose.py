@@ -1,10 +1,11 @@
 # 用法：python3 樣張/compose.py [檔名關鍵字...]
+# v2 專用的舊版合成（純色＋硬影風格）；v3 起改用 build.py 與 <版本>-layout.json
 # 三層合成：v2/bg 無字底圖 → v2/cut 官方照去背與投影 → HTML 疊官方 Logo 與文字 → 輸出 PNG
 import sys
 import numpy as np
 from PIL import Image
 from common import ROOT, run_all, screenshot
-from cutout import BOTTLES, SHADOW_PAD, prepare_cuts
+from cutout import BOTTLES, SHADOW_PAD, cut_size, prepare_cuts
 
 V2 = ROOT / "樣張" / "v2"
 
@@ -16,14 +17,6 @@ def prepare_mono():
     g = np.clip((g - 0.12) / 0.78, 0, 1)[..., None] ** 0.75
     ink, paper = np.array([0x4E, 0x4A, 0x49], np.float32), np.array([0xF4, 0xF3, 0xF1], np.float32)
     Image.fromarray((ink + (paper - ink) * g).astype(np.uint8)).save(target)
-
-_sizes = {}
-def cut_size(path):
-    """同一張去背圖會在多張橫幅重複出現，尺寸只讀一次"""
-    if path not in _sizes:
-        with Image.open(path) as im:
-            _sizes[path] = im.size
-    return _sizes[path]
 
 def product(p):
     w, h = cut_size(V2 / "cut" / "trim" / f"{p['cut']}.png")
