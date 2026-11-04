@@ -1,13 +1,11 @@
-# 用法：/tmp/shopee-scripts/vc/bin/python 樣張/compose_v3.py [檔名關鍵字...]
+# 用法：python3 樣張/compose_v3.py [檔名關鍵字...]
 # 四層合成：v3/bg 情境底圖 → 柔和投影 → 官方照去背（玻璃以 multiply 透出場景）→ HTML 疊官方 Logo 與文字
-import re, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+import re, sys
 import numpy as np
 from PIL import Image, ImageDraw
-from compose import BOTTLES, CHROME
+from common import ROOT, run_all, screenshot, stale
+from compose import BOTTLES, cut_size
 
-ROOT = Path(__file__).resolve().parent.parent
 V2, V3 = ROOT / "樣張" / "v2", ROOT / "樣張" / "v3"
 INK, SUB, PAPER = "#2F2A26", "#6B6158", "#F3EDE4"
 BROWN = "#6E5A49"
@@ -25,7 +23,10 @@ def split_bottles():
     for sub in ("glass", "solid"):
         (V3 / "cut" / sub).mkdir(parents=True, exist_ok=True)
     for stem, (body, cap) in BOTTLES.items():
-        im = Image.open(V2 / "cut" / "trim" / f"{stem}.png").convert("RGBA")
+        src = V2 / "cut" / "trim" / f"{stem}.png"
+        if not any(stale(V3 / "cut" / sub / f"{stem}.png", src, __file__) for sub in ("glass", "solid")):
+            continue
+        im = Image.open(src).convert("RGBA")
         w, h = im.size
         cap_bottom = round((cap[3] - cap[1]) / (body[3] - cap[1]) * h)
         l, t, r, b = LABELS[stem]
@@ -49,7 +50,10 @@ def build_diffuser():
     """V2 擴香瓶身帶官方照的硬影與頸部缺口：改用高解析瓶身，瓶蓋以上換成原圖的蘆葦桿"""
     target = V3 / "cut" / "trim" / "擴香.png"
     target.parent.mkdir(parents=True, exist_ok=True)
-    raw = Image.open(V3 / "cut" / "diffuser" / "body-raw.png").convert("RGBA")
+    sources = (V3 / "cut" / "diffuser" / "body-raw.png", V2 / "cut" / "trim" / "white-dawn-擴香.png", __file__)
+    if not stale(target, *sources):
+        return
+    raw = Image.open(sources[0]).convert("RGBA")
     raw = raw.crop(raw.getchannel("A").getbbox())
     px = np.asarray(raw, dtype=np.float32)
     center = px[:, raw.width // 2 - 40:raw.width // 2 + 40]
@@ -71,7 +75,7 @@ def build_diffuser():
 def product(p):
     local = V3 / "cut" / "trim" / f"{p['cut']}.png"
     file = local if local.exists() else V2 / "cut" / "trim" / f"{p['cut']}.png"
-    w, h = Image.open(file).size
+    w, h = cut_size(file)
     H = p["h"]; W = w * H / h
     left, top = p["cx"] - W / 2, p["bottom"] - H
     box = f"left:{left:.1f}px;top:{top:.1f}px;height:{H}px"
@@ -197,19 +201,18 @@ def render(b):
     if small:
         raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{small}")
     html.write_text(doc, encoding="utf-8")
-    w, h = b["size"]
-    out = V3 / f"{b['file']}.png"
-    subprocess.run([CHROME, "--headless", f"--screenshot={out}", f"--window-size={w},{h}", "--force-device-scale-factor=1",
-                    "--hide-scrollbars", "--virtual-time-budget=5000", f"file://{html}"], capture_output=True, timeout=120)
-    return out
+    return screenshot(html, V3 / f"{b['file']}.png", b["size"])
 
 def main():
     (V3 / "html").mkdir(parents=True, exist_ok=True)
     split_bottles(); build_diffuser()
     keys = sys.argv[1:]
     items = [b for b in BANNERS if not keys or any(k in b["file"] for k in keys)]
-    with ThreadPoolExecutor(4) as ex:
-        for out in ex.map(render, items):
-            print(out.name, Image.open(out).size)
+    failed = 0
+    for out in run_all(render, items):
+        failed += isinstance(out, Exception)
+        print(out if isinstance(out, Exception) else f"{out.name} {Image.open(out).size}", flush=True)
+    sys.exit(1 if failed else 0)
 
-main()
+if __name__ == "__main__":
+    main()

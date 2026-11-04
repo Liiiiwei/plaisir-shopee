@@ -1,14 +1,11 @@
-# 用法：/tmp/shopee-scripts/vc/bin/python 樣張/compose.py [檔名關鍵字...]
+# 用法：python3 樣張/compose.py [檔名關鍵字...]
 # 三層合成：v2/bg 無字底圖 → v2/cut 官方照去背與投影 → HTML 疊官方 Logo 與文字 → 輸出 PNG
-import subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+import sys
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from common import ROOT, run_all, screenshot
 
-ROOT = Path(__file__).resolve().parent.parent
 V2 = ROOT / "樣張" / "v2"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SHADOW_PAD = 420
 
 # 官方照實測座標（body 左上右下、cap 左上右下）；Vision 會把瓶影當主體，50ml 瓶改用幾何遮罩
@@ -127,9 +124,16 @@ def prepare_mono():
     ink, paper = np.array([0x4E, 0x4A, 0x49], np.float32), np.array([0xF4, 0xF3, 0xF1], np.float32)
     Image.fromarray((ink + (paper - ink) * g).astype(np.uint8)).save(target)
 
+_sizes = {}
+def cut_size(path):
+    """同一張去背圖會在多張橫幅重複出現，尺寸只讀一次"""
+    if path not in _sizes:
+        with Image.open(path) as im:
+            _sizes[path] = im.size
+    return _sizes[path]
+
 def product(p):
-    t = V2 / "cut" / "trim" / f"{p['cut']}.png"
-    w, h = Image.open(t).size
+    w, h = cut_size(V2 / "cut" / "trim" / f"{p['cut']}.png")
     H = p["h"]; s = H / h; W = w * s
     left = p["cx"] - W / 2; top = p["bottom"] - H
     op = p.get("shadow", 0.34)
@@ -249,20 +253,18 @@ BANNERS = [
 def render(b):
     html = V2 / "html" / f"{b['file']}.html"
     html.write_text(b["tpl"](b), encoding="utf-8")
-    w, h = b["size"]
-    out = V2 / f"{b['file']}.png"
-    subprocess.run([CHROME, "--headless", f"--screenshot={out}", f"--window-size={w},{h}", "--force-device-scale-factor=1",
-                    "--hide-scrollbars", "--virtual-time-budget=5000", f"file://{html}"], capture_output=True, timeout=120)
-    return out
+    return screenshot(html, V2 / f"{b['file']}.png", b["size"])
 
 def main():
     (V2 / "html").mkdir(exist_ok=True)
     prepare_cuts(); prepare_mono()
     keys = sys.argv[1:]
     items = [b for b in BANNERS if (not keys or any(k in b["file"] for k in keys)) and (V2 / "bg" / f"{b['bg']}.png").exists()]
-    with ThreadPoolExecutor(4) as ex:
-        for out in ex.map(render, items):
-            print(out.name, Image.open(out).size)
+    failed = 0
+    for out in run_all(render, items):
+        failed += isinstance(out, Exception)
+        print(out if isinstance(out, Exception) else f"{out.name} {Image.open(out).size}", flush=True)
+    sys.exit(1 if failed else 0)
 
 if __name__ == "__main__":
     main()

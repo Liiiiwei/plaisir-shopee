@@ -1,10 +1,9 @@
 # 用法：python3 樣張/generate.py <版本資料夾> [--style-ref 檔案] [id...]
-import json, subprocess, sys, shutil
-from concurrent.futures import ThreadPoolExecutor
+import json, sys
 from pathlib import Path
+from PIL import Image
+from common import HERE, codex_image, run_all
 
-ROOT = Path(__file__).resolve().parent.parent
-HERE = ROOT / "樣張"
 args = sys.argv[1:]
 out = HERE / args.pop(0)
 style_ref = None
@@ -41,29 +40,23 @@ def run(x):
     prompt = prompt_for(x, raw)
     (out / "prompts").mkdir(exist_ok=True)
     (out / "prompts" / f"{x['id']}.txt").write_text(prompt, encoding="utf-8")
-    cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(ROOT)]
     refs = [HERE / "參考圖" / "代運營參考_質感.png", *[HERE / "參考圖" / r for r in x["refs"]]]
     if style_ref:
         refs.append(style_ref)
-    for r in refs:
-        cmd += ["-i", str(r)]
-    cmd += ["-o", str(out / "prompts" / f"{x['id']}.result.txt"), "-"]
-    try:
-        p = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=420)
-    except subprocess.TimeoutExpired:
+    res = codex_image(prompt, refs, out / "prompts" / f"{x['id']}.result.txt")
+    if res is None:
         return x["id"], "逾時"
-    if p.returncode != 0 or not raw.exists():
-        (out / "prompts" / f"{x['id']}.err.txt").write_text(p.stdout[-3000:] + p.stderr[-3000:], encoding="utf-8")
-        return x["id"], f"失敗 exit={p.returncode}"
-    info = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(raw)], capture_output=True, text=True).stdout
-    rw = int(info.split("pixelWidth:")[1].split()[0]); rh = int(info.split("pixelHeight:")[1].split()[0])
+    code, log = res
+    if code != 0 or not raw.exists():
+        (out / "prompts" / f"{x['id']}.err.txt").write_text(log, encoding="utf-8")
+        return x["id"], f"失敗 exit={code}"
     w, h = x["size"]
-    if abs(rw / rh - w / h) > 0.02:
-        return x["id"], f"比例不符 {rw}x{rh}"
-    shutil.copy(raw, final)
-    subprocess.run(["sips", "-z", str(h), str(w), str(final)], capture_output=True)
+    with Image.open(raw) as im:
+        rw, rh = im.size
+        if abs(rw / rh - w / h) > 0.02:
+            return x["id"], f"比例不符 {rw}x{rh}"
+        im.resize((w, h), Image.LANCZOS).save(final)
     return x["id"], f"完成 原始 {rw}x{rh}"
 
-with ThreadPoolExecutor(4) as ex:
-    for id_, msg in ex.map(run, items):
-        print(id_, msg, flush=True)
+for r in run_all(run, items):
+    print(*(("錯誤", r) if isinstance(r, Exception) else r), flush=True)
