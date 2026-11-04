@@ -87,6 +87,14 @@ pip install -r 樣張/requirements.txt
 | `series` | 系列介紹（拱門） | `title`、`en`、`list`、`note`、`top`、`title_size`、`list_size` |
 | `scent` | 單香方圖 | `title`、`line`、`sub`、`colors: [字色, 副字色]` |
 | `tile` | 分類入口方圖 | `title`、`en` |
+| `guide` | 時刻選香（多款並排＋下方色帶） | `title`、`en`、`items: [{time, line, color, cut, use}]`、`shelf`、`product_h` |
+| `notes` | 香調介紹（產品＋前中後調） | `title`、`color`、`name`、`story`、`tiers: [[標籤, 香調]]` |
+| `grid` | 商品推薦格（拱門卡片） | `title`、`en`、`note`、`items: [{cut, name, price, cta, use, h}]`、`product_h` |
+| `feature` | 主打單品（產品＋賣點） | `tag`、`title`、`price`、`en`、`points: [[項目, 說明]]` |
+
+`guide`、`grid` 的產品由版型依 `items` 自動等分擺位，不用填 `cx`／`bottom`；其他版型的產品照常寫在 `products`。文字可以用 `<br>` 指定斷行，中文詞界無法自動判斷，品名、長句建議自己斷。`grid` 沒填 `price` 會顯示 `cta`（預設「查看商品 →」）。
+
+四款新版型的範例在 `樣張/版型範例-layout.json`，執行 `python3 樣張/build.py 版型範例` 就會產出到 `樣張/版型範例/`（不進版控）。範例文字、香調、價格都取自 `品牌資料/產品事實-T013-品牌通用.yaml`，價格上線前要再對官網。
 
 字級低於 46px 會直接報錯，手機上看不清楚。要新版型就在 `build.py` 加一個函式並登記到 `TEMPLATES`。
 

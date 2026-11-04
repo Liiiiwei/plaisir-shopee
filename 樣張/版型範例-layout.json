@@ -1,0 +1,49 @@
+{
+  "title": "SW19 新版型範例",
+  "theme": { "ink": "#2F2A26", "sub": "#6B6158", "paper": "#F3EDE4", "accent": "#6E5A49" },
+  "presets": {
+    "BEHIND_R": { "contact": 0.42, "cast": [-72, 0.1, 26, 0.2], "grade": "sepia(.07)" },
+    "FRONT_L": { "contact": 0.42, "cast": [-70, -0.12, 26, 0.18], "grade": "sepia(.07)" },
+    "CARD": { "contact": 0.3, "grade": "sepia(.07)" },
+    "CERAMIC": { "grade": "sepia(.16) brightness(.94)" }
+  },
+  "banners": [
+    {
+      "file": "範例-時刻選香", "size": [2000, 1000], "bg": "s08", "bgdir": "../v3/bg", "tpl": "guide",
+      "title": "依時刻選香", "en": "SCENT OF TIME", "shelf": 712, "product_h": 400,
+      "items": [
+        { "time": "8am", "line": "清晨的雪花蓮與沉香", "color": "#4C7186", "cut": "8am-淡香精50ml", "use": ["FRONT_L"] },
+        { "time": "3pm", "line": "午後陽光下的果香與青草", "color": "#B8551C", "cut": "3pm-淡香精50ml", "use": ["FRONT_L"] },
+        { "time": "5pm", "line": "黃昏微風中的玫瑰", "color": "#A84F6B", "cut": "5pm-淡香精50ml", "use": ["FRONT_L"] },
+        { "time": "Midnight", "line": "月光下的靜謐森林", "color": "#4E4A49", "cut": "midnight-淡香精50ml", "use": ["FRONT_L"] }
+      ]
+    },
+    {
+      "file": "範例-香調介紹-8am", "size": [2000, 1000], "bg": "h01", "bgdir": "../v3/bg", "tpl": "notes",
+      "title": "8am", "color": "#4C7186", "name": "SW19 淡香精 50ml",
+      "story": "以倫敦清晨為靈感，<br>雪滴花與沉香交織的清新木質香氣",
+      "tiers": [["前調 TOP", "綠葉、純淨水、鈴蘭"], ["中調 HEART", "雪花蓮、紙莎草、茉莉、乾草"], ["後調 BASE", "沉香、雪松、麝香"]],
+      "products": [
+        { "cut": "8am-淡香精50ml", "h": 640, "cx": 300, "bottom": 734, "use": ["BEHIND_R"] }
+      ]
+    },
+    {
+      "file": "範例-商品推薦格", "size": [2000, 1000], "bg": "s07", "bgdir": "../v3/bg", "tpl": "grid",
+      "veil": "<div class=\"abs\" style=\"inset:0;background:rgba(244,243,241,.45)\"></div>",
+      "title": "精選推薦", "en": "SELECTED", "product_h": 420,
+      "items": [
+        { "cut": "擴香", "h": 480, "name": "室內擴香 200ml", "price": "NT$1,980", "use": ["CARD", "CERAMIC"] },
+        { "cut": "midnight-護手霜", "h": 400, "name": "Midnight<br>護手霜 50ml", "price": "NT$980", "use": ["CARD"] },
+        { "cut": "midnight-淡香精50ml", "h": 380, "name": "Midnight<br>淡香精 50ml", "use": ["CARD"] }
+      ]
+    },
+    {
+      "file": "範例-主打單品-擴香", "size": [2000, 1000], "bg": "h00b", "bgdir": "../v3/bg", "tpl": "feature",
+      "tag": "居家香氛", "title": "室內擴香", "en": "REED DIFFUSER 200ml", "price": "NT$1,980",
+      "points": [["晨曦白露 White Dawn", "白桃、茉莉、白麝香"], ["午後花園 Midday Garden", "小蒼蘭、玫瑰、丁香"], ["暮色檀香 Santal Dusk", "檀香、琥珀、香草"]],
+      "products": [
+        { "cut": "擴香", "h": 700, "cx": 1590, "bottom": 758, "use": ["BEHIND_R", "CERAMIC"] }
+      ]
+    }
+  ]
+}
