@@ -4,7 +4,8 @@ import re, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from common import ROOT, run_all, screenshot, stale
-from compose import BOTTLES, cut_size
+from compose import cut_size
+from cutout import BOTTLES
 
 V2, V3 = ROOT / "樣張" / "v2", ROOT / "樣張" / "v3"
 INK, SUB, PAPER = "#2F2A26", "#6B6158", "#F3EDE4"

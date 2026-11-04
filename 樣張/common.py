@@ -40,10 +40,10 @@ def codex_image(prompt, refs, result_txt):
     return p.returncode, p.stdout[-3000:] + p.stderr[-3000:]
 
 def stale(target, *sources):
-    """目標不存在、或任一來源比它新，就需要重做"""
+    """目標不存在、或任一來源比它新就需要重做；容許 2 秒誤差，剛 clone 下來的檔案不會被誤判"""
     if not target.exists():
         return True
-    t = target.stat().st_mtime
+    t = target.stat().st_mtime + 2
     return any(Path(s).stat().st_mtime > t for s in sources)
 
 def run_all(fn, items):
