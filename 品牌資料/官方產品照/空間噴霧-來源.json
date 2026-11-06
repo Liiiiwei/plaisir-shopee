@@ -1,0 +1,35 @@
+[
+  {
+    "name": "8am",
+    "page": "https://sw19official.com/product/detail.html?product_no=255",
+    "file": "8am-空間噴霧50ml.jpg",
+    "image": "https://sw19official.com/web/product/big/202507/d00ec8e8413e0797bb6cc208064576ff.jpg",
+    "size": [
+      1999,
+      1999
+    ],
+    "retrieved": "2026-11-06"
+  },
+  {
+    "name": "3pm",
+    "page": "https://sw19official.com/product/detail.html?product_no=254",
+    "file": "3pm-空間噴霧50ml.jpg",
+    "image": "https://sw19official.com/web/product/big/202507/dcd97ba5d5faf615540854e389657514.jpg",
+    "size": [
+      1999,
+      1999
+    ],
+    "retrieved": "2026-11-06"
+  },
+  {
+    "name": "midnight",
+    "page": "https://sw19official.com/product/detail.html?product_no=162",
+    "file": "midnight-空間噴霧50ml.jpg",
+    "image": "https://sw19official.com/web/product/big/202507/c0f70f94ba1e63757b2897ac8f5e36ea.jpg",
+    "size": [
+      1999,
+      1999
+    ],
+    "retrieved": "2026-11-06"
+  }
+]

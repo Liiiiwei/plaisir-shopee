@@ -1,6 +1,6 @@
 # SW19 蝦皮旗艦館素材
 
-PLAISIR 代理的韓國香氛品牌 SW19，蝦皮旗艦館的賣場裝潢素材與產生腳本。目前做到 v3（雙11開館）。
+PLAISIR 代理的韓國香氛品牌 SW19，蝦皮旗艦館的賣場裝潢素材與產生腳本。目前做到 v4（雙11開館），已補空間噴霧與 5pm 禮盒系列；已通過的禮盒成品見下方「已確認定稿」。
 
 ## 資料夾
 
@@ -104,3 +104,8 @@ pip install -r 樣張/requirements.txt
   - 需要 `pip install onnxruntime`，模型約 970 MB，放在 `.context/models/birefnet.onnx`，或用 `BIREFNET_MODEL` 指定路徑
   - 下載網址：https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx
   - 用 CPU 跑，每張約 25 秒，需要約 8 GB 記憶體
+
+## 已確認定稿
+
+- [V4 18｜5pm 禮盒系列](樣張/v4/定稿/18-5pm禮盒系列/歸檔說明.md)：2026-11-06 通過，內含已命名的 PNG 與上架 JPG。
+- 後續素材須遵守 [已確認的視角與歸檔原則](品牌資料/00-品牌生圖指南.md)。

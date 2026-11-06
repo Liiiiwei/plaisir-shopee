@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "changes": "V4 線香與車香新場景；保留官方產品設計參考，場景與產品一併合成以統一透視與光線。",
+  "assets": [
+    {
+      "file": "bg/s05-balanced-scene.png",
+      "references": [
+        "品牌資料/官方產品照/white-dawn-線香.jpg",
+        "品牌資料/官方產品照/santal-dusk-線香.jpg",
+        "品牌資料/官方產品照/lunar-rose-線香.jpg"
+      ],
+      "prompt": "Use case: compositing. Create a new photorealistic 2:1 landscape commercial scene using the THREE supplied official incense product photos as the exact product identity references. One unified camera view, gently elevated three-quarter tabletop view about 35 degrees down. A quiet pale warm limestone or finely grained light oak tabletop, soft natural daylight from upper right, very minimal neutral interior softly blurred behind. NO BOOKS, NO cups, NO shelves, NO oversized props. The LEFT 44% is calm empty pale beige space to receive a text panel later; absolutely no products in that region. On the RIGHT 54%, carefully arrange exactly three long slim open sliding incense boxes: pale ice blue, muted dark brown, muted plum, matching the references' exact proportions, construction, colors and original packaging details. Large readable product presentation with the three boxes arranged as a natural spacious staggered group in the same perspective, not floating, not duplicated. Include only ONE small off-white circular ceramic incense holder and ONE straight incense stick, at a believable real size relative to the long boxes. Product group fills most of right half but has 5% margin. Real contact shadows attached to the objects, all consistent with the camera plane and window light. Do not stretch boxes, do not inflate holders, do not create extra holders. Product box lettering should retain its source appearance, but no added text, captions, headings, logo overlays or watermarks. Warm neutral brand photography, realistic materials, no gold decoration, no excessive glow. This scene will sit behind an HTML typography layer."
+    },
+    {
+      "file": "bg/s06-oblique-scene.png",
+      "references": [
+        "品牌資料/官方產品照/white-dawn-車香.jpg"
+      ],
+      "prompt": "Use case: compositing. Use the attached SW19 official black car diffuser photo as the exact product identity reference. Make a NEW photorealistic 2:1 landscape premium car interior product scene. A genuinely OBLIQUE THREE-QUARTER camera view from the passenger side and slightly above, looking along the dashboard at 30 degrees: NOT straight-on, NOT flat frontal eye-level. On the RIGHT 55%, the exact black rounded-square SW19 car diffuser with recessed circular center and embossed SW19 is securely clipped onto a real air vent. Preserve its industrial design, black textured finish, rounded corners, recessed circular center, and embossed SW19 lettering. Enlarge the product so its apparent height is about 48% of the full frame, centered near x=74%, y=53%. Show a little of its side thickness because of the oblique camera, but do not invent a radically different shape. The dashboard is a realistic restrained beige/taupe vehicle interior with natural curved panel transitions, realistic subtly angled black horizontal vent slats, fine leather grain and discreet stitching. Diffuser and vent share the SAME perspective and light; realistic physical attachment and small contact shadow, no pasted-on flat product or floating device. Soft window daylight, restrained reflections, softly blurred exterior greenery through a small upper window strip. LEFT 44% is calm pale beige dashboard negative space reserved for an arch text panel later. No additional products, no steering wheel hero, no flashy screens, no overlay text, no title, no decorative logos, no watermark. Natural photographic integration, no gold, no dramatic HDR, clean elegant real automotive photography."
+    }
+  ]
+}
