@@ -1,0 +1,447 @@
+{
+  "title": "SW19 V4 分類改版",
+  "date": "2026-11-09",
+  "status": "待使用者確認",
+  "new_product_selection": "Midnight 香水 50ml ＋ 護手霜 50ml",
+  "items": [
+    {
+      "id": "C01",
+      "title": "香味探索",
+      "en": "SCENT DISCOVERY",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/t13.png",
+      "file": "SW19_V4_C01_香味探索_1000x1000_改版",
+      "frame": [
+        1000,
+        1000,
+        0,
+        -20
+      ],
+      "products": [
+        {
+          "cut": "8am-淡香精50ml",
+          "h": 410,
+          "cx": 155,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "3pm-淡香精50ml",
+          "h": 410,
+          "cx": 385,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "5pm-淡香精50ml",
+          "h": 410,
+          "cx": 615,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "midnight-淡香精50ml",
+          "h": 410,
+          "cx": 845,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "限定禮盒",
+      "en": "GIFT SETS",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/s18-gift-scene-perspective-v2.png",
+      "file": "SW19_V4_C02_限定禮盒_1000x1000_改版",
+      "frame": [
+        1600,
+        800,
+        -600,
+        -20
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "新品上市",
+      "en": "MIDNIGHT COLLECTION",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "分類改版-20261109/scenes/midnight-new.png",
+      "file": "SW19_V4_C03_新品上市_1000x1000_改版"
+    },
+    {
+      "id": "C04",
+      "title": "全部商品",
+      "en": "ALL PRODUCTS",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/t13.png",
+      "file": "SW19_V4_C04_全部商品_1000x1000_改版",
+      "frame": [
+        1000,
+        1000,
+        0,
+        -20
+      ],
+      "products": [
+        {
+          "cut": "midnight-淡香精50ml",
+          "h": 410,
+          "cx": 190,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "midnight-空間噴霧50ml",
+          "h": 430,
+          "cx": 440,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "seoul-6am-香精30ml",
+          "h": 360,
+          "cx": 655,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "擴香",
+          "h": 600,
+          "cx": 855,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "香水香精",
+      "en": "PERFUME",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/t13.png",
+      "file": "SW19_V4_C05_香水香精_1000x1000_改版",
+      "frame": [
+        1000,
+        1000,
+        0,
+        -20
+      ],
+      "products": [
+        {
+          "cut": "midnight-淡香精50ml",
+          "h": 590,
+          "cx": 500,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "護手霜",
+      "en": "HAND CREAM",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "分類改版-20261109/scenes/hand-trio.png",
+      "file": "SW19_V4_C06_護手霜_1000x1000_改版",
+      "frame": [
+        1800,
+        900,
+        -800,
+        -40
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "空間噴霧",
+      "en": "ROOM SPRAY",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/t13.png",
+      "file": "SW19_V4_C07_空間噴霧_1000x1000_改版",
+      "frame": [
+        1000,
+        1000,
+        0,
+        -20
+      ],
+      "products": [
+        {
+          "cut": "8am-空間噴霧50ml",
+          "h": 520,
+          "cx": 230,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "3pm-空間噴霧50ml",
+          "h": 520,
+          "cx": 500,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "midnight-空間噴霧50ml",
+          "h": 520,
+          "cx": 770,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "身體保養",
+      "en": "BODY CARE",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "分類改版-20261109/scenes/body-duo.png",
+      "file": "SW19_V4_C08_身體保養_1000x1000_改版"
+    },
+    {
+      "id": "C09",
+      "title": "居家擴香",
+      "en": "REED DIFFUSER",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/s07.png",
+      "file": "SW19_V4_C09_居家擴香_1000x1000_改版",
+      "frame": [
+        1536,
+        768,
+        -268,
+        0
+      ],
+      "products": [
+        {
+          "cut": "擴香",
+          "h": 650,
+          "cx": 230,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "擴香",
+          "h": 650,
+          "cx": 500,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        },
+        {
+          "cut": "擴香",
+          "h": 650,
+          "cx": 770,
+          "bottom": 710,
+          "contact": 0.32,
+          "cast": [
+            -60,
+            -0.075,
+            18,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "車用香氛",
+      "en": "CAR FRAGRANCE",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/s06-oblique-scene.png",
+      "file": "SW19_V4_C10_車用香氛_1000x1000_改版",
+      "frame": [
+        1800,
+        900,
+        -800,
+        -80
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "居家線香",
+      "en": "INCENSE",
+      "kind": "category",
+      "size": [
+        1000,
+        1000
+      ],
+      "scene": "bg/s05-balanced-scene.png",
+      "file": "SW19_V4_C11_居家線香_1000x1000_改版",
+      "frame": [
+        1550,
+        775,
+        -550,
+        -5
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "髮香噴霧",
+      "en": "HAIR PARFUM MIST",
+      "kind": "banner",
+      "size": [
+        2000,
+        1000
+      ],
+      "scene": "分類改版-20261109/scenes/hair-trio.png",
+      "frame": [
+        2000,
+        1000,
+        0,
+        0
+      ],
+      "scents": [
+        "3pm",
+        "5pm",
+        "Midnight"
+      ],
+      "capacity": "75ml",
+      "file": "SW19_V4_B01_髮香噴霧系列_2000x1000_改版"
+    },
+    {
+      "id": "B02",
+      "title": "護手霜",
+      "en": "HAND CREAM",
+      "kind": "banner",
+      "size": [
+        2000,
+        1000
+      ],
+      "scene": "分類改版-20261109/scenes/hand-trio.png",
+      "frame": [
+        2000,
+        1000,
+        0,
+        0
+      ],
+      "scents": [
+        "3pm",
+        "5pm",
+        "Midnight"
+      ],
+      "capacity": "50ml",
+      "file": "SW19_V4_B02_護手霜系列_2000x1000_改版"
+    }
+  ]
+}
