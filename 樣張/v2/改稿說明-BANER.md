@@ -21,6 +21,6 @@
   - 圖片為 8am 商品示意，未新增贈品指定香味條件。
 - 護手霜：原稿為 5ml；官網可查的是 5pm／Midnight 10ml、NT$250。
   - 來源：https://www.plaisirin.com/categories/collectionsbody-trial-set
-  - 尚未確認實際贈品容量，保留「護手霜 5ml」，未套用 10ml 圖片或市價。這一項的贈品照片與市價尚未完成。
+  - 使用者已確認維持「護手霜 5ml」，照片與市價待補；未套用 10ml 圖片或市價。
 
 改稿前的輸出與合成腳本備份在 `.context/baner-review/before/`（本機暫存）。
