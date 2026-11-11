@@ -1,0 +1,13 @@
+"""情境BN 預覽拼版（用法：python3 樣張/bn_sheet.py 輸出.png 01 02 ...）：每個品項一列，左寬圖右方圖"""
+import sys
+from pathlib import Path
+from PIL import Image
+D = Path(__file__).resolve().parent / '情境BN'
+out, nos = sys.argv[1], sys.argv[2:]
+s = Image.new('RGB', (1000 + 10 + 500, len(nos) * 510), 'white')
+for k, n in enumerate(nos):
+    w = next(D.glob(f'SW19_情境BN_{n}_*_2000x1000.png'))
+    q = next(D.glob(f'SW19_情境BN_{n}_*_1000x1000.png'))
+    s.paste(Image.open(w).resize((1000, 500)), (0, k * 510))
+    s.paste(Image.open(q).resize((500, 500)), (1010, k * 510))
+s.save(out)
