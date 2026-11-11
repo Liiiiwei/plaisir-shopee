@@ -5,7 +5,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
-from compose import BOTTLES, CHROME
+from common import find_chrome
+from cutout import BOTTLES
+
+CHROME = find_chrome()
 
 ROOT = Path(__file__).resolve().parent.parent
 V2, V4 = ROOT / "樣張" / "v2", ROOT / "樣張" / "v4"
