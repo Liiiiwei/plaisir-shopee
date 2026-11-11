@@ -95,7 +95,6 @@
         }
       ],
       "hl": "#8F4258",
-      "tag": "香氛禮盒",
       "intro_size": 46,
       "bg_style": "inset:auto;left:-150px;top:0;width:1150px;height:1150px",
       "name_size": 74,
@@ -129,7 +128,6 @@
         }
       ],
       "hl": "#8F4258",
-      "tag": "香氛禮盒",
       "intro_size": 56
     },
     {
@@ -185,8 +183,7 @@
           ]
         }
       ],
-      "hl": "#5A4838",
-      "tag": "EAU DE PARFUM"
+      "hl": "#5A4838"
     },
     {
       "file": "SW19_情境BN_10_淡香精50ml綜合_2000x1000",
@@ -242,7 +239,6 @@
         }
       ],
       "hl": "#5A4838",
-      "tag": "EAU DE PARFUM",
       "intro_size": 58,
       "name_size": 120
     },
@@ -274,8 +270,7 @@
           ]
         }
       ],
-      "hl": "#6E4C33",
-      "tag": "居家香氛"
+      "hl": "#6E4C33"
     },
     {
       "file": "SW19_情境BN_19_室內擴香_2000x1000",
@@ -306,7 +301,6 @@
         }
       ],
       "hl": "#6E4C33",
-      "tag": "居家香氛",
       "intro_size": 64,
       "name_size": 120
     },
@@ -321,7 +315,6 @@
       "left": 72,
       "top": 60,
       "hl": "#345467",
-      "tag": "EAU DE PARFUM",
       "name": "<em>8am</em> 淡香精 50ml",
       "intro": [
         "雪花蓮與沉香的純淨香氣",
@@ -351,7 +344,6 @@
       "left": 150,
       "top": 222,
       "hl": "#345467",
-      "tag": "EAU DE PARFUM",
       "name": "<em>8am</em> 淡香精 50ml",
       "intro": [
         "雪花蓮與沉香的純淨香氣",
@@ -380,7 +372,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8A3A0E",
-      "tag": "EAU DE PARFUM",
       "name": "<em>3pm</em> 淡香精 50ml",
       "intro": [
         "午後陽光中的果香與木質",
@@ -414,7 +405,6 @@
       "left": 150,
       "top": 222,
       "hl": "#8A3A0E",
-      "tag": "EAU DE PARFUM",
       "name": "<em>3pm</em> 淡香精 50ml",
       "intro": [
         "午後陽光中的果香與木質",
@@ -448,7 +438,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8F4258",
-      "tag": "EAU DE PARFUM",
       "name": "<em>5pm</em> 淡香精 50ml",
       "intro": [
         "綠葉與小蒼蘭揭開序幕",
@@ -480,7 +469,6 @@
       "left": 150,
       "top": 222,
       "hl": "#8F4258",
-      "tag": "EAU DE PARFUM",
       "name": "<em>5pm</em> 淡香精 50ml",
       "intro": [
         "綠葉與小蒼蘭揭開序幕",
@@ -511,7 +499,6 @@
       "left": 72,
       "top": 60,
       "hl": "#4E4A49",
-      "tag": "EAU DE PARFUM",
       "name": "<em>Midnight</em> 淡香精 50ml",
       "intro": [
         "午夜的溫柔與神秘交會",
@@ -540,7 +527,6 @@
       "left": 150,
       "top": 222,
       "hl": "#4E4A49",
-      "tag": "EAU DE PARFUM",
       "name": "<em>Midnight</em> 淡香精 50ml",
       "intro": [
         "午夜的溫柔與神秘交會",
@@ -570,7 +556,6 @@
       "left": 72,
       "top": 60,
       "hl": "#3A4856",
-      "tag": "EXTRAIT DE PARFUM",
       "name": "<em>SEOUL</em> 首爾香精",
       "intro": [
         "<span style=\"color:#3E6680\">6am</span><span style=\"color:#3A4856\">‧</span><span style=\"color:#4E4A49\">Midnight</span><span style=\"color:#5E544B\">｜30ml／100ml</span>",
@@ -632,7 +617,6 @@
       "left": 150,
       "top": 150,
       "hl": "#3A4856",
-      "tag": "EXTRAIT DE PARFUM",
       "name": "<em>SEOUL</em> 首爾香精",
       "intro": [
         "<span style=\"color:#3E6680\">6am</span><span style=\"color:#3A4856\">‧</span><span style=\"color:#4E4A49\">Midnight</span><span style=\"color:#5E544B\">｜30ml／100ml</span>",
@@ -694,7 +678,6 @@
       "left": 72,
       "top": 60,
       "hl": "#6E4C33",
-      "tag": "線香組",
       "name": "居家線香",
       "intro": [
         "晨曦白露‧暮色檀香‧月色玫瑰",
@@ -741,7 +724,6 @@
       "left": 150,
       "top": 230,
       "hl": "#6E4C33",
-      "tag": "線香組",
       "name": "居家線香",
       "intro": [
         "晨曦白露‧暮色檀香‧月色玫瑰",
@@ -788,7 +770,6 @@
       "left": 72,
       "top": 60,
       "hl": "#5A4838",
-      "tag": "ROOM & BED SPRAY",
       "name": "枕香＆空間噴霧 <em>50ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -835,7 +816,6 @@
       "left": 150,
       "top": 222,
       "hl": "#5A4838",
-      "tag": "ROOM & BED SPRAY",
       "name": "枕香＆空間噴霧 <em>50ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -883,7 +863,6 @@
       "left": 72,
       "top": 60,
       "hl": "#6E4C33",
-      "tag": "7.5g × 2",
       "name": "車用香氛",
       "intro": [
         "晨曦白露‧午後花園‧暮色檀香",
@@ -914,7 +893,6 @@
       "left": 150,
       "top": 222,
       "hl": "#6E4C33",
-      "tag": "7.5g × 2",
       "name": "車用香氛",
       "intro": [
         "晨曦白露‧午後花園‧暮色檀香",
@@ -943,7 +921,6 @@
       "left": 72,
       "top": 60,
       "hl": "#5A4838",
-      "tag": "HAND & BODY WASH",
       "name": "全身潔淨露 <em>275ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -993,7 +970,6 @@
       "left": 150,
       "top": 218,
       "hl": "#5A4838",
-      "tag": "HAND & BODY WASH",
       "name": "全身潔淨露 <em>275ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1041,7 +1017,6 @@
       "left": 72,
       "top": 60,
       "hl": "#5A4838",
-      "tag": "HAND & BODY LOTION",
       "name": "潤膚乳液 <em>275ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1091,7 +1066,6 @@
       "left": 150,
       "top": 222,
       "hl": "#5A4838",
-      "tag": "HAND & BODY LOTION",
       "name": "潤膚乳液 <em>275ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1138,7 +1112,6 @@
       "left": 72,
       "top": 60,
       "hl": "#345467",
-      "tag": "單入體驗",
       "name": "<em>8am</em> 迷你淡香精 0.8ml",
       "intro": [
         "清晨的明亮與新生",
@@ -1167,7 +1140,6 @@
       "left": 150,
       "top": 222,
       "hl": "#345467",
-      "tag": "單入體驗",
       "name": "<em>8am</em> 迷你淡香精 0.8ml",
       "intro": [
         "清晨的明亮與新生",
@@ -1196,7 +1168,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8A3A0E",
-      "tag": "單入體驗",
       "name": "<em>3pm</em> 迷你淡香精 0.8ml",
       "intro": [
         "午後陽光中的果香與木質",
@@ -1225,7 +1196,6 @@
       "left": 150,
       "top": 222,
       "hl": "#8A3A0E",
-      "tag": "單入體驗",
       "name": "<em>3pm</em> 迷你淡香精 0.8ml",
       "intro": [
         "午後陽光中的果香與木質",
@@ -1254,7 +1224,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8F4258",
-      "tag": "單入體驗",
       "name": "<em>5pm</em> 迷你淡香精 0.8ml",
       "intro": [
         "午後五點",
@@ -1283,7 +1252,6 @@
       "left": 150,
       "top": 222,
       "hl": "#8F4258",
-      "tag": "單入體驗",
       "name": "<em>5pm</em> 迷你淡香精 0.8ml",
       "intro": [
         "午後五點",
@@ -1312,7 +1280,6 @@
       "left": 72,
       "top": 60,
       "hl": "#4E4A49",
-      "tag": "單入體驗",
       "name": "<em>Midnight</em> 迷你淡香精 0.8ml",
       "intro": [
         "夜晚的柔情與誘惑",
@@ -1342,7 +1309,6 @@
       "left": 150,
       "top": 222,
       "hl": "#4E4A49",
-      "tag": "單入體驗",
       "name": "<em>Midnight</em> 迷你淡香精 0.8ml",
       "intro": [
         "夜晚的柔情與誘惑",
@@ -1372,7 +1338,6 @@
       "left": 72,
       "top": 60,
       "hl": "#5A4838",
-      "tag": "單入體驗",
       "name": "迷你淡香精 <em>0.8ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1428,7 +1393,6 @@
       "left": 150,
       "top": 222,
       "hl": "#5A4838",
-      "tag": "單入體驗",
       "name": "迷你淡香精 <em>0.8ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1484,7 +1448,6 @@
       "left": 72,
       "top": 60,
       "hl": "#345467",
-      "tag": "EAU DE PARFUM",
       "name": "<em>8am</em> 淡香精 12ml",
       "intro": [
         "雪花蓮與沉香的倫敦清晨",
@@ -1513,7 +1476,6 @@
       "left": 150,
       "top": 222,
       "hl": "#345467",
-      "tag": "EAU DE PARFUM",
       "name": "<em>8am</em> 淡香精 12ml",
       "intro": [
         "雪花蓮與沉香的倫敦清晨",
@@ -1542,7 +1504,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8A3A0E",
-      "tag": "EAU DE PARFUM",
       "name": "<em>3pm</em> 淡香精 12ml",
       "intro": [
         "陽光正盛，果實成熟",
@@ -1576,7 +1537,6 @@
       "left": 150,
       "top": 222,
       "hl": "#8A3A0E",
-      "tag": "EAU DE PARFUM",
       "name": "<em>3pm</em> 淡香精 12ml",
       "intro": [
         "陽光正盛，果實成熟",
@@ -1610,7 +1570,6 @@
       "left": 72,
       "top": 60,
       "hl": "#8F4258",
-      "tag": "EAU DE PARFUM",
       "name": "<em>5pm</em> 淡香精 12ml",
       "intro": [
         "黃昏時分的浪漫情感",
@@ -1641,7 +1600,6 @@
       "left": 150,
       "top": 230,
       "hl": "#8F4258",
-      "tag": "EAU DE PARFUM",
       "name": "<em>5pm</em> 淡香精 12ml",
       "intro": [
         "黃昏時分的浪漫情感",
@@ -1672,7 +1630,6 @@
       "left": 72,
       "top": 60,
       "hl": "#4E4A49",
-      "tag": "EAU DE PARFUM",
       "name": "<em>Midnight</em> 淡香精 12ml",
       "intro": [
         "在無聲的夜色深處",
@@ -1701,7 +1658,6 @@
       "left": 150,
       "top": 230,
       "hl": "#4E4A49",
-      "tag": "EAU DE PARFUM",
       "name": "<em>Midnight</em> 淡香精 12ml",
       "intro": [
         "在無聲的夜色深處",
@@ -1730,7 +1686,6 @@
       "left": 72,
       "top": 60,
       "hl": "#5A4838",
-      "tag": "EAU DE PARFUM",
       "name": "淡香精 <em>12ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1786,7 +1741,6 @@
       "left": 150,
       "top": 222,
       "hl": "#5A4838",
-      "tag": "EAU DE PARFUM",
       "name": "淡香精 <em>12ml</em>",
       "intro": [
         "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
@@ -1842,7 +1796,6 @@
       "left": 72,
       "top": 50,
       "hl": "#8F4258",
-      "tag": "香氛禮盒",
       "name": "<em>5pm</em> 香氛護手禮盒組",
       "intro": [
         "玫瑰與木蘭花的柔美花香",
@@ -1876,7 +1829,6 @@
       "left": 150,
       "top": 217,
       "hl": "#8F4258",
-      "tag": "香氛禮盒",
       "name": "<em>5pm</em> 香氛護手禮盒組",
       "intro": [
         "玫瑰與木蘭花的柔美花香",
