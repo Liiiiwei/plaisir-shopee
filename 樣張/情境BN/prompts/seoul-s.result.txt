@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [seoul-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/seoul-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。未改動其他檔案。
+
+生成提示重點：韓屋藍灰晨光、低角度白松木檯面、白瓷碗與柏枝置於兩側，上方與中央留白，無文字及商品。

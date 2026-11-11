@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [tmid-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/tmid-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+提示詞依照你的完整規格，保留淺灰藍夜景、低角度平視、兩側道具及中央商品留白。

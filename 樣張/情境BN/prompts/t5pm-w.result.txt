@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並複製至 [t5pm-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/t5pm-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。其他檔案未改動。
+
+提示詞依照你提供的場景、留白比例、視角與禁用物件要求整理。

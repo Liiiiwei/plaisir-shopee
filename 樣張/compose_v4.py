@@ -134,7 +134,7 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:{PAPER};color:{in
 </style><img class="bg" style="{b.get('bg_style','')}" src="{b.get('bgdir','bg')}/{b['bg']}.png">{b.get('veil','')}{products}{body}"""
 
 def promo(b):
-    # 贈品：官方 0.8ml 照片與 NT$100；護手霜使用者指定 10ml 照片示意、5ml 文案及 NT$150。
+    # 贈品：官方 0.8ml 照片與 NT$100；護手霜使用者指定 10ml 照片示意、10ml 文案及 NT$250。
     sample = ('<div style="position:relative;flex:0 0 70px;height:174px;overflow:hidden">'
               '<img alt="SW19 0.8ml 迷你淡香精去背圖" style="position:absolute;height:178px;max-width:none;left:-6px;top:-2px" '
               'src="cut/gifts/8am-迷你淡香精0.8ml-去背.png"></div>')
@@ -148,14 +148,14 @@ def promo(b):
 <div class="abs" style="left:0;right:0;top:10px;bottom:10px;background:linear-gradient(90deg,rgba(110,90,73,0) 0,{BROWN} 12%,{BROWN} 88%,rgba(110,90,73,0) 100%)"></div>
 <div style="position:relative;display:flex;align-items:center;color:#fff"><span style="font-size:116px">全館</span><span style="font-size:270px;line-height:1;margin:-20px 26px 0;letter-spacing:0">88</span><span style="font-size:116px">折</span></div></div>
 <div style="display:flex;gap:20px;width:100%;margin-top:16px;text-align:left">
-<div class="card" style="width:710px;flex:none;min-width:0"><span class="pill">下單即贈</span>
+<div class="card" style="width:710px;flex:none;min-width:0"><span class="pill">滿 NT$499 贈</span>
 <div style="display:flex;align-items:center;gap:20px">{sample}<div>
 <div style="font-size:54px;line-height:1.3;white-space:nowrap">迷你淡香精單入體驗</div>
 <div style="font-size:46px;line-height:1.3;white-space:nowrap">0.8ml｜市價 NT$100</div></div></div></div>
 <div class="card" style="flex:1;min-width:0"><span class="pill">滿 NT$3,000 贈</span>
 <div style="display:flex;align-items:center;gap:20px">{cream}<div>
-<div style="font-size:54px;line-height:1.3;white-space:nowrap">護手霜 5ml</div>
-<div style="font-size:46px;line-height:1.3;white-space:nowrap">市價 NT$150</div></div></div></div></div>
+<div style="font-size:54px;line-height:1.3;white-space:nowrap">護手霜 10ml</div>
+<div style="font-size:46px;line-height:1.3;white-space:nowrap">市價 NT$250</div></div></div></div></div>
 <div style="display:flex;gap:20px;width:100%;margin-top:20px">{tickets}</div></div>""")
 
 def home(b):

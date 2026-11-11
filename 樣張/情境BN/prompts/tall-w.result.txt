@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [tall-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/tall-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。未改動其他檔案。
+
+生成提示依指定的平視木桌、米白窗光、右側旅行道具及左右留白配置，完全無文字與商品。

@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並存至 [lotion-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/lotion-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。提示詞依照你指定的奶油米色、平視檯面、兩側道具與中央留白設定。未改動其他檔案。

@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並儲存：[f3pm-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/f3pm-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。
+依指定提示生成俯拍紙紋桌面、檸檬紅茶與柳橙，保留文字及商品留白；未改動其他檔案。

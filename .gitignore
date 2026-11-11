@@ -5,3 +5,5 @@
 .DS_Store
 __pycache__/
 樣張/*/上架/
+.visual-check/
+~$*

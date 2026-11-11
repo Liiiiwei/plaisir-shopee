@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並儲存至 [fall-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/fall-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。
+提示詞依照你指定的正俯拍、米色亞麻、三件道具與雙區留白設定；未改動其他檔案。

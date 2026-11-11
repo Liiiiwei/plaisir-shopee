@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [f5pm-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/f5pm-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。
+
+生成提示重點：正上方俯拍、淡粉紙紋、右上柔光、花材與緞帶沿邊擺放，上方與中下方留白，無文字及商品。未改動其他檔案。

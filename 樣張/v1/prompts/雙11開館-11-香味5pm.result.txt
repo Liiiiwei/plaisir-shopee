@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並儲存：[雙11開館-11-香味5pm.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/v1/raw/雙11開館-11-香味5pm.png)
+
+實際尺寸：**1000 × 1000 像素**。未改動其他檔案。
+
+生成提示重點：暖米白石材、粉橘黃昏窗影、玫瑰花瓣，保留官方白蓋與粉色標籤，上方配置指定三行文字。

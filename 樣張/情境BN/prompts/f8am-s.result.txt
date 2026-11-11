@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [f8am-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/f8am-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+生成提示依照你的完整規格，明確指定正上方俯拍、淡藍白亞麻、右上晨光、邊緣雪花蓮與清水杯，以及上方與中下方留白，禁止文字和商品。

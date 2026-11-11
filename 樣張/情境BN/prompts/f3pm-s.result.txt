@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [f3pm-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/f3pm-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。
+
+生成提示依照指定的正俯拍、暖米色紙紋桌面、邊緣道具及雙區留白；無文字與商品包裝。未改動其他檔案。

@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並儲存：[g5pm12-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/g5pm12-s.png)
+
+實際尺寸：**1254 × 1254 像素（1:1）**。其他檔案未改動。
+
+生成提示重點：45° 斜俯拍、淡粉亞麻桌面、右上柔光、左側茶杯與花材、上方及右下留白，無文字與商品。

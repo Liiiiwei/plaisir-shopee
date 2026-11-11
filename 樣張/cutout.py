@@ -3,7 +3,7 @@
 #           ② 依產品修正 → v2/cut/trim/（去背成品，高 900）與 v2/cut/shadow/（硬影）
 #           ③ 情境版用的衍生檔 → v3/cut/glass、solid（50ml 瓶玻璃與瓶身分層）、v3/cut/trim/擴香.png
 #             v3 之後的每一版都共用 v2/cut 與 v3/cut，不必每版重做
-# 產品名＝來源照檔名（不含副檔名）：先找 品牌資料/官方產品照/<名>.jpg，再找 樣張/參考圖/<名>.png
+# 產品名＝來源照檔名（不含副檔名）：先找 品牌資料/官方產品照/<名>.jpg 或 .png，再找 樣張/參考圖/<名>.png
 # 新產品：把來源照放進上述資料夾後執行 python3 樣張/cutout.py <名>
 # 只在輸入內容變了才重做（比對 v2/cut/inputs.json 記下的雜湊，不看檔案時間，剛 clone 也判斷得準）；
 # 改了本檔的座標或參數，加 --force 重做第②③段（原始遮罩只跟來源照有關，不會重跑）
@@ -47,7 +47,7 @@ class Ledger:
         self.path.write_text(json.dumps(dict(sorted(self.data.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 def source_of(stem):
-    for p in (ROOT / "品牌資料" / "官方產品照" / f"{stem}.jpg", HERE / "參考圖" / f"{stem}.png"):
+    for p in (ROOT / "品牌資料" / "官方產品照" / f"{stem}.jpg", ROOT / "品牌資料" / "官方產品照" / f"{stem}.png", HERE / "參考圖" / f"{stem}.png"):
         if p.exists():
             return p
     raise FileNotFoundError(f"找不到 {stem} 的來源照（品牌資料/官方產品照/{stem}.jpg 或 樣張/參考圖/{stem}.png）")

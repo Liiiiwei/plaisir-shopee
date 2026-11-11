@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並存至 [g5pm-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/g5pm-w.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。提示詞依照你指定的花藝、斜俯拍、光向與留白配置；未改動其他檔案。

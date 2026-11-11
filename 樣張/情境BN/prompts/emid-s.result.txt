@@ -1,0 +1,5 @@
+已使用內建 image_gen 工具生成並儲存：[emid-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/emid-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+提示詞依照你提供的場景與構圖要求，強調平視月光、淺灰藍背景、兩側道具、中央留空，以及完全無文字與商品。

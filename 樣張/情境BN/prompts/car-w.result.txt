@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並儲存至 [car-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/car-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。
+提示詞依指定的米色真皮正俯拍、右側眼鏡與圍巾、雙區留白及無字無商品條件生成。未改動其他檔案。

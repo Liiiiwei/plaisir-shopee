@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並存至 [t8am-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/t8am-w.png)。
+
+實際尺寸：**1774 × 887 像素（2:1）**。提示詞依照你提供的場景、留白與禁用物件要求，未改動其他檔案。

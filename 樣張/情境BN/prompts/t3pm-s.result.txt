@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：[t3pm-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/t3pm-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。未改動其他檔案。
+
+生成提示：平視午後咖啡座、淺色大理石圓桌、左右精簡道具、上方柔焦綠蔭留白、中央空桌面，右上自然光，無文字與商品包裝。

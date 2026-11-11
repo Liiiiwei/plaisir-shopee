@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [dif-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/dif-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。未改動其他檔案。
+
+生成提示重點：平視空胡桃木桌、暖米白牆、柔和午後斜光、左側留白、右緣少量亞麻布，無文字與商品。

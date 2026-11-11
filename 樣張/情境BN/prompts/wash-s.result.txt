@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [wash-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/wash-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。未改動其他檔案。
+
+生成提示重點：米白浴室、近乎平視、右側自然窗光、兩側少量道具，上方與中央留白，全圖無文字及商品包裝。

@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [dif-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/tyler/樣張/情境BN/bg/dif-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+生成提示：平視空胡桃木桌、78% 高度桌面界線、暖米白牆、柔和午後斜光、左上留白；無文字、商品或包裝。
