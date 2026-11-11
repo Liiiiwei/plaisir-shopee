@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from common import screenshot
 D = ROOT / '情境BN'
 OUT = ROOT / '情境BN' / '.contrast'
+OUT.mkdir(exist_ok=True)
 MASK_CSS = ('<style>html,body{background:#fff!important}body>*:not(.copy){visibility:hidden!important}'
             '.copy *{color:#000!important;text-shadow:none!important}.copy img{visibility:hidden!important}'
             '.copy span[style*="width:2px"],.copy div[style*="height:6px"]{visibility:hidden!important}</style>')
