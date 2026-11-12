@@ -170,12 +170,9 @@ def scene(x, b):
 <div class="sub" style="font-size:{size('intro_size', 48, 60)}px;line-height:{b.get('lh', 1.55)};margin-top:{size('gap', 22, 30)}px;letter-spacing:.05em">{lines}</div></div>""")
 
 def listing(x, b):
-    """蝦皮商品主圖：右上 Logo＋官方旗艦章；title、subtitle 置中標題（選填）；labels 產品下方香味標籤 [{x, en, zh, color}]（選填）
+    """蝦皮商品主圖：右上官方旗艦章（品牌方提供的圖檔）；title、subtitle 置中標題（選填）；labels 產品下方香味標籤 [{x, en, zh, color}]（選填）
     產品去背圖已帶官方原影（listing_cut.py），不另畫投影；彩色布景的產品才用 contact 補貼地影"""
-    rule = '<span style="width:22px;height:2px;background:#2B2A29"></span>'
-    badge = (f'<div class="abs" style="right:40px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px">{logo(40)}'
-             f'<div style="display:flex;align-items:center;gap:10px">{rule}<span style="background:#1F1E1E;color:#fff;font-family:Noto;font-weight:700;'
-             f'font-size:46px;font-weight:600;line-height:1;padding:6px 8px 8px 12px;letter-spacing:.06em">官方旗艦</span>{rule}</div></div>')
+    badge = ('<img class="abs" style="right:34px;top:26px;width:250px" src="../../品牌資料/logo/SW19-官方旗艦-黑.png">')
     title = ""
     if b.get("title"):
         title = (f'<div class="copy" style="left:0;right:0;top:{b.get("top", 150)}px;align-items:center;text-align:center">'
