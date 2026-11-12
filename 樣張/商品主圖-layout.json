@@ -3,12 +3,13 @@
   "theme": {
     "ink": "#2B2A29",
     "sub": "#6E6B69",
-    "paper": "#F4F4F3",
+    "paper": "#FFFFFF",
     "accent": "#F9B0C4"
   },
   "presets": {
     "CLEAN": {
-      "contact": 0.3
+      "contact": 0.3,
+      "wall": [6, 10, 18, 0.2]
     }
   },
   "banners": [
