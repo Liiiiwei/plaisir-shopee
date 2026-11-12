@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存為 [02-a.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/商品主圖/codex/02-a.png)。
+
+實際尺寸：**1000 × 1000 像素**。未改動其他專案檔案。
+
+提示詞重點：沿用圖 3 構圖、官方產品外觀、右上標章、純白背景與淡柔影。生成結果無法保證包裝細字及標章與原圖逐像素一致。
