@@ -1,0 +1,180 @@
+{
+  "title": "SW19 蝦皮商品主圖",
+  "theme": {
+    "ink": "#2B2A29",
+    "sub": "#6E6B69",
+    "paper": "#F4F4F3",
+    "accent": "#F9B0C4"
+  },
+  "presets": {
+    "CLEAN": {
+      "contact": 0.3
+    }
+  },
+  "banners": [
+    {
+      "file": "SW19_商品主圖_01_5pm隨身香氛護手禮盒_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "listing",
+      "bg": "paper",
+      "title": "5PM香氛組",
+      "subtitle": "(淡香精 12ml + 護手霜 10ml)",
+      "top": 150,
+      "products": [
+        {
+          "cut": "5pm-隨身香氛護手禮盒-外盒",
+          "h": 470,
+          "cx": 285,
+          "bottom": 862
+        },
+        {
+          "cut": "5pm-隨身香氛護手禮盒-開盒",
+          "h": 490,
+          "cx": 705,
+          "bottom": 868
+        }
+      ]
+    },
+    {
+      "file": "SW19_商品主圖_02_護手霜50ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "listing",
+      "bg": "paper",
+      "products": [
+        {
+          "cut": "midnight-護手霜50ml-外盒",
+          "h": 370,
+          "cx": 256,
+          "bottom": 700,
+          "use": [
+            "CLEAN"
+          ]
+        },
+        {
+          "cut": "5pm-護手霜50ml-外盒",
+          "h": 390,
+          "cx": 712,
+          "bottom": 798,
+          "use": [
+            "CLEAN"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "SW19_商品主圖_03_5pm潔淨潤膚禮盒_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "listing",
+      "bg": "paper",
+      "products": [
+        {
+          "cut": "5pm-潔淨潤膚禮盒-外盒",
+          "h": 531,
+          "cx": 300,
+          "bottom": 700
+        },
+        {
+          "cut": "5pm-潔淨潤膚禮盒-開盒",
+          "h": 552,
+          "cx": 670,
+          "bottom": 862
+        }
+      ]
+    },
+    {
+      "file": "SW19_商品主圖_04_淡香精12ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "listing",
+      "bg": "paper",
+      "label_top": 694,
+      "products": [
+        {
+          "cut": "3pm-淡香精12ml-盒",
+          "h": 420,
+          "cx": 110,
+          "bottom": 650
+        },
+        {
+          "cut": "3pm-淡香精12ml-瓶身",
+          "h": 275,
+          "cx": 208,
+          "bottom": 661
+        },
+        {
+          "cut": "8am-淡香精12ml-盒",
+          "h": 420,
+          "cx": 349,
+          "bottom": 650
+        },
+        {
+          "cut": "8am-淡香精12ml-瓶身",
+          "h": 275,
+          "cx": 447,
+          "bottom": 661
+        },
+        {
+          "cut": "midnight-淡香精12ml-盒",
+          "h": 420,
+          "cx": 588,
+          "bottom": 650
+        },
+        {
+          "cut": "midnight-淡香精12ml-瓶身",
+          "h": 275,
+          "cx": 686,
+          "bottom": 661
+        },
+        {
+          "cut": "5pm-淡香精12ml-盒",
+          "h": 420,
+          "cx": 817,
+          "bottom": 650
+        },
+        {
+          "cut": "5pm-淡香精12ml-瓶身",
+          "h": 275,
+          "cx": 930,
+          "bottom": 661
+        }
+      ],
+      "labels": [
+        {
+          "x": 142,
+          "en": "3pm",
+          "zh": "午後 3 點",
+          "color": "#FD914B"
+        },
+        {
+          "x": 381,
+          "en": "8am",
+          "zh": "早晨 8 點",
+          "color": "#C4DAE5"
+        },
+        {
+          "x": 620,
+          "en": "Midnight",
+          "zh": "午夜",
+          "color": "#4E4A49"
+        },
+        {
+          "x": 859,
+          "en": "5pm",
+          "zh": "午後 5 點",
+          "color": "#F9B0C4"
+        }
+      ]
+    }
+  ]
+}

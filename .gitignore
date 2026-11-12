@@ -1,6 +1,7 @@
 .context/
 .playwright-mcp/
 樣張/*/raw/
+樣張/*/cut/raw/
 樣張/*/淘汰/
 .DS_Store
 __pycache__/

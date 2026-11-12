@@ -169,7 +169,32 @@ def scene(x, b):
 <div style="width:{size('bar', 120, 160)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,{hl} 55%,{hl}00);margin-top:{size('gap', 26, 34)}px"></div>
 <div class="sub" style="font-size:{size('intro_size', 48, 60)}px;line-height:{b.get('lh', 1.55)};margin-top:{size('gap', 22, 30)}px;letter-spacing:.05em">{lines}</div></div>""")
 
-TEMPLATES = dict(promo=promo, home=home, lead=lead, series=series, scent=scent, tile=tile, scene=scene)
+def listing(x, b):
+    """蝦皮商品主圖：右上 Logo＋官方旗艦章；title、subtitle 置中標題（選填）；labels 產品下方香味標籤 [{x, en, zh, color}]（選填）
+    產品去背圖已帶官方原影（listing_cut.py），不另畫投影；彩色布景的產品才用 contact 補貼地影"""
+    rule = '<span style="width:22px;height:2px;background:#2B2A29"></span>'
+    badge = (f'<div class="abs" style="right:40px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px">{logo(40)}'
+             f'<div style="display:flex;align-items:center;gap:10px">{rule}<span style="background:#1F1E1E;color:#fff;font-family:Noto;font-weight:700;'
+             f'font-size:46px;font-weight:600;line-height:1;padding:6px 8px 8px 12px;letter-spacing:.06em">官方旗艦</span>{rule}</div></div>')
+    title = ""
+    if b.get("title"):
+        title = (f'<div class="copy" style="left:0;right:0;top:{b.get("top", 150)}px;align-items:center;text-align:center">'
+                 f'<div style="position:relative;font-size:{b.get("title_size", 96)}px;font-weight:700;line-height:1.1;font-family:Noto">'
+                 f'<span class="abs" style="left:-14px;right:-14px;bottom:4px;height:34%;background:{b.get("hl", x.accent)};opacity:.55"></span>'
+                 f'<span style="position:relative">{b["title"]}</span></div>'
+                 f'<div style="display:flex;align-items:center;gap:22px;margin-top:20px;font-family:Noto;font-size:46px;color:#3C3B3A;white-space:nowrap">'
+                 f'<span style="width:70px;height:2px;background:#3C3B3A"></span>{b["subtitle"]}<span style="width:70px;height:2px;background:#3C3B3A"></span></div></div>')
+    labels = b.get("labels", [])
+    top = b.get("label_top", 740)
+    cols = "".join(f'<div class="abs" style="left:{l["x"] - 120}px;top:{top}px;width:240px;display:flex;flex-direction:column;align-items:center">'
+                   f'<div style="font-size:46px;font-weight:600;font-style:italic;line-height:1.1;white-space:nowrap">{l["en"]}</div>'
+                   f'<div style="width:64px;height:5px;border-radius:3px;background:{l["color"]};margin:12px 0 10px"></div>'
+                   f'<div class="sub" style="font-family:Noto;font-size:46px;letter-spacing:.04em;white-space:nowrap">{l["zh"]}</div></div>' for l in labels)
+    rules = "".join(f'<div class="abs" style="left:{(a["x"] + c["x"]) / 2 - 1}px;top:{top + 84}px;width:2px;height:62px;background:#D6D5D3"></div>'
+                    for a, c in zip(labels, labels[1:]))
+    return x.page(b, badge + title + cols + rules)
+
+TEMPLATES = dict(promo=promo, home=home, lead=lead, series=series, scent=scent, tile=tile, scene=scene, listing=listing)
 
 def html_of(x, b):
     doc = b["tpl"](x, b)
