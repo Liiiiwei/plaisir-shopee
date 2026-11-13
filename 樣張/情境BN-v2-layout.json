@@ -107,7 +107,8 @@
       "hl": "#8F4258",
       "intro_size": 56,
       "bg": "24-w",
-      "products": []
+      "products": [],
+      "name_size": 92
     },
     {
       "file": "SW19_情境BN_10_淡香精50ml綜合_1000x1000",
@@ -311,7 +312,8 @@
       "veil_a": 0.78,
       "veil_hold": 35,
       "bg": "08-w",
-      "products": []
+      "products": [],
+      "name_size": 100
     },
     {
       "file": "SW19_情境BN_09_Midnight淡香精50ml_1000x1000",
@@ -739,7 +741,7 @@
         "夜晚的柔情與誘惑",
         "白蓮花與鈴蘭交融"
       ],
-      "name_size": 96,
+      "name_size": 84,
       "bg": "04-w",
       "products": [],
       "dark": true,
@@ -943,7 +945,8 @@
       "bg": "14-w",
       "products": [],
       "dark": true,
-      "veil_a": 0.5
+      "veil_a": 0.5,
+      "name_size": 84
     },
     {
       "file": "SW19_情境BN_15_淡香精12ml綜合_1000x1000",
