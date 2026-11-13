@@ -1,6 +1,7 @@
 # 用法：.context/venv/bin/python 樣張/情境BN-v2/paste_back.py 14-w 0.22,0.30,0.98,0.70
 # AI 延伸背景時會重畫產品、把小字畫成亂碼；這支把官方原照（參考/NN.jpg）指定區域對齊後貼回底圖，標籤恢復原拍
 # 區域為原照比例座標 x0,y0,x1,y1；以多尺度相關係數找位置，貼回時羽化邊緣並對齊色調
+# 第 3 個參數可指定來源圖（預設 參考/NN.jpg），例：paste_back.py 04-w 0,0,1,1 樣張/情境BN-v2/bg/04-s.png
 import sys
 from pathlib import Path
 import numpy as np
@@ -38,7 +39,7 @@ def main():
     no = bid.split("-")[0]
     bgp = HERE / "bg" / f"{bid}.png"
     bg = Image.open(bgp).convert("RGB")
-    ref = Image.open(HERE / "參考" / f"{no}.jpg").convert("RGB")
+    ref = Image.open(sys.argv[3] if len(sys.argv) > 3 else HERE / "參考" / f"{no}.jpg").convert("RGB")
     rw, rh = ref.size
     crop = ref.crop((int(box[0] * rw), int(box[1] * rh), int(box[2] * rw), int(box[3] * rh)))
     k = 4
