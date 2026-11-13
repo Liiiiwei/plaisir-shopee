@@ -1,3 +1,5 @@
-已使用內建 image_gen 生成並存至 [04-s.png](樣張/情境BN-v2/bg/04-s.png)。
+已使用內建 image_gen 生成並存至 [04-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/04-s.png)。
 
-實際尺寸：**1254 × 1254 px（1:1）**。其他專案檔案未改動。
+實際尺寸：**1254 × 1254 像素（1:1）**。未改動其他檔案。
+
+提示詞依照指定：沿用圖 1 構圖，替換為午夜青藍紙面、Midnight 小瓶、白蓮花瓣與鈴蘭，保留白色乳霜抹痕及左側留白。

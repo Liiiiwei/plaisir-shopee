@@ -1,5 +1,3 @@
-已使用內建 image_gen 生成並存至 [04-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/04-w.png)。
+已使用內建 image_gen 完成並儲存至 [04-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/04-w.png)。
 
-實際尺寸：**1774 × 887 px（2:1）**。其他檔案未改動。
-
-提示詞重點：保留原場景、光線與色調，物件集中右側、左半留白，小瓶縮至畫面寬約 13.5%。
+實際尺寸：**1774 × 887 px（2:1）**。其他專案檔案未改動。
