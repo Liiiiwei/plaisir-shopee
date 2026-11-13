@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存至 [21-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/21-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。其他檔案未改動。
+
+提示詞重點：延續原照光線、色調與泡沫質感，單瓶置於右下，上方 35% 保持乾淨留白，不添加文字或標誌。

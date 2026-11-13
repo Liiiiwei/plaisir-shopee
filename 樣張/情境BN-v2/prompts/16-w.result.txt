@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並儲存至 [16-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/16-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。左側留白、商品集中右側，未改動其他檔案。
+
+提示詞重點：保留原棚拍光線、材質與四瓶兩盒，整組縮小右移，背景無縫延伸，不新增文字。

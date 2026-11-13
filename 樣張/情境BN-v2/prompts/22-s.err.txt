@@ -1,0 +1,68 @@
+內建 image_gen 的安全系統將此次生成判定為涉及性內容並攔截，因此未產出圖片，也未改動任何檔案。
+
+指定的 `樣張/情境BN-v2/bg/22-s.png` 尚未建立，無實際像素尺寸可回報。
+背景重新繪製溫布頓公園的單色版畫插畫（單色、細線、霧面網點質感，照附圖官網時刻插畫的畫風與用色，不可照抄構圖），前景是真實攝影的{產品與外觀描述}（照附圖）。文字放在插畫留白處：小字「{產品標籤}」、主標「{主標}」。底部一條淺色資訊帶放優惠「{優惠}」與按鈕「{按鈕}」。配色只用{色票}與白色。
+```
+
+### 使用情境照（無字底圖，文字後製）
+
+完整範例見 `04-提示詞/T012-使用情境-提示詞與修正紀錄.md`，骨架：
+
+```
+Photorealistic lifestyle photograph, vertical 4:5 portrait format. Scene: {具體場景與時間}. {人物局部入鏡，不露臉，no profile, no mirror, no reflection}. {手持產品，照參考圖描述材質、瓶蓋、字色}. The front faces the camera so "SW19" and "{時段}" are readable and sharp. Hand anatomy must be correct: five fingers, relaxed natural grip, index finger pressing the nozzle. Natural light, calm and real, not glossy advertising. Keep the main subject within the middle 55% of the frame height. 50mm lens, shallow depth of field. No other logos, no brand names, no readable text anywhere except the product label.
+```
+
+## 四、已驗證的做法
+
+- 工具：Codex CLI 內建生圖（圖生圖附商品照）。T013 的文字整張生成，T012 是無字底圖再用 HTML 疊字
+- 方形原圖 1254×1254，縮成 1080×1080；T012 原圖 1122×1402，成圖 1080×1350
+- 新批次先出三個方向樣張，同一組文字比較，選定後再量產
+- 改舊圖時不要附舊圖：第一輪附圖，模型照抄超粗字型，改成只用文字描述場景才改得動
+- 影子要明寫單一光源、方向、數量與長度，否則牆上光束和地面影子會矛盾
+- 主標、SW19、優惠的層級要寫清楚，否則 SW19 常被放大成標題、優惠變成按鈕
+- 多件不同尺寸的產品要寫實際比例：K04A 曾把 12ml 畫得和 275ml 一樣高
+- 瓶身弧形英文小字是生成的，常有歪斜，要放大看；手機尺寸看不出時才算輕微
+
+## 五、使用者否決過的東西
+
+- 粗黑體、橘色膠囊按鈕、暖光情境照：評語是「跟其他客戶都好像，沒有品牌感」
+- C 官網直線排版：「太無聊」
+- 字太粗、字體太剛硬、留白太少、畫太滿、元素太複雜、太工整、顏色太重、疊字、AI 味
+- K07 系列淘汰的主標：「說出名字，對方還沒聽過」等，留下「韓國小眾香，不用飛韓國買」「聞過一次，就會問名字的香」
+
+## 六、內容紅線
+
+- 不寫療效、助眠、提神、消臭、留香時數，也不暗示
+- 「喚醒之時」類活動的「乾淨」只能形容氣味，不能指精神狀態
+- 不畫或不寫聞自己手腕、聞自己身上的動作
+- 只用該產品列出的香調，非香調的東西不當主角
+- 不編造瓶身沒有的英文標語，不把官網插畫原圖直接當背景
+- 未核實不得使用：韓星代言與同款（含 JEONGHAN for SW19 的合作性質）、不刺鼻、不撞香、平替某大牌、七款完整名單
+- 「小眾」「身邊很少人擦過」屬定位說法，上線前要請 Plaisir 確認
+- 圖上文字不放句號；按鈕寫具體動作，例如「帶 Midnight 去約會 →」
+- 檔期優惠過期不沿用；不綁檔期的素材只能用「註冊會員送 NT$200 購物金」，寫前先查官網
+
+## 七、資料地圖
+
+| 資料夾 | 內容 |
+|---|---|
+| `01-品牌文件/` | 視覺規格、定稿方向、產品事實、文案、驗收紀錄、市場調查 |
+| `02-官方參考圖/` | 產品官方照、官網時刻插畫、活動主視覺、粉專頭像 |
+| `03-成品範例/T013-品牌通用-通過/` | 最值得參考：使用者通過的 11 張 |
+| `03-成品範例/T013-品牌通用-待審/` | 同批尚未過審 |
+| `03-成品範例/T013-方向樣張/` | A、B、C 方向比較 |
+| `03-成品範例/T012-使用情境/` | 髮香枕香情境素材與無字原圖，C07、C08 已上線 |
+| `03-成品範例/T008-8am-待審/`、`T009-髮枕香-待審/` | 9 月活動素材，未過審，含過期優惠，只看構圖 |
+| `03-成品範例/2026十月檔期-版型/` | 客戶圖去字後用 HTML 重排，10/31 到期，只看版型 |
+| `04-提示詞/` | 各批實際送出的提示詞；T013 那份每張對應成品與參考圖 |
+| `04-提示詞/模板/` | HTML 疊字模板、Codex 生圖腳本（路徑要依新電腦調整） |
+
+`03-成品範例/T013-品牌通用-通過/` 裡的 K05（橘色按鈕那張）是舊風格留下的候選，不當風格範例。
+
+2026-11-12T18:04:59.585955Z ERROR codex_core::tools::router: error=image generation failed: http 400 Bad Request: Some("{\n  \"error\": {\n    \"message\": \"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 8001e411-0559-4171-a4f4-3457c9439914. safety_violations=[sexual].\",\n    \"type\": \"image_generation_user_error\",\n    \"param\": null,\n    \"code\": \"moderation_blocked\",\n    \"moderation_details\": {\n      \"moderation_stage\": \"output\",\n      \"categories\": [\n        \"sexual\"\n      ]\n    }\n  }\n}")
+codex
+內建 image_gen 的安全系統將此次生成判定為涉及性內容並攔截，因此未產出圖片，也未改動任何檔案。
+
+指定的 `樣張/情境BN-v2/bg/22-s.png` 尚未建立，無實際像素尺寸可回報。
+tokens used
+49,916

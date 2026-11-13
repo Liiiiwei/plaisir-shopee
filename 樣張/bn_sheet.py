@@ -1,8 +1,8 @@
-"""情境BN 預覽拼版（用法：python3 樣張/bn_sheet.py 輸出.png 01 02 ...）：每個品項一列，左寬圖右方圖"""
-import sys
+"""情境BN 預覽拼版（用法：python3 樣張/bn_sheet.py 輸出.png 01 02 ...；BN=情境BN-v2 改看其他版本）：每個品項一列，左寬圖右方圖"""
+import os, sys
 from pathlib import Path
 from PIL import Image
-D = Path(__file__).resolve().parent / '情境BN'
+D = Path(__file__).resolve().parent / os.environ.get('BN', '情境BN')
 out, nos = sys.argv[1], sys.argv[2:]
 s = Image.new('RGB', (1000 + 10 + 500, len(nos) * 510), 'white')
 for k, n in enumerate(nos):

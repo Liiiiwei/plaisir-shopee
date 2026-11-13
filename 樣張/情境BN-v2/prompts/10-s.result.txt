@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：[10-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/10-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。四瓶集中於右下方，上半部留白，未改動其他檔案。
+
+提示詞重點：延續圖 1 冷白棚拍與鏡面倒影，僅保留指定四款，無額外文字。

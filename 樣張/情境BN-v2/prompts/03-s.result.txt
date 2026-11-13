@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並存至 [03-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/03-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。上方 35% 保留粉色留白，未改動其他檔案。
+
+提示詞重點：延續原照粉色紙面、花瓣、乳霜與光影，於右下加入斜躺的官方參考小瓶，僅保留產品原有字樣。

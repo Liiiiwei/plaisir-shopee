@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：[19-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/19-w.png)
+
+實際尺寸：**1774 × 887 px（2:1）**。未改動其他檔案。
+
+提示詞重點：延伸原場景、保留暖金光影與產品，右側構圖，左側 45% 乾淨留白，無後製文字。

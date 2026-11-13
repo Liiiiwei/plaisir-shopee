@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：[05-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/05-w.png)。
+
+實際尺寸：**1774 × 887 px（2:1）**。其他檔案未改動。
+
+最終提示重點：保留白底棚拍質感，四香集中右側，左側 55% 留白，不加後製文字。

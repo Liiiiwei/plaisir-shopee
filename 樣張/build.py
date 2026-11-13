@@ -143,7 +143,7 @@ def tile(x, b):
 
 def scene(x, b):
     """情境圖：Logo＋tag 標籤、name 商品名（<em> 標色）、色條、intro 介紹（每行一句，第一句標色）
-    hl 是該香的淺底文字色；left、top 決定文字區位置；寬圖字級自動放大給手機讀
+    hl 是該香的淺底文字色；left、top 決定文字區位置；寬圖字級自動放大給手機讀；dark 用於深色照片（淺色字）
     背景較暗或較花時調 veil_a（白霧濃度）、veil_hold（維持全濃度的範圍百分比）；veil_dir 設角度改用線性白霧（90 由左往右、180 由上往下），veil_fade 是下緣開始淡出的位置百分比"""
     wide = b["size"][0] >= 2000
     hl = b.get("hl", x.accent)
@@ -151,8 +151,9 @@ def scene(x, b):
     lines = "".join(f'<div style="white-space:nowrap{";color:" + hl if i == 0 else ""}">{t}</div>' for i, t in enumerate(b["intro"]))
     tag = (f'<span style="width:2px;align-self:stretch;margin:4px 0;background:{hl};opacity:.5"></span>'
            f'<span style="font-size:{size("tag_size", 46, 50)}px;letter-spacing:.16em;color:{hl}">{b["tag"]}</span>') if b.get("tag") else ""
-    glow = "0 0 18px rgba(255,252,247,.9),0 0 40px rgba(255,252,247,.6)"
-    fog = lambda a: f"rgba(255,252,247,{a})"
+    dark = b.get("dark")  # 深色照片：淺色字、深色光暈與暗霧、白色 Logo
+    glow = "0 0 18px rgba(20,16,14,.75),0 0 40px rgba(20,16,14,.45)" if dark else "0 0 18px rgba(255,252,247,.9),0 0 40px rgba(255,252,247,.6)"
+    fog = (lambda a: f"rgba(20,16,14,{a})") if dark else (lambda a: f"rgba(255,252,247,{a})")
     a, hold = b.get('veil_a', .62), b.get('veil_hold', 0)
     if b.get('veil_dir') is not None:  # 線性白霧：寬圖由左往右、方圖由上往下淡出，比圓形自然
         veil = (f'<div class="abs" style="left:0;top:0;width:{size("veil_w", 1000, 1500)}px;height:{size("veil_h", 1000, 1000)}px;'
@@ -162,10 +163,11 @@ def scene(x, b):
         veil = (f'<div class="abs" style="left:{b.get('left', 80) - 160}px;top:{b.get('top', 80) - 140}px;width:{size('veil_w', 1100, 1500)}px;height:{size('veil_h', 760, 900)}px;'
                 f'background:radial-gradient(closest-side,{fog(a)} {hold}%,{fog(0)})"></div>')
     b = dict(b, veil=b.get('veil', '') + veil)  # 白霧放在產品下層，不罩到產品
-    return x.page(b, f"""<style>.scene em{{font-style:normal;color:{hl}}}</style>
+    tone = ".scene{color:#FBF7F2}.scene .sub{color:#E8E0D6}" if dark else ""
+    return x.page(b, f"""<style>.scene em{{font-style:normal;color:{hl}}}{tone}</style>
 <div class="copy scene" style="left:{b.get('left', 80)}px;top:{b.get('top', 80)}px;text-shadow:{glow}">
-<div style="display:flex;align-items:center;gap:24px">{logo(size('logo', 50, 64))}{tag}</div>
-<div style="font-size:{size('name_size', 80, 112)}px;font-weight:600;line-height:1.18;margin-top:{size('gap', 26, 34)}px;white-space:nowrap;text-shadow:{glow},0 6px 18px rgba(70,50,40,.22)">{b['name']}</div>
+<div style="display:flex;align-items:center;gap:24px">{logo(size('logo', 50, 64), white=bool(dark))}{tag}</div>
+<div style="font-size:{size('name_size', 80, 112)}px;font-weight:600;line-height:1.18;margin-top:{size('gap', 26, 34)}px;white-space:nowrap;text-shadow:{glow}{"" if dark else ",0 6px 18px rgba(70,50,40,.22)"}">{b['name']}</div>
 <div style="width:{size('bar', 120, 160)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,{hl} 55%,{hl}00);margin-top:{size('gap', 26, 34)}px"></div>
 <div class="sub" style="font-size:{size('intro_size', 48, 60)}px;line-height:{b.get('lh', 1.55)};margin-top:{size('gap', 22, 30)}px;letter-spacing:.05em">{lines}</div></div>""")
 

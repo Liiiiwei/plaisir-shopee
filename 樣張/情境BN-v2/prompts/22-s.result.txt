@@ -1,0 +1,4 @@
+已使用內建 image_gen 生成並存至 [22-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/22-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。
+提示重點：延續原照米白光影與質感，產品集中右下，上半部留白。未改動其他檔案。

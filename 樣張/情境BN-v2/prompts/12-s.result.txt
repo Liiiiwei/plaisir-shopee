@@ -1,0 +1,5 @@
+已使用內建 image_gen 完成並存至 [12-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/12-s.png)。
+
+實際尺寸：**1254 × 1254 px（1:1）**。
+
+生成提示重點：延續原照暖色光影、單瓶置於右下、上方 35% 乾淨留白，無額外文字。未改動其他檔案。

@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：[04-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/04-s.png)。
+
+實際尺寸：**1254 × 1254 像素（1:1）**。
+
+提示詞重點：保留青綠夜間臥室質感、上方 35% 留白、替換為 Midnight 迷你小瓶，無額外文字。未改動其他檔案。

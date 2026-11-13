@@ -1,0 +1,1028 @@
+{
+  "title": "SW19 蝦皮情境BN v2（官方情境照）",
+  "theme": {
+    "ink": "#2F2A26",
+    "sub": "#5E544B",
+    "paper": "#F3EDE4",
+    "accent": "#5A4838"
+  },
+  "presets": {
+    "FRONT_L": {
+      "contact": 0.42,
+      "cast": [
+        -70,
+        -0.12,
+        26,
+        0.18
+      ],
+      "grade": "sepia(.07)"
+    },
+    "CERAMIC": {
+      "grade": "sepia(.16) brightness(.94)"
+    },
+    "GIFT": {
+      "wall": [
+        12,
+        8,
+        12,
+        0.32
+      ]
+    },
+    "DIF_S": {
+      "contact": 0.75
+    },
+    "DIF_W": {
+      "contact": 0.75,
+      "cast": [
+        70,
+        -0.1,
+        24,
+        0.2
+      ],
+      "wall": [
+        -60,
+        -12,
+        18,
+        0.16
+      ]
+    },
+    "LEDGE": {
+      "contact": 0.42
+    },
+    "SOFT": {
+      "contact": 0.35,
+      "wall": [
+        -14,
+        6,
+        14,
+        0.16
+      ]
+    },
+    "FLAT": {
+      "wall": [
+        -14,
+        14,
+        6,
+        0.42
+      ]
+    }
+  },
+  "banners": [
+    {
+      "file": "SW19_情境BN_24_5pm香水及護手霜組合_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 46,
+      "name": "<em>5pm</em> 香水及護手霜組合",
+      "intro": [
+        "午後五點，微風輕拂",
+        "空氣中瀰漫淡淡玫瑰香"
+      ],
+      "hl": "#8F4258",
+      "intro_size": 46,
+      "name_size": 74,
+      "gap": 20,
+      "lh": 1.45,
+      "bg": "24-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_24_5pm香水及護手霜組合_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 217,
+      "name": "<em>5pm</em> 香水及護手霜組合",
+      "intro": [
+        "午後五點，微風輕拂",
+        "空氣中瀰漫淡淡玫瑰香"
+      ],
+      "hl": "#8F4258",
+      "intro_size": 56,
+      "bg": "24-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_10_淡香精50ml綜合_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 70,
+      "name": "淡香精 <em>50ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "以時間書寫香氣"
+      ],
+      "hl": "#5A4838",
+      "bg": "10-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_10_淡香精50ml綜合_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 230,
+      "name": "淡香精 <em>50ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "以時間書寫香氣"
+      ],
+      "hl": "#5A4838",
+      "intro_size": 58,
+      "name_size": 120,
+      "bg": "10-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_19_室內擴香_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 230,
+      "name": "室內擴香 <em>200ml</em>",
+      "intro": [
+        "晨曦白露‧午後花園‧暮色檀香",
+        "把一天的光影留在家裡"
+      ],
+      "hl": "#E3C49A",
+      "bg": "19-s",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_19_室內擴香_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 230,
+      "name": "室內擴香 <em>200ml</em>",
+      "intro": [
+        "晨曦白露‧午後花園‧暮色檀香",
+        "把一天的光影留在家裡"
+      ],
+      "hl": "#E3C49A",
+      "intro_size": 64,
+      "name_size": 120,
+      "bg": "19-w",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_06_8am淡香精50ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#345467",
+      "name": "<em>8am</em> 淡香精 50ml",
+      "intro": [
+        "雪花蓮與沉香的純淨香氣",
+        "擁抱清晨八點的美好"
+      ],
+      "bg": "06-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_06_8am淡香精50ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#345467",
+      "name": "<em>8am</em> 淡香精 50ml",
+      "intro": [
+        "雪花蓮與沉香的純淨香氣",
+        "擁抱清晨八點的美好"
+      ],
+      "bg": "06-w",
+      "products": [],
+      "name_size": 100
+    },
+    {
+      "file": "SW19_情境BN_07_3pm淡香精50ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 淡香精 50ml",
+      "intro": [
+        "午後陽光中的果香與木質",
+        "清新且舒心"
+      ],
+      "veil_a": 0.9,
+      "veil_hold": 48,
+      "veil_dir": 180,
+      "veil_w": 1000,
+      "veil_h": 760,
+      "bg": "07-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_07_3pm淡香精50ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 淡香精 50ml",
+      "intro": [
+        "午後陽光中的果香與木質",
+        "清新且舒心"
+      ],
+      "veil_a": 0.9,
+      "veil_w": 1350,
+      "veil_h": 820,
+      "veil_hold": 40,
+      "veil_dir": 90,
+      "bg": "07-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_08_5pm淡香精50ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 36,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 淡香精 50ml",
+      "intro": [
+        "綠葉與小蒼蘭揭開序幕",
+        "玫瑰與木蘭花於午後綻放"
+      ],
+      "lh": 1.45,
+      "gap": 20,
+      "bg": "08-s",
+      "products": [],
+      "veil_h": 500
+    },
+    {
+      "file": "SW19_情境BN_08_5pm淡香精50ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 淡香精 50ml",
+      "intro": [
+        "綠葉與小蒼蘭揭開序幕",
+        "玫瑰與木蘭花於午後綻放"
+      ],
+      "veil_a": 0.78,
+      "veil_hold": 35,
+      "bg": "08-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_09_Midnight淡香精50ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 淡香精 50ml",
+      "intro": [
+        "午夜的溫柔與神秘交會",
+        "在柔和月光下感受午夜"
+      ],
+      "bg": "09-s",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_09_Midnight淡香精50ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 淡香精 50ml",
+      "intro": [
+        "午夜的溫柔與神秘交會",
+        "在柔和月光下感受午夜"
+      ],
+      "name_size": 100,
+      "bg": "09-w",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_16_首爾香精_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#3A4856",
+      "name": "<em>SEOUL</em> 首爾香精",
+      "intro": [
+        "<span style=\"color:#3E6680\">6am</span><span style=\"color:#3A4856\">‧</span><span style=\"color:#4E4A49\">Midnight</span><span style=\"color:#5E544B\">｜30ml／100ml</span>",
+        "從韓屋晨光到首爾夜色"
+      ],
+      "veil_a": 0.9,
+      "veil_hold": 35,
+      "veil_dir": 180,
+      "veil_w": 1000,
+      "veil_h": 620,
+      "bg": "16-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_16_首爾香精_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 150,
+      "hl": "#3A4856",
+      "name": "<em>SEOUL</em> 首爾香精",
+      "intro": [
+        "<span style=\"color:#3E6680\">6am</span><span style=\"color:#3A4856\">‧</span><span style=\"color:#4E4A49\">Midnight</span><span style=\"color:#5E544B\">｜30ml／100ml</span>",
+        "從韓屋晨光到首爾夜色"
+      ],
+      "veil_a": 0.94,
+      "veil_w": 1350,
+      "veil_h": 700,
+      "veil_hold": 50,
+      "veil_dir": 90,
+      "veil_fade": 88,
+      "bg": "16-w",
+      "products": [],
+      "intro_size": 54
+    },
+    {
+      "file": "SW19_情境BN_17_居家線香_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#6E4C33",
+      "name": "居家線香",
+      "intro": [
+        "晨曦白露‧暮色檀香‧月色玫瑰",
+        "從清晨的清澈到月夜的深邃"
+      ],
+      "bg": "17-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_17_居家線香_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 230,
+      "hl": "#6E4C33",
+      "name": "居家線香",
+      "intro": [
+        "晨曦白露‧暮色檀香‧月色玫瑰",
+        "從清晨的清澈到月夜的深邃"
+      ],
+      "bg": "17-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_18_枕香空間噴霧_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#5A4838",
+      "name": "枕香＆空間噴霧 <em>50ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "輕噴枕邊，喜歡的香氣留在身邊"
+      ],
+      "bg": "18-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_18_枕香空間噴霧_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#5A4838",
+      "name": "枕香＆空間噴霧 <em>50ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "輕噴枕邊，喜歡的香氣留在身邊"
+      ],
+      "name_size": 96,
+      "bg": "18-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_20_車用香氛_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#6E4C33",
+      "name": "車用香氛",
+      "intro": [
+        "晨曦白露‧午後花園‧暮色檀香",
+        "每一次啟程，都是嶄新的一天"
+      ],
+      "veil_a": 0.78,
+      "veil_hold": 35,
+      "bg": "20-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_20_車用香氛_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#6E4C33",
+      "name": "車用香氛",
+      "intro": [
+        "晨曦白露‧午後花園‧暮色檀香",
+        "每一次啟程，都是嶄新的一天"
+      ],
+      "bg": "20-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_21_全身潔淨露_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#5A4838",
+      "name": "全身潔淨露 <em>275ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "從指尖到腳趾的每日保養"
+      ],
+      "intro_size": 46,
+      "lh": 1.45,
+      "gap": 20,
+      "bg": "21-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_21_全身潔淨露_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 218,
+      "hl": "#5A4838",
+      "name": "全身潔淨露 <em>275ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "從指尖到腳趾的每日保養"
+      ],
+      "intro_size": 56,
+      "bg": "21-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_22_潤膚乳液_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#5A4838",
+      "name": "潤膚乳液 <em>275ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "帶著 SW19 香水的迷人香氣"
+      ],
+      "intro_size": 46,
+      "lh": 1.45,
+      "gap": 20,
+      "bg": "22-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_22_潤膚乳液_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#5A4838",
+      "name": "潤膚乳液 <em>275ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "帶著 SW19 香水的迷人香氣"
+      ],
+      "bg": "22-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_01_8am迷你淡香精0.8ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#345467",
+      "name": "<em>8am</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "清晨的明亮與新生",
+        "柑橘與草本交織的清新"
+      ],
+      "bg": "01-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_01_8am迷你淡香精0.8ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#345467",
+      "name": "<em>8am</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "清晨的明亮與新生",
+        "柑橘與草本交織的清新"
+      ],
+      "bg": "01-w",
+      "products": [],
+      "name_size": 96
+    },
+    {
+      "file": "SW19_情境BN_02_3pm迷你淡香精0.8ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "午後陽光中的果香與木質",
+        "像紅茶上浮動的柑橘香"
+      ],
+      "bg": "02-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_02_3pm迷你淡香精0.8ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "午後陽光中的果香與木質",
+        "像紅茶上浮動的柑橘香"
+      ],
+      "bg": "02-w",
+      "products": [],
+      "name_size": 90
+    },
+    {
+      "file": "SW19_情境BN_03_5pm迷你淡香精0.8ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "午後五點",
+        "玫瑰香氣微微顫動"
+      ],
+      "bg": "03-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_03_5pm迷你淡香精0.8ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "午後五點",
+        "玫瑰香氣微微顫動"
+      ],
+      "bg": "03-w",
+      "products": [],
+      "name_size": 96
+    },
+    {
+      "file": "SW19_情境BN_04_Midnight迷你淡香精0.8ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "夜晚的柔情與誘惑",
+        "白蓮花與鈴蘭交融"
+      ],
+      "name_size": 62,
+      "bg": "04-s",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_04_Midnight迷你淡香精0.8ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 迷你淡香精 0.8ml",
+      "intro": [
+        "夜晚的柔情與誘惑",
+        "白蓮花與鈴蘭交融"
+      ],
+      "name_size": 96,
+      "bg": "04-w",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_05_迷你淡香精0.8ml綜合_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#5A4838",
+      "name": "迷你淡香精 <em>0.8ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "以一日時刻為題的四種香氣"
+      ],
+      "bg": "05-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_05_迷你淡香精0.8ml綜合_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#5A4838",
+      "name": "迷你淡香精 <em>0.8ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "以一日時刻為題的四種香氣"
+      ],
+      "bg": "05-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_11_8am淡香精12ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#345467",
+      "name": "<em>8am</em> 淡香精 12ml",
+      "intro": [
+        "雪花蓮與沉香的倫敦清晨",
+        "輕柔溫暖，寧靜純粹"
+      ],
+      "bg": "11-s",
+      "products": [],
+      "veil_h": 500
+    },
+    {
+      "file": "SW19_情境BN_11_8am淡香精12ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#345467",
+      "name": "<em>8am</em> 淡香精 12ml",
+      "intro": [
+        "雪花蓮與沉香的倫敦清晨",
+        "輕柔溫暖，寧靜純粹"
+      ],
+      "bg": "11-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_12_3pm淡香精12ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 淡香精 12ml",
+      "intro": [
+        "陽光正盛，果實成熟",
+        "午後微風輕拂花草芬芳"
+      ],
+      "veil_a": 0.9,
+      "veil_hold": 48,
+      "veil_dir": 180,
+      "veil_w": 1000,
+      "veil_h": 500,
+      "bg": "12-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_12_3pm淡香精12ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#8A3A0E",
+      "name": "<em>3pm</em> 淡香精 12ml",
+      "intro": [
+        "陽光正盛，果實成熟",
+        "午後微風輕拂花草芬芳"
+      ],
+      "veil_a": 0.9,
+      "veil_w": 1350,
+      "veil_h": 820,
+      "veil_hold": 40,
+      "veil_dir": 90,
+      "bg": "12-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_13_5pm淡香精12ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 淡香精 12ml",
+      "intro": [
+        "黃昏時分的浪漫情感",
+        "期待與悸動交織的瞬間"
+      ],
+      "veil_a": 0.82,
+      "veil_hold": 40,
+      "bg": "13-s",
+      "products": [],
+      "veil_h": 500
+    },
+    {
+      "file": "SW19_情境BN_13_5pm淡香精12ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 230,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 淡香精 12ml",
+      "intro": [
+        "黃昏時分的浪漫情感",
+        "期待與悸動交織的瞬間"
+      ],
+      "veil_a": 0.82,
+      "veil_hold": 40,
+      "bg": "13-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_14_Midnight淡香精12ml_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 淡香精 12ml",
+      "intro": [
+        "在無聲的夜色深處",
+        "兩人的香氣悄然合一"
+      ],
+      "bg": "14-s",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_14_Midnight淡香精12ml_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 230,
+      "hl": "#C9C3D6",
+      "name": "<em>Midnight</em> 淡香精 12ml",
+      "intro": [
+        "在無聲的夜色深處",
+        "兩人的香氣悄然合一"
+      ],
+      "bg": "14-w",
+      "products": [],
+      "dark": true,
+      "veil_a": 0.5
+    },
+    {
+      "file": "SW19_情境BN_15_淡香精12ml綜合_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 60,
+      "hl": "#5A4838",
+      "name": "淡香精 <em>12ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "便攜瓶，外出隨時補香"
+      ],
+      "bg": "15-s",
+      "products": [],
+      "veil_h": 500
+    },
+    {
+      "file": "SW19_情境BN_15_淡香精12ml綜合_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 222,
+      "hl": "#5A4838",
+      "name": "淡香精 <em>12ml</em>",
+      "intro": [
+        "<span style=\"color:#345467\">8am</span>‧<span style=\"color:#8A3A0E\">3pm</span>‧<span style=\"color:#8F4258\">5pm</span>‧<span style=\"color:#4E4A49\">Midnight</span>",
+        "便攜瓶，外出隨時補香"
+      ],
+      "bg": "15-w",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_23_5pm香氛護手禮盒組_1000x1000",
+      "size": [
+        1000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 72,
+      "top": 50,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 香氛護手禮盒組",
+      "intro": [
+        "玫瑰與木蘭花的柔美花香",
+        "從香氣到保養的 5pm 儀式感"
+      ],
+      "intro_size": 46,
+      "name_size": 74,
+      "gap": 20,
+      "lh": 1.45,
+      "bg": "23-s",
+      "products": []
+    },
+    {
+      "file": "SW19_情境BN_23_5pm香氛護手禮盒組_2000x1000",
+      "size": [
+        2000,
+        1000
+      ],
+      "tpl": "scene",
+      "left": 150,
+      "top": 217,
+      "hl": "#8F4258",
+      "name": "<em>5pm</em> 香氛護手禮盒組",
+      "intro": [
+        "玫瑰與木蘭花的柔美花香",
+        "從香氣到保養的 5pm 儀式感"
+      ],
+      "intro_size": 56,
+      "bg": "23-w",
+      "products": [],
+      "name_size": 98
+    }
+  ]
+}
