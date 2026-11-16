@@ -1,3 +1,5 @@
-已使用內建 image_gen 生成並儲存至 [22-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/22-w.png)。
+已使用內建 image_gen 生成並存至 [22-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境BN-v2/bg/22-w.png)。
 
-實際尺寸：**1774 × 887 px（2:1）**。產品集中右側，左側保留乾淨疊字區，延續原照奶油色調與柔光。未改動其他檔案。
+實際尺寸：**1774 × 887 px（2:1）**。未改動其他檔案。
+
+生成提示沿用你指定的浴後梳妝台、暖米白午後光、右側產品與左側留白。
