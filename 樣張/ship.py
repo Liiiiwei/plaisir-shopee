@@ -4,6 +4,7 @@
 # 改一張素材後的固定步驟收成一支；提交只加這個版本的資料夾與兩個設定檔，不碰其他檔
 import json, os, subprocess, sys
 from pathlib import Path
+import measure
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -37,7 +38,7 @@ def ship(bn, nos):
 
 
 def readback_prompt(bn, nos, jpgs):
-    """依範本填入受審檔、官方原照、官方產品照；尺寸基準與特別交代留給派工時補"""
+    """依範本填入受審檔、官方原照、官方產品照、尺寸基準；特別交代留給派工時補"""
     spec = json.loads((HERE / f"{bn}-bg.json").read_text(encoding="utf-8"))
     refs = {}
     for it in spec["items"]:
@@ -49,8 +50,9 @@ def readback_prompt(bn, nos, jpgs):
         lines.append(f"- {no}：")
         lines += [f"  - 受審：`{p}`" for p in jpgs if f"_{no}_" in p]
         lines += [f"  - 參考：`{ROOT / r}`" for r in sorted(refs.get(no, []))]
+    sizes = "\n".join(f"- {l}" for l in measure.brief([*jpgs, *(r for v in refs.values() for r in v)]))
     tpl = (HERE / "讀回範本.md").read_text(encoding="utf-8")
-    return tpl.replace("{{檔案}}", "\n".join(lines)).replace("{{根目錄}}", str(ROOT))
+    return tpl.replace("{{檔案}}", "\n".join(lines)).replace("{{尺寸}}", sizes).replace("{{根目錄}}", str(ROOT))
 
 
 def commit(bn, message):
