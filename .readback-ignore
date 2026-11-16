@@ -1,0 +1,3 @@
+# readback-guard 略過清單：產圖的中間檔，交付物是各版本 上架/ 的 JPG
+樣張/**/html/*.html
+樣張/**/總覽.html
