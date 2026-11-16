@@ -56,6 +56,10 @@ TIGHT_LAYOUT = {
 # 沿用其他品項已定稿的版型（純色紙面俯拍＋香調素材）、不取官方情境照的品項：編號 → (版型來源編號, 配色與素材)
 RESTYLE = {"04": ("03", "紙面改成深夜青藍色（帶一點墨綠的深藍，像午夜的天色），素材改成 Midnight 的香調：兩三片白蓮花花瓣與一小枝鈴蘭（白色小鈴鐺花串配綠葉），"
                   "保留一抹白色乳霜質地的抹痕；光線是柔和的頂光，讓透明玻璃瓶身的邊緣與高光清楚，瓶子在深色紙面上要清楚可辨")}
+# 圖 1 只當調色參考、場景改由 AI 生成的品項：編號 → 新場景描述
+NEWSCENE = {"21": "場景改成浴室：淺灰大理石或霧面磁磚牆、浴缸邊緣或洗手台檯面，旁邊一條摺好的白色毛巾，檯面上散著少許細緻泡沫，柔和的窗邊自然光；"
+                  "Midnight 全身潔淨露 275ml（圖 2）立在檯面上，瓶身含壓頭高約 19 公分，與毛巾、水龍頭等物件的比例要合理；"
+                  "標籤 Midnight、HAND & BODY WASH、SW19 FRAGRANCE 必須與圖 2 完全一致"}
 items = []
 for no, r in rows.items():
     src = DRIVE / r["pick"]
@@ -69,6 +73,14 @@ for no, r in rows.items():
             x, y, w, h = r[k]
             size = (2000, 1000) if k == "w" else (1000, 1000)
             Image.open(src).convert("RGB").crop((x, y, x + w, y + h)).resize(size, Image.LANCZOS).save(HERE / "bg" / f"{no}-{k}.png")
+            continue
+        if no in NEWSCENE:
+            prompt = (f"圖 1 是 SW19 官方情境照，只用來參考調色與攝影質感：冷調的淺灰藍色、低飽和、柔和散射光、乾淨通透的畫面。"
+                      f"產出一張比例 {ratio} 的無字商品情境照（品項：{r['name']}）。{NEWSCENE[no]}。"
+                      f"{TIGHT_LAYOUT[k] if f'{no}-{k}' in TIGHT else layout}。"
+                      "產品外觀（瓶型、壓頭、標籤文字與圖案、顏色、比例）必須與圖 2 官方產品照完全一致，不可改字、不可簡化。")
+            items.append({"id": f"{no}-{k}", "ratio": ratio.split("（")[0], "prompt": prompt,
+                          "refs": [str(ref.relative_to(ROOT)), *refs]})
             continue
         if no in RESTYLE:
             src_no, look = RESTYLE[no]
