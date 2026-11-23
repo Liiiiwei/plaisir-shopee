@@ -1,0 +1,3 @@
+已使用內建 image_gen 製作並儲存至 [5pm-50-s.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境圖-香味延伸/bg/5pm-50-s.png)，實際尺寸為 **1254 × 1254 像素**。
+
+生成提示依照指定的粉色傍晚窗邊、花瓶與產品構圖，以及兩張參考圖的用途設定。瓶身細小英文為生成內容，無法保證與官方原照逐字完全一致。

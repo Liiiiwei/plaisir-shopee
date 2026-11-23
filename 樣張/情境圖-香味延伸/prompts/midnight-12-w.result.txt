@@ -1,0 +1,5 @@
+已使用內建 image_gen 生成並儲存：
+
+[下載 Midnight 12ml 情境底圖](</Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境圖-香味延伸/bg/midnight-12-w.png>)
+
+實際尺寸為 **1774 × 887 像素**，比例 2:1。畫面依指定的深夜水盤、白蓮與冷藍月光生成，左側保留疊字空間。瓶身主要字樣可辨識，但生成的小字未必與官方原照逐字一致。

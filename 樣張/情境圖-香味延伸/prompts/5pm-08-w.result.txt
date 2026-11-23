@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存：[5pm-08-w.png](/Users/Mac365/conductor/workspaces/plaisir-shopee/yangon/樣張/情境圖-香味延伸/bg/5pm-08-w.png)。
+
+實際尺寸為 **1774 × 887 像素**，比例為 **2:1**。瓶身細小標籤由生成工具繪製，使用前建議放大核對字樣。
