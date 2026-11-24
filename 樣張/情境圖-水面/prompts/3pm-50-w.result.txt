@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存至 [3pm-50-w.png](/Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-水面/bg/3pm-50-w.png)，實際尺寸為 **1774 × 887 像素**，比例 2:1。
+
+生成提示依照指定的淡琥珀水面、米白石面、右側產品與檸檬、左側留白及官方產品照設定。瓶身細小標語由影像模型生成，無法保證與官方原照逐字完全一致。

@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存：[5pm-50-w.png](</Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-水面/bg/5pm-50-w.png>)。
+
+實際尺寸為 **1774 × 887 像素**，比例為 2:1。提示詞以圖 1 的水面構圖及圖 2 的 5pm 產品外觀為參考，指定淡玫瑰粉水色、兩片花瓣與左側留白。生成的標籤細字仍建議對照官方照確認。

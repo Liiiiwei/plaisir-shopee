@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存 [Midnight 水面情境底圖](</Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-水面/bg/midnight-50-w.png>)，實際尺寸為 **1774 × 887 像素**，比例 2:1。
+
+畫面依樣張的淺水構圖製作，改為墨藍夜色、冷月光、深灰圓石與兩片白蓮花花瓣。產品標籤由生成模型重現，無法保證細小英文與官方原照逐字完全一致，使用前請放大核對。
