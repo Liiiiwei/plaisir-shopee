@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並存至 [water-s.png](/Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-風格探索/bg/water-s.png)，實際尺寸為 **1254 × 1254 像素**。
+
+生成時依照指定的淺琥珀水面、米白石面、檸檬片與直射陽光情境製作，並以圖 2 為產品外觀參考。瓶身標籤的小字仍有生成誤差，無法保證與官方原照完全一致；瓶蓋也略微進入上方 35% 留白區域。

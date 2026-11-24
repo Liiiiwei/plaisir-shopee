@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存：[water-w.png](/Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-風格探索/bg/water-w.png)。
+
+實際尺寸為 **1774 × 887 像素，比例 2:1**。生成時以圖 1 參考光線、圖 2 參考產品外觀；瓶身小字為生成結果，無法保證與官方標籤逐字一致。

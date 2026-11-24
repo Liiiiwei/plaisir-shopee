@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存 [arch-w.png](/Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-風格探索/bg/arch-w.png)，實際尺寸為 **1774 × 887 像素，比例 2:1**。
+
+生成內容依照指定的拱門光斑、右側產品構圖與左側留白製作。瓶身中央的「SW19 3pm」可辨識，但標籤周圍的小字未能完全忠實重現官方原照，上線前需留意。

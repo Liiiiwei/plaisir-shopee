@@ -1,0 +1,3 @@
+已使用內建 image_gen 生成並儲存至 [print-w.png](/Users/Mac365/orca/workspaces/JOIN-plaisir-shopee/background-new/樣張/情境圖-風格探索/bg/print-w.png)，實際尺寸為 **1774 × 887 像素，比例 2:1**。
+
+生成結果中的瓶高約佔畫面 71%，大於指定的 45%–55%；瓶身標籤也無法保證與官方照片完全一致。
