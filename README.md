@@ -2,7 +2,7 @@
 
 PLAISIR 代理的韓國香氛品牌 SW19，蝦皮旗艦館的賣場裝潢素材與產生腳本。目前做到 v4（雙11開館），已補空間噴霧與 5pm 禮盒系列；已通過的禮盒成品見下方「已確認定稿」。
 
-正本是 GitHub 上的 `main`。每個 Conductor 工作區從 `main` 開分支，收尾時併回 `main` 並推上，不在主資料夾 `/Users/Mac365/conductor/repos/plaisir-shopee` 直接改，也不把腳本或素材留在 `/tmp`。
+正本是 GitHub 上的 `main`，本機專案在 `/Users/Mac365/Developer/plaisir-shopee`（2026-11-24 從 Conductor 搬出）。直接在 `main` 修改，收尾提交並推上，不把腳本或素材留在 `/tmp`。
 
 ## 版本
 
@@ -121,7 +121,7 @@ pip install -r 樣張/requirements.txt
 ## 環境
 
 - **Chrome**：依序找環境變數 `CHROME`、macOS 預設安裝位置、PATH 上的 `google-chrome`／`chromium`
-- **字型**：HTML 讀 `.context/fonts/NotoSansCJKtc-VF.otf` 與 `Montserrat-VF.ttf`。這個資料夾不進版控，原檔放在主資料夾的 `.context/fonts/`，新工作區由 `.worktreeinclude` 自動複製；換電腦要自己放。缺字型時 Chrome 會用系統字型代替，字寬會跑掉
+- **字型**：HTML 讀 `.context/fonts/NotoSansCJKtc-VF.otf` 與 `Montserrat-VF.ttf`。這個資料夾不進版控，原檔放在專案的 `.context/fonts/`；換電腦要自己放。缺字型時 Chrome 會用系統字型代替，字寬會跑掉
 - **生圖**：Codex CLI 要先登入
 - **平行數**：預設 4，可用環境變數 `WORKERS` 調整
 - **去背快取**：`cutout.py` 比對 `v2/cut/inputs.json` 裡記下的輸入內容，內容變了才重做，不看檔案時間。改了 `cutout.py` 裡的座標或參數，加 `--force`；`build.py` 合成前也會自動跑一次

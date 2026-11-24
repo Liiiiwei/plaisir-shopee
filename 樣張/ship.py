@@ -1,6 +1,6 @@
 # 用法：
 #   .context/venv/bin/python 樣張/ship.py 情境BN-v2 04 21          重排、匯出、版面檢查、預覽拼版，並寫出讀回指令
-#   .context/venv/bin/python 樣張/ship.py 情境BN-v2 --commit "feat: …"   讀回通過後：提交、推上 main、同步主資料夾
+#   .context/venv/bin/python 樣張/ship.py 情境BN-v2 --commit "feat: …"   讀回通過後：提交並推上 main
 # 改一張素材後的固定步驟收成一支；提交只加這個版本的資料夾與兩個設定檔，不碰其他檔
 import json, os, subprocess, sys
 from pathlib import Path
@@ -9,7 +9,6 @@ import measure
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PY = str(ROOT / ".context/venv/bin/python")
-MAIN_CHECKOUT = Path("/Users/Mac365/conductor/repos/plaisir-shopee")
 FOOTER = "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 
 
@@ -60,7 +59,6 @@ def commit(bn, message):
     run("git", "add", *[p for p in paths if (ROOT / p).exists()])
     run("git", "commit", "-q", "-m", f"{message}\n\n{FOOTER}")
     run("git", "push", "-q", "origin", "HEAD:main")
-    run("git", "-C", str(MAIN_CHECKOUT), "merge", "--ff-only", "-q", "origin/main")
     run("git", "log", "--oneline", "-1")
 
 
