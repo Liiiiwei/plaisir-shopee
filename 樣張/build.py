@@ -3,7 +3,10 @@
 # 每一版的內容都在 樣張/<版本>-layout.json：主題色、投影預設、每張圖的版型、文字、產品擺位
 # 開新版：cp 樣張/v3-layout.json 樣張/v4-layout.json，改內容後執行 python3 樣張/build.py v4
 # 版型（tpl）寫在本檔下方；要新版型就加一個函式並登記到 TEMPLATES
-import json, os, re, sys
+import json
+import os
+import re
+import sys
 from PIL import Image
 from common import HERE, run_all, screenshot
 from cutout import BOTTLES, V2, V3, cut_size, prepare_cuts
@@ -48,10 +51,19 @@ class Builder:
                 return f
         raise FileNotFoundError(f"找不到去背圖 {cut}.png，先執行 python3 樣張/cutout.py {cut}")
 
+    def layer(self, kind, cut):
+        """50ml 瓶分層（glass／solid）依序找本版、v3 的 cut/<kind>"""
+        for d in (self.dir, V3):
+            f = d / "cut" / kind / f"{cut}.png"
+            if f.exists():
+                return f
+        raise FileNotFoundError(f"找不到分層去背圖 {kind}/{cut}.png，先執行 python3 樣張/cutout.py {cut}")
+
     def product(self, p):
         file = self.trim(p["cut"])
         w, h = cut_size(file)
-        H = p["h"]; W = w * H / h
+        H = p["h"]
+        W = w * H / h
         left, top = p["cx"] - W / 2, p["bottom"] - H
         box = f"left:{left:.1f}px;top:{top:.1f}px;height:{H}px"
         src = self.rel(file)
@@ -67,7 +79,8 @@ class Builder:
             out += f'<div class="abs mul" style="left:{p["cx"] - cw / 2:.1f}px;top:{p["bottom"] - 9}px;width:{cw:.1f}px;height:18px;border-radius:50%;background:rgba(58,44,32,{p["contact"]});filter:blur(7px)"></div>'
         grade = f'filter:{p["grade"]}' if p.get("grade") else ""
         if p["cut"] in BOTTLES:
-            glass, solid = (self.rel(V3 / "cut" / d / f"{p['cut']}.png") for d in ("glass", "solid"))
+            glass = self.rel(self.layer("glass", p["cut"]))
+            solid = self.rel(self.layer("solid", p["cut"]))
             return out + (f'<img class="abs mul" style="{box}" src="{glass}">'
                           f'<img class="abs" style="{box};{grade}" src="{solid}">')
         return out + f'<img class="abs" style="{box};{grade}" src="{src}">'
@@ -147,7 +160,9 @@ def scene(x, b):
     背景較暗或較花時調 veil_a（白霧濃度）、veil_hold（維持全濃度的範圍百分比）；veil_dir 設角度改用線性白霧（90 由左往右、180 由上往下），veil_fade 是下緣開始淡出的位置百分比"""
     wide = b["size"][0] >= 2000
     hl = b.get("hl", x.accent)
-    size = lambda k, s, w: b.get(k, w if wide else s)
+
+    def size(k, s, w):
+        return b.get(k, w if wide else s)
     lines = "".join(f'<div style="white-space:nowrap{";color:" + hl if i == 0 else ""}">{t}</div>' for i, t in enumerate(b["intro"]))
     tag = (f'<span style="width:2px;align-self:stretch;margin:4px 0;background:{hl};opacity:.5"></span>'
            f'<span style="font-size:{size("tag_size", 46, 50)}px;letter-spacing:.16em;color:{hl}">{b["tag"]}</span>') if b.get("tag") else ""
@@ -176,30 +191,39 @@ def listing(x, b):
     產品去背圖已帶官方原影（listing_cut.py），不另畫投影；彩色布景的產品才用 contact 補貼地影"""
     badge = ('<img class="abs" style="right:34px;top:26px;width:250px" src="../../品牌資料/logo/SW19-官方旗艦-黑.png">')
     title = ""
-    if b.get("title"):
-        title = (f'<div class="copy" style="left:0;right:0;top:{b.get("top", 150)}px;align-items:center;text-align:center">'
-                 f'<div style="position:relative;font-size:{b.get("title_size", 96)}px;font-weight:700;line-height:1.1;font-family:Noto">'
-                 f'<span class="abs" style="left:-14px;right:-14px;bottom:4px;height:34%;background:{b.get("hl", x.accent)};opacity:.55"></span>'
-                 f'<span style="position:relative">{b["title"]}</span></div>'
-                 f'<div style="display:flex;align-items:center;gap:22px;margin-top:20px;font-family:Noto;font-size:46px;color:#3C3B3A;white-space:nowrap">'
-                 f'<span style="width:70px;height:2px;background:#3C3B3A"></span>{b["subtitle"]}<span style="width:70px;height:2px;background:#3C3B3A"></span></div></div>')
+    if b.get("title") or b.get("subtitle"):
+        main_html = (
+            f'<div style="position:relative;font-size:{b.get("title_size", 96)}px;font-weight:700;line-height:1.1;font-family:Noto">'
+            f'<span class="abs" style="left:-14px;right:-14px;bottom:4px;height:34%;background:{b.get("hl", x.accent)};opacity:.55"></span>'
+            f'<span style="position:relative">{b["title"]}</span></div>'
+        ) if b.get("title") else ""
+        sub_html = (
+            f'<div style="display:flex;align-items:center;gap:22px;margin-top:20px;font-family:Noto;font-size:46px;color:#3C3B3A;white-space:nowrap">'
+            f'<span style="width:70px;height:2px;background:#3C3B3A"></span>{b["subtitle"]}<span style="width:70px;height:2px;background:#3C3B3A"></span></div>'
+        ) if b.get("subtitle") else ""
+        title = (
+            f'<div class="copy" style="left:0;right:0;top:{b.get("top", 150)}px;align-items:center;text-align:center">'
+            f'{main_html}{sub_html}</div>'
+        )
     labels = b.get("labels", [])
     top = b.get("label_top", 740)
-    cols = "".join(f'<div class="abs" style="left:{l["x"] - 120}px;top:{top}px;width:240px;display:flex;flex-direction:column;align-items:center">'
-                   f'<div style="font-size:46px;font-weight:600;font-style:italic;line-height:1.1;white-space:nowrap">{l["en"]}</div>'
-                   f'<div style="width:64px;height:5px;border-radius:3px;background:{l["color"]};margin:12px 0 10px"></div>'
-                   f'<div class="sub" style="font-family:Noto;font-size:46px;letter-spacing:.04em;white-space:nowrap">{l["zh"]}</div></div>' for l in labels)
+    cols = "".join(f'<div class="abs" style="left:{lb["x"] - 120}px;top:{top}px;width:240px;display:flex;flex-direction:column;align-items:center">'
+                   f'<div style="font-size:46px;font-weight:600;font-style:italic;line-height:1.1;white-space:nowrap">{lb["en"]}</div>'
+                   f'<div style="width:64px;height:5px;border-radius:3px;background:{lb["color"]};margin:12px 0 10px"></div>'
+                   f'<div class="sub" style="font-family:Noto;font-size:46px;letter-spacing:.04em;white-space:nowrap">{lb["zh"]}</div></div>' for lb in labels)
     rules = "".join(f'<div class="abs" style="left:{(a["x"] + c["x"]) / 2 - 1}px;top:{top + 84}px;width:2px;height:62px;background:#D6D5D3"></div>'
-                    for a, c in zip(labels, labels[1:]))
+                    for a, c in zip(labels, labels[1:], strict=False))
     return x.page(b, badge + title + cols + rules)
 
 TEMPLATES = dict(promo=promo, home=home, lead=lead, series=series, scent=scent, tile=tile, scene=scene, listing=listing)
 
+
 def html_of(x, b):
     doc = b["tpl"](x, b)
-    small = [int(v) for v in re.findall(r"font-size:(\d+)px", doc) if int(v) < MIN_FONT]
+    small = [float(v) for v in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", doc) if float(v) < MIN_FONT]
     if small:
-        raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{small}")
+        fmt = [int(v) if v.is_integer() else v for v in small]
+        raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{fmt}")
     return doc
 
 def overview(x, version):
@@ -213,6 +237,29 @@ figure{{margin:0}}.w{{grid-column:span 2}}img{{width:100%;display:block}}figcapt
 @media(max-width:700px){{body{{padding:16px}}.g{{grid-template-columns:repeat(2,1fr);gap:12px}}}}
 </style><h1>{title}</h1><div class="g">{figs}</div>"""
 
+def needed_cuts(x, items):
+    """僅收集本次建置會用到、且不由本版獨立提供去背圖的品項"""
+    needed = []
+    seen = set()
+    for b in items:
+        for p in b.get("products", []):
+            cut = p["cut"]
+            if cut in seen:
+                continue
+            seen.add(cut)
+            local_trim = (x.dir / "cut" / "trim" / f"{cut}.png").exists()
+            if cut == "擴香":
+                if not local_trim:
+                    needed.append(cut)
+            elif cut in BOTTLES:
+                local_layers = all((x.dir / "cut" / k / f"{cut}.png").exists() for k in ("glass", "solid"))
+                if not (local_trim and local_layers):
+                    needed.append(cut)
+            elif not local_trim and not (V3 / "cut" / "trim" / f"{cut}.png").exists():
+                needed.append(cut)
+    return needed
+
+
 def main():
     if len(sys.argv) < 2:
         raise SystemExit("用法：python3 樣張/build.py <版本> [檔名關鍵字...]")
@@ -220,8 +267,10 @@ def main():
     spec = load(version)
     x = Builder(version, spec)
     (x.dir / "html").mkdir(parents=True, exist_ok=True)
-    prepare_cuts()
     items = [b for b in spec["banners"] if not keys or any(k in b["file"] for k in keys)]
+    cuts = needed_cuts(x, items)
+    if cuts:
+        prepare_cuts(cuts)
 
     def render(b):
         html = x.dir / "html" / f"{b['file']}.html"

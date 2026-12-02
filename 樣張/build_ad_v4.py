@@ -1,6 +1,5 @@
 """重排 V4 88 折主視覺為 1200 × 360：python3 樣張/build_ad_v4.py。"""
-from PIL import Image
-from common import ROOT, screenshot
+from common import ROOT, render_ad_jpg
 from compose_v4 import product
 
 OUT = ROOT / "樣張" / "v4" / "廣告版位-20261110"
@@ -52,12 +51,7 @@ html,body{width:1200px;height:360px;overflow:hidden;background:#F3EDE4;color:#2F
 <div class="coupons"><div class="ticket"><div class="threshold">滿 NT$2,000</div><div class="coupon-value">領券再折 <strong>NT$200</strong></div></div>
 <div class="ticket"><div class="threshold">滿 NT$4,000</div><div class="coupon-value">領券再折 <strong>NT$400</strong></div></div></div>
 </body></html>'''.replace("PRODUCTS", products)
-    path = OUT / f"{NAME}.html"
-    path.write_text(doc)
-    png = screenshot(path, OUT / f"{NAME}.png", (1200, 360))
-    with Image.open(png) as im:
-        assert im.size == (1200, 360)
-        im.convert("RGB").save(OUT / f"{NAME}.jpg", quality=95, optimize=True, subsampling=0)
+    png = render_ad_jpg(OUT, NAME, doc, (1200, 360))
     print(png)
 
 

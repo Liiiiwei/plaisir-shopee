@@ -31,12 +31,28 @@ SUB = (110, 100, 92)
 
 
 def font(size, weight='Regular'):
+    if not FONT_PATH.exists():
+        return ImageFont.load_default()
     f = ImageFont.truetype(str(FONT_PATH), size)
     try:
         f.set_variation_by_name(weight)
     except (OSError, ValueError):
         pass
     return f
+
+
+def placeholder(w, h, text, f_text):
+    """無法裁切（例如改由他版生成或缺檔）時繪製佔位格"""
+    tile = hatch(w, h)
+    d = ImageDraw.Draw(tile)
+    d.rectangle([0, 0, w - 1, h - 1], outline=(170, 162, 154), width=2)
+    lines = wrap(text, f_text, w - 32, d)
+    ty = max(16, (h - len(lines) * 24) // 2)
+    for line in lines:
+        tw = d.textlength(line, font=f_text)
+        d.text(((w - tw) / 2, ty), line, fill=INK, font=f_text)
+        ty += 24
+    return tile
 
 
 def parse_table():
@@ -151,23 +167,34 @@ def build(rows, out_path, title):
             d.text((GAP, ty), line, fill=(150, 70, 60) if r['todo'] != '無' else SUB, font=f_small)
             ty += 21
 
-        # 首選：一次讀入足夠解析度，裁兩種比例
+        # 首選：一次讀入足夠解析度，裁兩種比例；若無原圖或裁切框為 0 改繪佔位格
         main = SRC / r['main']
-        need = max(W2 / r['box2'][2], S1 / r['box1'][2]) * 1.6
-        im, k = load_scaled(main, min(1.0, need))
-        c2 = text_zone(render_crop(im, k, r['box2'], W2, H2), (0, 0, 0.45, 1))
-        c1 = text_zone(render_crop(im, k, r['box1'], S1, S1), (0, 0, 1, 0.35))
+        valid_box = r['box2'][2] > 0 and r['box2'][3] > 0 and r['box1'][2] > 0 and r['box1'][3] > 0
+        if valid_box and main.exists():
+            need = max(W2 / r['box2'][2], S1 / r['box1'][2]) * 1.6
+            im, k = load_scaled(main, min(1.0, need))
+            c2 = text_zone(render_crop(im, k, r['box2'], W2, H2), (0, 0, 0.45, 1))
+            c1 = text_zone(render_crop(im, k, r['box1'], S1, S1), (0, 0, 1, 0.35))
+            up2 = upscale_note(r['box2'], 2000)
+            up1 = upscale_note(r['box1'], 1000)
+            cap = f"{r['main']}　縮放 2:1 {up2:.2f}×／1:1 {up1:.2f}×"
+        else:
+            note = f"{r['main']}（{r['todo']}）" if r['todo'] and r['todo'] != '無' else r['main']
+            c2 = placeholder(W2, H2, note, f_small)
+            c1 = placeholder(S1, S1, note, f_small)
+            cap = f"{r['main']}（無裁切框，改繪佔位格）"
         sheet.paste(c2, (cx2, y))
         sheet.paste(c1, (cx1, y))
-        up2 = upscale_note(r['box2'], 2000)
-        up1 = upscale_note(r['box1'], 1000)
-        cap = f"{r['main']}　縮放 2:1 {up2:.2f}×／1:1 {up1:.2f}×"
         d.text((cx2, y + H2 + 4), cap[:80], fill=SUB, font=f_cap)
 
         # 備選縮圖
-        alt_im, _ = load_scaled(SRC / r['alt'], 0.15)
-        alt_im.thumbnail((alt_w, BH))
-        sheet.paste(alt_im, (cxa, y))
+        alt = SRC / r['alt']
+        if alt.exists():
+            alt_im, _ = load_scaled(alt, 0.15)
+            alt_im.thumbnail((alt_w, BH))
+            sheet.paste(alt_im, (cxa, y))
+        else:
+            sheet.paste(placeholder(alt_w, BH, f"缺備選：{r['alt']}", f_small), (cxa, y))
         d.text((cxa, y + BH + 4), r['alt'][-48:], fill=SUB, font=f_cap)
 
         if i:
@@ -179,7 +206,8 @@ def build(rows, out_path, title):
 
 def main():
     rows = parse_table()
-    assert len(rows) == 24, f'選圖表應有 24 列，讀到 {len(rows)} 列'
+    if len(rows) != 24:
+        raise ValueError(f'選圖表應有 24 列，讀到 {len(rows)} 列')
     build(rows[:12], HERE / '提案-01-12.jpg', 'SW19 情境BN v2 選圖提案｜01–12（斜線底＝需延伸背景）')
     build(rows[12:], HERE / '提案-13-24.jpg', 'SW19 情境BN v2 選圖提案｜13–24（斜線底＝需延伸背景）')
 

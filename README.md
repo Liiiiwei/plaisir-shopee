@@ -79,8 +79,8 @@ pip install -r 樣張/requirements.txt
 1. **建設定檔**：從上一版複製 `v3-layout.json`、`v3-bg.json` 成 `v4-*.json` 再改內容（見下方欄位說明）
 2. **產底圖**：`python3 樣張/generate_bg.py v4 [id...]`，用 Codex CLI 生成無字底圖到 `樣張/v4/bg/`，已存在的會略過；不滿意就刪掉重跑
 3. **去背新產品**：`python3 樣張/cutout.py [產品名...]`。產品名就是來源照檔名，先找 `品牌資料/官方產品照/<名>.jpg`，再找 `樣張/參考圖/<名>.png`
-4. **合成**：`python3 樣張/build.py v4 [檔名關鍵字...]`，輸出 PNG 和 `總覽.html`。調整產品位置、影子就改 JSON 再跑一次
-5. **上架檔**：`python3 樣張/export.py v4`，轉成不超過 2 MB 的 JPG 到 `樣張/v4/上架/`（不進版控，隨時可重產）
+4. **合成**：`python3 樣張/build.py v4 [檔名關鍵字...]`，輸出 PNG 和 `總覽.html`（合成前只會針對本次用到的共用去背品項檢查更新）。調整產品位置、影子就改 JSON 再跑一次
+5. **上架檔**：`python3 樣張/export.py v4`，轉成不超過 2 MB 的 JPG 到 `樣張/v4/上架/`（含透明背景的 PNG 會先疊白底再輸出；不進版控，隨時可重產）
 
 ## `<版本>-layout.json` 欄位
 
@@ -127,7 +127,7 @@ pip install -r 樣張/requirements.txt
 - **字型**：HTML 讀 `.context/fonts/NotoSansCJKtc-VF.otf` 與 `Montserrat-VF.ttf`。這個資料夾不進版控，原檔放在專案的 `.context/fonts/`；換電腦要自己放。缺字型時 Chrome 會用系統字型代替，字寬會跑掉
 - **生圖**：Codex CLI 要先登入
 - **平行數**：預設 4，可用環境變數 `WORKERS` 調整
-- **去背快取**：`cutout.py` 比對 `v2/cut/inputs.json` 裡記下的輸入內容，內容變了才重做，不看檔案時間。改了 `cutout.py` 裡的座標或參數，加 `--force`；`build.py` 合成前也會自動跑一次
+- **去背快取**：`cutout.py` 比對 `v2/cut/inputs.json` 裡記下的輸入內容，內容變了才重做，不看檔案時間，僅在有變更時才回寫記錄檔。改了 `cutout.py` 裡的座標或參數，加 `--force`；`build.py` 合成前只會針對本次版面實際用到的共用去背品項自動檢查一次
 - **去背引擎**：macOS 預設用 Vision（`cutout.swift`）；其他系統、或設 `CUTOUT_BACKEND=birefnet`，改用 BiRefNet
   - BiRefNet 不會把瓶影、桌面影切進來，透明玻璃也比較完整，新產品不用另外量座標就能用
   - 需要 `pip install onnxruntime`，模型約 970 MB，放在 `.context/models/birefnet.onnx`，或用 `BIREFNET_MODEL` 指定路徑

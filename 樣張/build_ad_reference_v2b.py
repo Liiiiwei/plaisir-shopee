@@ -1,7 +1,7 @@
 """第二張參考圖排版重整：python3 樣張/build_ad_reference_v2b.py。
 版面分三列：上方品牌列、中段折扣與贈品並排、底部券額帶；左側香水照片貫穿上方兩列。"""
 from PIL import Image
-from common import ROOT, screenshot
+from common import ROOT, css_fragment, render_ad_jpg
 
 OUT = ROOT / "樣張/v4/廣告版位-20261110"
 SOURCE = OUT / "素材/使用者提供_88折參考_第二版_2352x1008.jpg"
@@ -9,12 +9,7 @@ NAME = "SW19_88折_參考圖分層重排_第二版_排版重整_1200x360"
 
 
 def fragment(rect, height):
-    x, y, w, h = rect
-    scale = height / h
-    return (f'<div class="fragment" style="width:{w * scale:.3f}px;height:{height}px">'
-            f'<img alt="第二版參考圖贈品照片" src="素材/{SOURCE.name}" '
-            f'style="width:{2352 * scale:.3f}px;height:{1008 * scale:.3f}px;'
-            f'left:{-x * scale:.3f}px;top:{-y * scale:.3f}px"></div>')
+    return css_fragment(SOURCE.name, (2352, 1008), rect, height, alt="第二版參考圖贈品照片")
 
 
 GIFT = '''<svg class="icon" width="18" height="20" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="22" height="6" rx="1"/><path d="M5 17v11h18V17M14 11v17M14 11C5 11 5 3 9 3c3 0 5 8 5 8Zm0 0c9 0 9-8 5-8-3 0-5 8-5 8Z"/></svg>'''
@@ -23,7 +18,8 @@ TICKET = '''<svg width="22" height="28" viewBox="0 0 26 34" fill="none" stroke="
 
 def main():
     with Image.open(SOURCE) as im:
-        assert im.size == (2352, 1008)
+        if im.size != (2352, 1008):
+            raise ValueError(f"來源圖尺寸不符：{im.size}")
     doc = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>SW19 88折廣告｜第二版排版重整｜1200 × 360</title><style>
 @font-face{font-family:Noto;src:url(../../../.context/fonts/NotoSansCJKtc-VF.otf);font-weight:100 900}
@@ -60,12 +56,7 @@ html,body{width:1200px;height:360px;overflow:hidden;background:linear-gradient(9
            .replace("TICKET_ICON", TICKET)
            .replace("SAMPLE", fragment((1715, 158, 102, 214), 88))
            .replace("CREAM", fragment((1710, 545, 98, 200), 88)))
-    path = OUT / f"{NAME}.html"
-    path.write_text(doc)
-    png = screenshot(path, OUT / f"{NAME}.png", (1200, 360))
-    with Image.open(png) as im:
-        assert im.size == (1200, 360)
-        im.convert("RGB").save(OUT / f"{NAME}.jpg", quality=95, optimize=True, subsampling=0)
+    png = render_ad_jpg(OUT, NAME, doc, (1200, 360))
     print(png)
 
 
