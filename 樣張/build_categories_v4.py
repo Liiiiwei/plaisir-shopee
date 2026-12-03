@@ -6,10 +6,9 @@ import html
 import json
 import re
 import sys
-from pathlib import Path
 
 from PIL import Image
-from common import ROOT, screenshot
+from common import ROOT, run_all, screenshot
 from compose_v4 import product, series
 
 V4 = ROOT / "樣張" / "v4"
@@ -72,30 +71,40 @@ header{{padding:26px 28px;background:white;font-size:24px}}.row{{display:flex;al
 </style><header>SW19｜分類縮圖風格預覽</header>{rows}</html>''')
 
 
+def render_item(item):
+    doc = page(item)
+    path = OUT / "html" / f'{item["file"]}.html'
+    path.write_text(doc, encoding="utf-8")
+    png = screenshot(path, OUT / f'{item["file"]}.png', item["size"])
+    with Image.open(png) as im:
+        if list(im.size) != item["size"]:
+            raise ValueError(f"尺寸錯誤：{png}")
+        jpg = OUT / JPG_DIR / f'{item["file"]}.jpg'
+        im.convert("RGB").save(jpg, quality=95, optimize=True, subsampling=0)
+    if jpg.stat().st_size > 2_000_000:
+        raise ValueError(f"JPG 超過 2 MB：{jpg}")
+    return item["id"], png.name, item["size"]
+
+
 def main():
-    spec = json.loads(SPEC.read_text())
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
     keys = sys.argv[1:]
     unknown = set(keys) - {x["id"] for x in spec["items"]}
     if unknown:
         raise SystemExit(f"未知編號：{', '.join(sorted(unknown))}")
     for name in ("html", JPG_DIR):
         (OUT / name).mkdir(exist_ok=True)
-    for item in spec["items"]:
-        if keys and item["id"] not in keys:
-            continue
-        doc = page(item)
-        path = OUT / "html" / f'{item["file"]}.html'
-        path.write_text(doc)
-        png = screenshot(path, OUT / f'{item["file"]}.png', item["size"])
-        with Image.open(png) as im:
-            if list(im.size) != item["size"]:
-                raise ValueError(f"尺寸錯誤：{png}")
-            jpg = OUT / JPG_DIR / f'{item["file"]}.jpg'
-            im.convert("RGB").save(jpg, quality=95, optimize=True, subsampling=0)
-        if jpg.stat().st_size > 2_000_000:
-            raise ValueError(f"JPG 超過 2 MB：{jpg}")
-        print(item["id"], png.name, item["size"], flush=True)
+    items = [item for item in spec["items"] if not keys or item["id"] in keys]
+    failed = 0
+    for res in run_all(render_item, items):
+        if isinstance(res, Exception):
+            failed += 1
+            print("錯誤", res, flush=True)
+        else:
+            print(*res, flush=True)
     write_previews(spec["items"])
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

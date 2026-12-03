@@ -1,12 +1,14 @@
 # 用法：python3 樣張/compose_v4.py [檔名關鍵字...]
 # 以 V3 為底製作 V4。一般素材分層合成；05、06 用包含產品的新場景統一透視，HTML 另疊 Logo 與文字。
-import re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import numpy as np
+import re
+import subprocess
+import sys
+
 from PIL import Image, ImageDraw, ImageFilter
-from cutout import BOTTLES
 from common import screenshot
+from cutout import BOTTLES, compose_diffuser, split_bottle
 
 ROOT = Path(__file__).resolve().parent.parent
 V2, V4 = ROOT / "樣張" / "v2", ROOT / "樣張" / "v4"
@@ -14,13 +16,6 @@ INK, SUB, PAPER = "#2F2A26", "#6B6158", "#F3EDE4"
 BROWN = "#6E5A49"
 # 手機約以 0.195 倍顯示，低於此字級就讀不清楚
 MIN_FONT = 46
-# 瓶身標籤在去背圖（高 900）的實測範圍：左、上、右、下
-LABELS = {
-    "8am-淡香精50ml": (53, 330, 406, 832),
-    "3pm-淡香精50ml": (59, 330, 413, 832),
-    "5pm-淡香精50ml": (56, 330, 413, 832),
-    "midnight-淡香精50ml": (52, 330, 412, 830),
-}
 
 def prepare_room_sprays():
     """沿用官網照片與 Vision 遮罩，裁掉瓶底殘影並內縮白邊。"""
@@ -45,57 +40,25 @@ def prepare_room_sprays():
 
 def split_bottles():
     """玻璃除以官方照底色後以 multiply 疊上場景，瓶蓋與標籤維持不透明"""
-    for sub in ("glass", "solid"):
-        (V4 / "cut" / sub).mkdir(parents=True, exist_ok=True)
-    for stem, (body, cap) in BOTTLES.items():
-        im = Image.open(V2 / "cut" / "trim" / f"{stem}.png").convert("RGBA")
-        w, h = im.size
-        cap_bottom = round((cap[3] - cap[1]) / (body[3] - cap[1]) * h)
-        l, t, r, b = LABELS[stem]
-        s = 4
-        mask = Image.new("L", (w * s, h * s), 0)
-        d = ImageDraw.Draw(mask)
-        d.rectangle([0, 0, w * s, cap_bottom * s], fill=255)
-        d.ellipse([l * s, t * s, r * s, (t + r - l) * s], fill=255)
-        d.rounded_rectangle([l * s, (t + (r - l) // 2) * s, r * s, b * s], radius=18 * s, fill=255)
-        mask = mask.resize((w, h), Image.LANCZOS)
-        rgba = np.asarray(im, dtype=np.float32)
-        paper = 236.0
-        glass = rgba.copy()
-        glass[..., :3] = np.clip(rgba[..., :3] / paper * 255, 0, 255)
-        Image.fromarray(glass.astype(np.uint8)).save(V4 / "cut" / "glass" / f"{stem}.png")
-        solid = im.copy()
-        solid.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(mask))))
-        solid.save(V4 / "cut" / "solid" / f"{stem}.png")
+    for stem in BOTTLES:
+        split_bottle(V2 / "cut" / "trim" / f"{stem}.png", stem, V4 / "cut")
+
 
 def build_diffuser():
     """V2 擴香瓶身帶官方照的硬影與頸部缺口：改用高解析瓶身，瓶蓋以上換成原圖的蘆葦桿"""
-    target = V4 / "cut" / "trim" / "擴香.png"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    raw = Image.open(V4 / "cut" / "diffuser" / "body-raw.png").convert("RGBA")
-    raw = raw.crop(raw.getchannel("A").getbbox())
-    px = np.asarray(raw, dtype=np.float32)
-    center = px[:, raw.width // 2 - 40:raw.width // 2 + 40]
-    warm = (center[..., 0] - center[..., 2]).mean(axis=1) > 10
-    rim = int(np.argmax(warm & (center[..., 3].mean(axis=1) > 200)))
-    body = raw.crop((0, rim, raw.width, raw.height))
-    body = body.resize((540, round(body.height * 540 / body.width)), Image.LANCZOS)
-    old = Image.open(V2 / "cut" / "trim" / "white-dawn-擴香.png").convert("RGBA")
-    widths = (np.asarray(old.getchannel("A")) > 128).sum(axis=1)
-    old_rim = int(np.argmax(widths > 70))
-    reeds = old.crop((0, 0, old.width, old_rim + 3))
-    scale = 540 / old.width
-    reeds = reeds.resize((540, round(reeds.height * scale)), Image.LANCZOS)
-    canvas = Image.new("RGBA", (540, reeds.height + body.height - 8), (0, 0, 0, 0))
-    canvas.alpha_composite(reeds, (0, 0))
-    canvas.alpha_composite(body, (0, reeds.height - 8))
-    canvas.save(target)
+    compose_diffuser(
+        V4 / "cut" / "diffuser" / "body-raw.png",
+        V2 / "cut" / "trim" / "white-dawn-擴香.png",
+        V4 / "cut" / "trim" / "擴香.png",
+    )
+
 
 def product(p):
     local = V4 / "cut" / "trim" / f"{p['cut']}.png"
     file = local if local.exists() else V2 / "cut" / "trim" / f"{p['cut']}.png"
     w, h = Image.open(file).size
-    H = p["h"]; W = w * H / h
+    H = p["h"]
+    W = w * H / h
     left, top = p["cx"] - W / 2, p["bottom"] - H
     box = f"left:{left:.1f}px;top:{top:.1f}px;height:{H}px"
     src = f"cut/trim/{p['cut']}.png" if local.exists() else f"../v2/cut/trim/{p['cut']}.png"
@@ -168,20 +131,25 @@ def lead(b):
 <div style="font-size:124px;line-height:1.14">JEONGHAN<br>for SW19</div><div style="font-size:64px;margin-top:40px;white-space:nowrap;color:#3C3B3A">Midnight 淡香精 50ml</div></div>""")
 
 def series(b):
-    panel_width = b.get("copy_panel_width", 830)
+    panel_width = b.get("panel_width", b.get("copy_panel_width", 830))
+    top = b.get("top", 170)
+    title_size = b.get("title_size", 112)
+    en_size = b.get("en_size", 54)
+    pair_size = b.get("list_size", 60)
+    single_size = b.get("list_size", 58)
     rows = []
     for text in b.get("list", []):
         pair = re.match(r"([\u4e00-\u9fff]+)\s+(.+)", text)
         if pair:
             cn, en = pair.groups()
-            rows.append(f'<div class="series-row" style="margin-bottom:12px"><div style="font-size:60px;line-height:1.15">{cn}</div><div class="sub" style="font-size:46px;line-height:1.15;margin-top:4px">{en}</div></div>')
+            rows.append(f'<div class="series-row" style="margin-bottom:12px"><div style="font-size:{pair_size}px;line-height:1.15">{cn}</div><div class="sub" style="font-size:46px;line-height:1.15;margin-top:4px">{en}</div></div>')
         else:
-            rows.append(f'<div class="series-row" style="font-size:58px;line-height:1.4;margin-bottom:14px;white-space:nowrap">{text}</div>')
+            rows.append(f'<div class="series-row" style="font-size:{single_size}px;line-height:1.4;margin-bottom:14px;white-space:nowrap">{text}</div>')
     note = f'<div class="sub" style="font-size:50px;line-height:1.45;margin-top:24px">{b["note"]}</div>' if b.get("note") else ""
     return page(b, f"""<div class="abs" style="left:48px;top:40px;width:{panel_width}px;height:960px;background:rgba(251,248,243,.97);border-radius:9999px 9999px 0 0"></div>
-<div class="copy" style="left:96px;top:170px;width:{panel_width - 96}px;align-items:center;text-align:center">{logo(76)}
-<div style="font-size:112px;margin-top:24px;line-height:1.2;white-space:nowrap">{b['title']}</div>
-<div class="sub" style="font-size:54px;letter-spacing:.05em;margin-top:8px;line-height:1.15;white-space:nowrap">{b['en']}</div>
+<div class="copy" style="left:96px;top:{top}px;width:{panel_width - 96}px;align-items:center;text-align:center">{logo(76)}
+<div style="font-size:{title_size}px;margin-top:24px;line-height:1.2;white-space:nowrap">{b['title']}</div>
+<div class="sub" style="font-size:{en_size}px;letter-spacing:.05em;margin-top:8px;line-height:1.15;white-space:nowrap">{b['en']}</div>
 <div style="width:92px;height:2px;background:{BROWN};opacity:.45;margin:22px 0"></div>
 <div style="width:100%">{''.join(rows)}</div>{note}</div>""")
 
@@ -213,7 +181,8 @@ def tile(b):
 <div><div style="font-size:88px;line-height:1.12">{b['title']}</div><div style="font-size:48px;letter-spacing:.05em;margin-top:6px;color:#E3DACE;white-space:nowrap">{b['en']}</div></div>
 <div style="font-family:Noto;font-size:96px;font-weight:300">→</div></div>""")
 
-P = lambda cut, h, cx, bottom, **kw: dict(cut=cut, h=h, cx=cx, bottom=bottom, **kw)
+def P(cut, h, cx, bottom, **kw):
+    return dict(cut=cut, h=h, cx=cx, bottom=bottom, **kw)
 # 投影方向跟著各場景的窗光：BEHIND 落在物件後方，FRONT 落向鏡頭
 def on_table(cast):
     return dict(contact=.42, cast=cast, grade="sepia(.07)")
@@ -262,9 +231,10 @@ BANNERS = [
 def render(b):
     html = V4 / "html" / f"{b['file']}.html"
     doc = b["tpl"](b)
-    small = [int(x) for x in re.findall(r"font-size:(\d+)px", doc) if int(x) < MIN_FONT]
+    small = [float(x) for x in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", doc) if float(x) < MIN_FONT]
     if small:
-        raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{small}")
+        fmt = [int(v) if v.is_integer() else v for v in small]
+        raise ValueError(f"{b['file']} 字級低於 {MIN_FONT}px：{fmt}")
     html.write_text(doc, encoding="utf-8")
     out = V4 / f"{b['file']}.png"
     return screenshot(html, out, b["size"])

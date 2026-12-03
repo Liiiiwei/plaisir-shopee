@@ -11,7 +11,13 @@
 # BiRefNet 不會把瓶影、桌面影當成主體，透明玻璃也較完整，適合沒有實測座標的新產品；
 #   CPU 每張約 25 秒、需約 8 GB 記憶體；需 pip install onnxruntime，模型（約 970 MB）放在 .context/models/birefnet.onnx 或以 BIREFNET_MODEL 指定：
 #   https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx
-import hashlib, json, os, platform, shutil, subprocess, sys
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -21,30 +27,61 @@ V2, V3 = HERE / "v2", HERE / "v3"
 CUT = V2 / "cut"
 TRIM_H = 900
 
+
 class Ledger:
     """記錄每個產物當時輸入檔的內容雜湊，內容沒變就不重做。記錄檔進版控"""
     path = CUT / "inputs.json"
 
-    def __init__(self):
+    def __init__(self, cache=False):
         self.data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+        self.dirty = False
+        self._cache = {} if cache else None
 
     @staticmethod
     def fingerprint(inputs):
         return "+".join(hashlib.sha1(Path(f).read_bytes()).hexdigest()[:16] for f in inputs)
 
+    def file_hash(self, path):
+        p = Path(path)
+        if self._cache is not None:
+            key = p.resolve()
+            if key not in self._cache:
+                self._cache[key] = hashlib.sha1(p.read_bytes()).hexdigest()
+            return self._cache[key]
+        return hashlib.sha1(p.read_bytes()).hexdigest()
+
+    def invalidate(self, *paths):
+        if self._cache is None:
+            return
+        for path in paths:
+            self._cache.pop(Path(path).resolve(), None)
+
+    def _fingerprint(self, inputs):
+        if self._cache is None:
+            return self.fingerprint(inputs)
+        return "+".join(self.file_hash(f)[:16] for f in inputs)
+
     def fresh(self, key, targets, inputs):
         if not all(Path(t).exists() for t in targets):
             return False
-        fp = self.fingerprint(inputs)
+        fp = self._fingerprint(inputs)
         if key not in self.data:  # 記錄檔出現前就有的產物：直接登記為最新
             self.data[key] = fp
+            self.dirty = True
         return self.data[key] == fp
 
     def record(self, key, inputs):
-        self.data[key] = self.fingerprint(inputs)
+        fp = self._fingerprint(inputs)
+        if self.data.get(key) != fp:
+            self.data[key] = fp
+            self.dirty = True
 
-    def save(self):
+    def save(self, force=False):
+        if not force and not self.dirty and self.path.exists():
+            return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(dict(sorted(self.data.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        self.dirty = False
 
 def source_of(stem):
     for p in (ROOT / "品牌資料" / "官方產品照" / f"{stem}.jpg", ROOT / "品牌資料" / "官方產品照" / f"{stem}.png", HERE / "參考圖" / f"{stem}.png"):
@@ -167,28 +204,50 @@ def make_raw(stems, led):
         return
     groups = {}
     for s in todo:
-        groups.setdefault(hashlib.sha1(source_of(s).read_bytes()).hexdigest(), []).append(s)
+        groups.setdefault(led.file_hash(source_of(s)), []).append(s)
     engine = backend()
     print(f"原始遮罩（{engine}）：" + "、".join(todo), flush=True)
+    tmps = {g[0]: CUT / f".tmp-{g[0]}.png" for g in groups.values()}
+    for tmp in tmps.values():
+        tmp.unlink(missing_ok=True)
+    succeeded = set()
     if engine == "vision":
-        pairs = [str(a) for g in groups.values() for a in (source_of(g[0]), CUT / f"{g[0]}.png")]
+        pairs = [str(a) for g in groups.values() for a in (source_of(g[0]), tmps[g[0]])]
         failed = subprocess.run(["swift", str(HERE / "cutout.swift"), *pairs]).returncode != 0
+        for g in groups.values():
+            if tmps[g[0]].exists():
+                succeeded.add(g[0])
     elif engine == "birefnet":
         if not BIREFNET.exists():
             raise SystemExit(f"以下產品需要原始遮罩：{'、'.join(todo)}\n找不到 BiRefNet 模型 {BIREFNET}，下載網址見 cutout.py 開頭；macOS 可改用 Vision")
         failed = False
         for g in groups.values():
             # 每張開獨立程序跑，模型推論完就釋放記憶體
-            p = subprocess.run([sys.executable, __file__, "--birefnet-one", str(source_of(g[0])), str(CUT / f"{g[0]}.png")])
-            failed |= p.returncode != 0
+            tmp = tmps[g[0]]
+            p = subprocess.run([sys.executable, __file__, "--birefnet-one", str(source_of(g[0])), str(tmp)])
+            if p.returncode == 0 and tmp.exists():
+                succeeded.add(g[0])
+            else:
+                tmp.unlink(missing_ok=True)
+                failed = True
     else:
         raise SystemExit(f"不認得的 CUTOUT_BACKEND：{engine}（可用 vision、birefnet）")
     for g in groups.values():
-        if (CUT / f"{g[0]}.png").exists():
+        lead = g[0]
+        tmp = tmps[lead]
+        if lead in succeeded and tmp.exists():
+            dst = CUT / f"{lead}.png"
+            os.replace(tmp, dst)
+            led.invalidate(dst)
             for s in g[1:]:
-                shutil.copy(CUT / f"{g[0]}.png", CUT / f"{s}.png")
+                sibling = CUT / f"{s}.png"
+                shutil.copy(dst, sibling)
+                led.invalidate(sibling)
             for s in g:
                 led.record(f"raw:{s}", [source_of(s)])
+        else:
+            tmp.unlink(missing_ok=True)
+            failed = True
     if failed:
         raise SystemExit("原始遮罩有失敗項目，見上方訊息")
 
@@ -224,43 +283,49 @@ LABELS = {
     "5pm-淡香精50ml": (56, 330, 413, 832),
     "midnight-淡香精50ml": (52, 330, 412, 830),
 }
-def split_bottles(led, force=False):
-    """玻璃除以官方照底色後以 multiply 疊上場景，瓶蓋與標籤維持不透明"""
+def split_bottle(src, stem, out_cut_dir):
+    """將單一 50ml 瓶去背圖拆成 glass（multiply 玻璃）與 solid（不透明瓶蓋與標籤）"""
+    body, cap = BOTTLES[stem]
+    im = Image.open(src).convert("RGBA")
+    w, h = im.size
+    cap_bottom = round((cap[3] - cap[1]) / (body[3] - cap[1]) * h)
+    left, top, right, bottom = LABELS[stem]
+    s = 4
+    mask = Image.new("L", (w * s, h * s), 0)
+    d = ImageDraw.Draw(mask)
+    d.rectangle([0, 0, w * s, cap_bottom * s], fill=255)
+    d.ellipse([left * s, top * s, right * s, (top + right - left) * s], fill=255)
+    d.rounded_rectangle([left * s, (top + (right - left) // 2) * s, right * s, bottom * s], radius=18 * s, fill=255)
+    mask = mask.resize((w, h), Image.LANCZOS)
+    rgba = np.asarray(im, dtype=np.float32)
+    paper = 236.0
+    glass = rgba.copy()
+    glass[..., :3] = np.clip(rgba[..., :3] / paper * 255, 0, 255)
     for sub in ("glass", "solid"):
-        (V3 / "cut" / sub).mkdir(parents=True, exist_ok=True)
-    for stem, (body, cap) in BOTTLES.items():
+        (out_cut_dir / sub).mkdir(parents=True, exist_ok=True)
+    Image.fromarray(glass.astype(np.uint8)).save(out_cut_dir / "glass" / f"{stem}.png")
+    solid = im.copy()
+    solid.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(mask))))
+    solid.save(out_cut_dir / "solid" / f"{stem}.png")
+
+
+def split_bottles(led, force=False, stems=None):
+    """玻璃除以官方照底色後以 multiply 疊上場景，瓶蓋與標籤維持不透明"""
+    targets = [s for s in BOTTLES if stems is None or s in stems]
+    if not targets:
+        return
+    for stem in targets:
         src = V2 / "cut" / "trim" / f"{stem}.png"
         if not force and led.fresh(f"glass:{stem}", [V3 / "cut" / sub / f"{stem}.png" for sub in ("glass", "solid")], [src]):
             continue
-        im = Image.open(src).convert("RGBA")
-        w, h = im.size
-        cap_bottom = round((cap[3] - cap[1]) / (body[3] - cap[1]) * h)
-        l, t, r, b = LABELS[stem]
-        s = 4
-        mask = Image.new("L", (w * s, h * s), 0)
-        d = ImageDraw.Draw(mask)
-        d.rectangle([0, 0, w * s, cap_bottom * s], fill=255)
-        d.ellipse([l * s, t * s, r * s, (t + r - l) * s], fill=255)
-        d.rounded_rectangle([l * s, (t + (r - l) // 2) * s, r * s, b * s], radius=18 * s, fill=255)
-        mask = mask.resize((w, h), Image.LANCZOS)
-        rgba = np.asarray(im, dtype=np.float32)
-        paper = 236.0
-        glass = rgba.copy()
-        glass[..., :3] = np.clip(rgba[..., :3] / paper * 255, 0, 255)
-        Image.fromarray(glass.astype(np.uint8)).save(V3 / "cut" / "glass" / f"{stem}.png")
-        solid = im.copy()
-        solid.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(mask))))
-        solid.save(V3 / "cut" / "solid" / f"{stem}.png")
+        split_bottle(src, stem, V3 / "cut")
         led.record(f"glass:{stem}", [src])
 
-def build_diffuser(led, force=False):
+
+def compose_diffuser(body_raw, old_trim, target):
     """V2 擴香瓶身帶官方照的硬影與頸部缺口：改用高解析瓶身，瓶蓋以上換成原圖的蘆葦桿"""
-    target = V3 / "cut" / "trim" / "擴香.png"
     target.parent.mkdir(parents=True, exist_ok=True)
-    sources = (V3 / "cut" / "diffuser" / "body-raw.png", V2 / "cut" / "trim" / "white-dawn-擴香.png")
-    if not force and led.fresh("diffuser", [target], sources):
-        return
-    raw = Image.open(sources[0]).convert("RGBA")
+    raw = Image.open(body_raw).convert("RGBA")
     raw = raw.crop(raw.getchannel("A").getbbox())
     px = np.asarray(raw, dtype=np.float32)
     center = px[:, raw.width // 2 - 40:raw.width // 2 + 40]
@@ -268,7 +333,7 @@ def build_diffuser(led, force=False):
     rim = int(np.argmax(warm & (center[..., 3].mean(axis=1) > 200)))
     body = raw.crop((0, rim, raw.width, raw.height))
     body = body.resize((540, round(body.height * 540 / body.width)), Image.LANCZOS)
-    old = Image.open(V2 / "cut" / "trim" / "white-dawn-擴香.png").convert("RGBA")
+    old = Image.open(old_trim).convert("RGBA")
     widths = (np.asarray(old.getchannel("A")) > 128).sum(axis=1)
     old_rim = int(np.argmax(widths > 70))
     reeds = old.crop((0, 0, old.width, old_rim + 3))
@@ -278,7 +343,16 @@ def build_diffuser(led, force=False):
     canvas.alpha_composite(reeds, (0, 0))
     canvas.alpha_composite(body, (0, reeds.height - 8))
     canvas.save(target)
+
+
+def build_diffuser(led, force=False):
+    target = V3 / "cut" / "trim" / "擴香.png"
+    sources = (V3 / "cut" / "diffuser" / "body-raw.png", V2 / "cut" / "trim" / "white-dawn-擴香.png")
+    if not force and led.fresh("diffuser", [target], sources):
+        return
+    compose_diffuser(sources[0], sources[1], target)
     led.record("diffuser", sources)
+
 
 _sizes = {}
 def cut_size(path):
@@ -288,26 +362,44 @@ def cut_size(path):
             _sizes[path] = im.size
     return _sizes[path]
 
+
 def all_stems():
     """已有原始遮罩或去背成品的產品，加上 50ml 瓶"""
     return sorted({f.stem for f in CUT.glob("*.png")} | {f.stem for f in (CUT / "trim").glob("*.png")} | set(BOTTLES))
 
+
 def prepare_cuts(stems=None, force=False):
-    stems = stems or all_stems()
+    full = stems is None
+    if full:
+        raw_stems = all_stems()
+        want_diffuser = True
+        bottle_stems = None
+    else:
+        req = list(dict.fromkeys(stems))
+        if not req:
+            return []
+        want_diffuser = "擴香" in req or "white-dawn-擴香" in req
+        raw_stems = [s for s in req if s != "擴香"]
+        if want_diffuser and "white-dawn-擴香" not in raw_stems:
+            raw_stems.append("white-dawn-擴香")
+        bottle_stems = [s for s in raw_stems if s in BOTTLES]
     (CUT / "trim").mkdir(parents=True, exist_ok=True)
     (CUT / "shadow").mkdir(exist_ok=True)
-    led = Ledger()
+    led = Ledger(cache=True)
     done = []
     try:
-        make_raw(stems, led)
-        for s in stems:
+        make_raw(raw_stems, led)
+        for s in raw_stems:
             inputs = [source_of(s)] + ([CUT / f"{s}.png"] if needs_raw(s) else [])
             if force or not led.fresh(f"cut:{s}", [CUT / d / f"{s}.png" for d in ("trim", "shadow")], inputs):
                 refine(s)
+                led.invalidate(CUT / "trim" / f"{s}.png", CUT / "shadow" / f"{s}.png")
                 led.record(f"cut:{s}", inputs)
                 done.append(s)
-        split_bottles(led, force)
-        build_diffuser(led, force)
+        if bottle_stems is None or bottle_stems:
+            split_bottles(led, force, bottle_stems)
+        if want_diffuser:
+            build_diffuser(led, force)
     finally:
         led.save()
     return done

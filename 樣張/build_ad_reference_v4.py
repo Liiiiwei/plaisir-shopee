@@ -1,6 +1,6 @@
 """依使用者參考圖分層重排成 1200×360：python3 樣張/build_ad_reference_v4.py。"""
 from PIL import Image
-from common import ROOT, screenshot
+from common import ROOT, css_fragment, render_ad_jpg
 
 OUT = ROOT / "樣張/v4/廣告版位-20261110"
 SOURCE = OUT / "素材/使用者提供_88折參考_2352x1008.jpg"
@@ -9,18 +9,13 @@ NAME = "SW19_88折_參考圖分層重排_1200x360"
 
 def fragment(rect, height):
     """用 CSS 視窗取出原圖局部，整張來源保持同一等比縮放。"""
-    x, y, w, h = rect
-    scale = height / h
-    width = w * scale
-    return (f'<div class="fragment" style="width:{width:.3f}px;height:{height}px">'
-            f'<img alt="參考圖贈品照片" src="素材/{SOURCE.name}" '
-            f'style="width:{2352 * scale:.3f}px;height:{1008 * scale:.3f}px;'
-            f'left:{-x * scale:.3f}px;top:{-y * scale:.3f}px"></div>')
+    return css_fragment(SOURCE.name, (2352, 1008), rect, height, alt="參考圖贈品照片")
 
 
 def main():
     with Image.open(SOURCE) as im:
-        assert im.size == (2352, 1008), "來源構圖改變時需重測局部取景座標"
+        if im.size != (2352, 1008):
+            raise ValueError("來源構圖改變時需重測局部取景座標")
     sample = fragment((1620, 166, 102, 222), 88)
     cream = fragment((1614, 476, 112, 232), 88)
     doc = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
@@ -53,12 +48,7 @@ html,body{width:1200px;height:360px;overflow:hidden;background:#F5EFE5;color:#29
 <div class="gift" style="top:158px">CREAM<div class="gift-copy"><div class="tag">滿 NT$3,000 贈</div><div class="gift-title">護手霜 10ml</div><div class="gift-meta">市價 NT$250</div></div></div>
 <div class="coupons"><div class="coupon"><span class="threshold">滿 NT$2,000</span><span class="coupon-value">領券再折 <strong>NT$200</strong></span></div><div class="coupon"><span class="threshold">滿 NT$4,000</span><span class="coupon-value">領券再折 <strong>NT$400</strong></span></div></div>
 </body></html>'''.replace("SOURCE_NAME", SOURCE.name).replace("SAMPLE", sample).replace("CREAM", cream)
-    path = OUT / f"{NAME}.html"
-    path.write_text(doc)
-    png = screenshot(path, OUT / f"{NAME}.png", (1200, 360))
-    with Image.open(png) as im:
-        assert im.size == (1200, 360)
-        im.convert("RGB").save(OUT / f"{NAME}.jpg", quality=95, optimize=True, subsampling=0)
+    png = render_ad_jpg(OUT, NAME, doc, (1200, 360))
     print(png)
 
 

@@ -62,6 +62,48 @@ class HtmlTest(unittest.TestCase):
         self.assertIn(str(small), str(cm.exception))
         fake["tpl"] = lambda x, b: f'<div style="font-size:{build.MIN_FONT}px">a</div>'
         self.assertIn(f"font-size:{build.MIN_FONT}px", build.html_of(x, fake))
+        # 小數字級與冒號後空白也應被抓到
+        for css in ("font-size:45.5px", "font-size: 30px", "font-size:  45.9px"):
+            with self.subTest(css=css):
+                fake["tpl"] = lambda x, b, c=css: f'<div style="{c}">a</div>'
+                with self.assertRaises(ValueError):
+                    build.html_of(x, fake)
+
+    def test_listing_template_supports_optional_subtitle(self):
+        spec = build.load("商品主圖")
+        x = build.Builder("商品主圖", spec)
+        b = {"file": "測試主圖", "size": [1000, 1000], "bg": "paper", "tpl": build.listing, "title": "純標題無副標"}
+        doc = build.html_of(x, b)
+        self.assertIn("純標題無副標", doc)
+
+    def test_needed_cuts_only_requests_shared_cuts_used_by_items(self):
+        spec_bn = build.load("情境BN-v2")
+        self.assertEqual(build.needed_cuts(build.Builder("情境BN-v2", spec_bn), spec_bn["banners"]), [])
+        spec_listing = build.load("商品主圖")
+        self.assertEqual(build.needed_cuts(build.Builder("商品主圖", spec_listing), spec_listing["banners"]), [])
+        spec_v3 = build.load("v3")
+        x_v3 = build.Builder("v3", spec_v3)
+        only_scent = [b for b in spec_v3["banners"] if "8am" in b["file"]]
+        self.assertEqual(build.needed_cuts(x_v3, only_scent), ["8am-淡香精50ml"])
+
+    def test_layer_prefers_version_override_and_errors_when_missing(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        spec = build.load("v3")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            x = build.Builder("v3", spec)
+            x.dir = tmp / "custom"
+            v3_dir = tmp / "v3"
+            (x.dir / "cut" / "glass").mkdir(parents=True)
+            override = x.dir / "cut" / "glass" / "8am-淡香精50ml.png"
+            override.write_bytes(b"x")
+            with mock.patch.object(build, "V3", v3_dir):
+                self.assertEqual(x.layer("glass", "8am-淡香精50ml"), override)
+                with self.assertRaises(FileNotFoundError):
+                    x.layer("solid", "8am-淡香精50ml")
 
     def test_overview_lists_every_banner(self):
         v = versions()[0]

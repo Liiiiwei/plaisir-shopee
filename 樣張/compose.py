@@ -30,7 +30,8 @@ def mul_photo(stem, scene=False):
     src = Image.open(ROOT / "品牌資料" / "官方產品照" / f"{stem}.jpg").convert("RGBA")
     cut = Image.open(V2 / "cut" / ("scene" if scene else "") / f"{stem}.png").convert("RGBA")
     if "擴香" in stem and not scene:
-        src_cut = src.copy(); src_cut.putalpha(cut.getchannel("A"))
+        src_cut = src.copy()
+        src_cut.putalpha(cut.getchannel("A"))
         alpha = clean_diffuser(src_cut).getchannel("A")
     elif "線香" in stem and not scene:
         alpha = trim_burner(tighten(cut.getchannel("A")))
@@ -50,7 +51,8 @@ def mul_photo(stem, scene=False):
         out = 255 - (a * (255 - out) + rest * shadow_gain)
         if erase_x:
             out[:, :erase_x] = 255
-            full = np.asarray(alpha, dtype=np.uint8).copy(); full[:, :erase_x] = 0
+            full = np.asarray(alpha, dtype=np.uint8).copy()
+            full[:, :erase_x] = 0
             bbox = Image.fromarray(full).point(lambda v: 255 if v > 128 else 0).getbbox()
             cast = Image.fromarray(np.roll(full, (BOX_CAST["dy"], BOX_CAST["dx"]), axis=(0, 1))).filter(ImageFilter.GaussianBlur(14))
             shade = np.asarray(cast, dtype=np.float32)[..., None] / 255 * (1 - np.asarray(Image.fromarray(full), dtype=np.float32)[..., None] / 255)
@@ -80,8 +82,11 @@ def product(p):
     if p["cut"] in MUL:
         return photo(p)
     w, h = cut_size(V2 / "cut" / "trim" / f"{p['cut']}.png")
-    H = p["h"]; s = H / h; W = w * s
-    left = p["cx"] - W / 2; top = p["bottom"] - H
+    H = p["h"]
+    s = H / h
+    W = w * s
+    left = p["cx"] - W / 2
+    top = p["bottom"] - H
     op = p.get("shadow", 0.34)
     if p.get("contact"):
         cw = W * 1.16
@@ -169,7 +174,8 @@ def person(b):
 
 VEIL_LEFT = '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(244,243,241,.9) 0,rgba(244,243,241,.82) 36%,rgba(244,243,241,0) 56%)"></div>'
 TILE_VEIL = '<div class="abs" style="inset:0;background:rgba(244,243,241,.68)"></div>'
-P = lambda cut, h, cx, bottom, **kw: dict(cut=cut, h=h, cx=cx, bottom=bottom, **kw)
+def P(cut, h, cx, bottom, **kw):
+    return dict(cut=cut, h=h, cx=cx, bottom=bottom, **kw)
 PROMO = "雙11開館-01-開館慶全館88折"
 W2 = (2000, 1000)
 S1 = (1000, 1000)
@@ -205,7 +211,9 @@ def render(b):
 
 def main():
     (V2 / "html").mkdir(exist_ok=True)
-    prepare_cuts(); prepare_mono(); prepare_mul()
+    prepare_cuts()
+    prepare_mono()
+    prepare_mul()
     keys = sys.argv[1:]
     items = [b for b in BANNERS if (not keys or any(k in b["file"] for k in keys)) and (not b.get("bg") or (V2 / "bg" / f"{b['bg']}.png").exists())]
     failed = 0

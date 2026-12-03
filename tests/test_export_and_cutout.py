@@ -54,6 +54,22 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertLessEqual((self.dir / "上架" / "雜訊-02.jpg").stat().st_size, limit_kb * 1024)
 
+    def test_rgba_transparent_background_composites_onto_white(self):
+        im = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+        im.save(self.dir / "透明-03.png")
+        p = run_export(self.dir, "透明")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        with Image.open(self.dir / "上架" / "透明-03.jpg") as out:
+            self.assertEqual(out.getpixel((30, 30)), (255, 255, 255))
+
+    def test_cli_validation_errors(self):
+        p = subprocess.run([sys.executable, str(SCRIPTS / "export.py")], cwd=SCRIPTS, capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        p2 = run_export(self.dir / "不存在")
+        self.assertNotEqual(p2.returncode, 0)
+        p3 = run_export(self.dir, "--max-kb")
+        self.assertNotEqual(p3.returncode, 0)
+
 
 class LedgerTest(unittest.TestCase):
     def test_fresh_tracks_input_content_not_mtime(self):
@@ -76,7 +92,8 @@ class LedgerTest(unittest.TestCase):
 
     def test_recorded_ledger_entries_are_hash_chains(self):
         """進版控的 v2/cut/inputs.json：每筆都是 16 碼雜湊以 + 串接"""
-        import json, re
+        import json
+        import re
         data = json.loads(cutout.Ledger.path.read_text(encoding="utf-8"))
         self.assertTrue(data)
         for k, v in data.items():
@@ -89,6 +106,56 @@ class LedgerTest(unittest.TestCase):
                 for x0, y0, x1, y1 in (body, cap):
                     self.assertTrue(x0 < x1 and y0 < y1)
                 self.assertLess(cap[1], body[1], "瓶蓋應在瓶身上方")
+
+    def test_save_skips_rewrite_when_not_dirty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src, target = tmp / "來源.jpg", tmp / "產物.png"
+            src.write_bytes(b"v1")
+            target.write_bytes(b"out")
+            ledger_path = tmp / "inputs.json"
+            with mock.patch.object(cutout.Ledger, "path", ledger_path):
+                led = cutout.Ledger()
+                led.record("k", [src])
+                led.save()
+                os.utime(ledger_path, (1000, 1000))
+                led2 = cutout.Ledger()
+                self.assertTrue(led2.fresh("k", [target], [src]))
+                led2.save()
+                self.assertEqual(int(ledger_path.stat().st_mtime), 1000, "內容沒變不該重寫 inputs.json")
+
+    def test_make_raw_failure_does_not_copy_stale_or_pollute_ledger(self):
+        """來源更新但去背失敗時，不可把舊檔複製給同群組品項，也不可把新雜湊寫入帳本"""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            cut_dir = tmp / "cut"
+            cut_dir.mkdir()
+            src_a, src_b = tmp / "a.jpg", tmp / "b.jpg"
+            src_a.write_bytes(b"v1")
+            src_b.write_bytes(b"v1")
+            stale_a = cut_dir / "a.png"
+            stale_a.write_bytes(b"OLD_CUTOUT")
+            sibling_b = cut_dir / "b.png"
+            ledger_path = cut_dir / "inputs.json"
+
+            sources = {"a": src_a, "b": src_b}
+            with mock.patch.object(cutout, "CUT", cut_dir), \
+                    mock.patch.object(cutout.Ledger, "path", ledger_path), \
+                    mock.patch.object(cutout, "source_of", side_effect=sources.__getitem__), \
+                    mock.patch.object(cutout, "backend", return_value="vision"):
+                led = cutout.Ledger()
+                led.record("raw:a", [src_a])
+                led.save()
+                # 更新來源圖內容，但模擬 cutout.swift 失敗（未寫出暫存檔）
+                src_a.write_bytes(b"v2-new")
+                src_b.write_bytes(b"v2-new")
+                fake_run = mock.Mock(return_value=mock.Mock(returncode=1))
+                with mock.patch.object(cutout.subprocess, "run", fake_run):
+                    with self.assertRaises(SystemExit):
+                        cutout.make_raw(["a", "b"], led)
+                self.assertFalse(sibling_b.exists(), "失敗時不可複製過期去背檔給同群組品項")
+                self.assertFalse(led.fresh("raw:a", [stale_a], [src_a]), "失敗時不可將新來源雜湊寫入帳本")
+                self.assertNotIn("raw:b", led.data)
 
 
 if __name__ == "__main__":

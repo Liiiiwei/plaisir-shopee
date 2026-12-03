@@ -4,7 +4,8 @@
 #   ② 以遮罩外的底色擬合二次曲面，整張除以底色、乘上 PAPER，各張棚拍的灰底統一成純白
 #   ③ 產品本體不透明；遮罩外與遮罩內貼地的中性暗部當影子，存成黑色＋透明度，疊在任何淺底上都等同 multiply
 #   CLEAN 內的產品是彩色布景照，只留本體並校正白平衡，影子由版型另畫
-import subprocess, sys
+import subprocess
+import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from common import HERE, ROOT
@@ -74,11 +75,17 @@ def shadow_cut(stem):
     rgb = np.clip(lev * PAPER, 0, 1) * (core_a / np.maximum(a, 1e-3))[..., None]
     return rgba(rgb, a)
 
-def box_mean(a, k):
-    """方框平均（積分圖，邊界補零後以覆蓋面積校正），a 為 H×W×C"""
+def box_sum(a, k):
+    """方框總和（積分圖，邊界補零），a 為 H×W×C"""
     r = k // 2
     c = np.pad(a, ((r + 1, r), (r + 1, r), (0, 0))).cumsum(0).cumsum(1)
     return c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]
+
+
+def box_mean(a, k):
+    """方框平均（積分圖，邊界補零後以覆蓋面積校正），a 為 H×W×C"""
+    area = box_sum(np.ones((a.shape[0], a.shape[1], 1), dtype=np.float32), k)
+    return box_sum(a, k) / area
 
 def local_bg(src, hole):
     """把產品（含外擴）挖掉，用附近的背景像素加權平均補出每個像素的背景色；半徑由小到大，附近沒背景才用大的"""
@@ -109,9 +116,13 @@ def refine_alpha(src, vision):
     outer = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(21))) > 128
     inner = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(21))) > 128
     band = outer & ~inner
-    soft = lambda x: np.asarray(Image.fromarray((x * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), dtype=np.float32) / 255
+    def soft(x):
+        return np.asarray(Image.fromarray((x * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), dtype=np.float32) / 255
+
     s, b = soft(src), soft(bg)
-    sat = lambda x: x.max(-1) - x.min(-1)
+
+    def sat(x):
+        return x.max(-1) - x.min(-1)
     light = smooth(s.min(-1) - b.min(-1), .02, .07)
     gray = smooth(sat(b) - sat(s), .05, .10)
     lum = src @ np.array([.299, .587, .114], dtype=np.float32)
@@ -130,12 +141,14 @@ def extend_inward(rgb, a):
     core = (np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 250)
     small = np.asarray(Image.fromarray((rgb * 255).astype(np.uint8)).resize((w // f, h // f), Image.BOX), dtype=np.float32) / 255
     wt = np.asarray(Image.fromarray(core.astype(np.uint8) * 255).resize((w // f, h // f), Image.BOX), dtype=np.float32)[..., None] / 255
-    out = np.zeros_like(small); done = np.zeros(wt.shape, bool)
+    out = np.zeros_like(small)
+    done = np.zeros(wt.shape, bool)
     for k in (9, 21, 45):
         den = box_mean(wt, k)
         val = box_mean(small * wt, k) / np.maximum(den, 1e-6)
         use = (den > .1) & ~done
-        out = np.where(use, val, out); done |= use
+        out = np.where(use, val, out)
+        done |= use
     big = np.asarray(Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), dtype=np.float32) / 255
     k = core[..., None]
     return np.where(k, rgb, big)

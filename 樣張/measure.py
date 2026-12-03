@@ -3,7 +3,9 @@
 #   例：measure.py 上架/SW19_情境BN_14_….jpg 淡香精12ml 812,301,815,566 手錶錶殼 640,410,742,412
 # 主體、參照是 品牌資料/產品尺寸.json 裡的產品或道具名稱；座標是沿長邊量的兩個端點（斜放的瓶子照樣點頭尾），
 # 算出像素比值和尺寸表的實際比值比對，並把量測線畫在 .context/measure/ 底下的圖上，供目視確認端點點對了
-import json, math, sys
+import json
+import math
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -44,7 +46,8 @@ def products_in(names):
 def brief(names):
     """讀回指令用的尺寸基準：畫面裡的產品＋可當尺的道具"""
     t = json.loads(TABLE.read_text(encoding="utf-8"))
-    lines = [f"{k}：{v['量哪裡']} {fmt_len(v['長'])} 公分（{v['可信度']}）" for k, v in t["產品"].items() if k in products_in(names)]
+    hit = {k for k, v in t["產品"].items() if any(s in n for s in v["名稱含"] for n in names)}
+    lines = [f"{k}：{v['量哪裡']} {fmt_len(v['長'])} 公分（{v['可信度']}）" for k, v in t["產品"].items() if k in hit]
     lines += [f"{k}：{v['量哪裡']} {fmt_len(v['長'])} 公分" for k, v in t["道具"].items() if v["可當尺"]]
     return lines
 
@@ -79,19 +82,19 @@ def main(img, pairs):
         fails += not ok
         print(f"（至少 {need:.0%}：{'合格' if ok else '太小'}）", end="")
     print()
-    for name, _, l in refs:
+    for name, _, seg_len in refs:
         lo, hi = expected(sizes, sub, name)
-        r = L / l
+        r = L / seg_len
         verdict = "合格" if lo <= r <= hi else ("偏大" if r > hi else "偏小")
         if not sizes[name].get("可當尺", True):
             verdict += "（此物件大小不固定，僅供參考）"
         elif not verdict.startswith("合格"):
             fails += 1
-        print(f"  ÷ {name} {l:.0f}px = {r:.2f}，應在 {lo:.2f}–{hi:.2f}：{verdict}")
+        print(f"  ÷ {name} {seg_len:.0f}px = {r:.2f}，應在 {lo:.2f}–{hi:.2f}：{verdict}")
     out = ROOT / ".context/measure" / f"{Path(img).stem}.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     d = ImageDraw.Draw(im)
-    for i, (name, (x0, y0, x1, y1), _) in enumerate(segs):
+    for i, (_, (x0, y0, x1, y1), _) in enumerate(segs):
         c = (255, 40, 40) if i == 0 else (40, 200, 255)
         d.line((x0, y0, x1, y1), fill=c, width=max(2, W // 500))
         for x, y in ((x0, y0), (x1, y1)):
@@ -105,4 +108,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) < 3 or len(a) % 2 == 0:
         sys.exit("用法：measure.py <圖檔> <主體> x0,y0,x1,y1 [<參照> x0,y0,x1,y1 …]")
-    sys.exit(main(a[0], list(zip(a[1::2], a[2::2]))))
+    sys.exit(main(a[0], list(zip(a[1::2], a[2::2], strict=True))))

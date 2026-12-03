@@ -66,8 +66,16 @@ class SizeTableTest(unittest.TestCase):
 
     def test_brief_lists_product_and_rulers(self):
         lines = measure.brief(["3pm-淡香精50ml.jpg"])
-        self.assertTrue(any(l.startswith("淡香精50ml：") for l in lines))
-        self.assertTrue(any(l.startswith("手錶錶殼：") for l in lines))
+        self.assertTrue(any(line.startswith("淡香精50ml：") for line in lines))
+        self.assertTrue(any(line.startswith("手錶錶殼：") for line in lines))
+
+    def test_brief_reads_size_table_only_once(self):
+        raw = measure.TABLE.read_text(encoding="utf-8")
+        fake_table = mock.Mock()
+        fake_table.read_text.return_value = raw
+        with mock.patch.object(measure, "TABLE", fake_table):
+            measure.brief(["3pm-淡香精50ml.jpg"])
+        self.assertEqual(fake_table.read_text.call_count, 1)
 
 
 class MainTest(unittest.TestCase):
